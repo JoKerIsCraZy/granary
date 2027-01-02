@@ -307,6 +307,50 @@ public sealed class MpvSoundOutputTests : IDisposable
     }
 
     [Fact]
+    public async Task ASwitchOfTheAudioTrack_DuringTheFallBack_Stays()
+    {
+        _device.Sound = new SoundOutput { Speakers = SpeakerLayout.Surround51 };
+        using var engine = CreateEngine();
+        string title = Film(engine);
+        Assert.Equal(0, engine.Command("change-list", "audio-files", "append", Kept(WavFile.WriteTemp(Seconds))));
+        Breaks(engine);
+        engine.BeforeSoundFallsBack = () => Works(engine);
+        var switched = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        engine.WhileAudioIsReselected = () =>
+        {
+            var viewer = Task.Run(() => switched.TrySetResult(engine.SetAudioStream(2)));
+            // Time enough to get in between; a switch that waits its turn comes after.
+            viewer.Wait(TimeSpan.FromMilliseconds(500));
+        };
+
+        await Plays(engine, title);
+
+        Assert.True(await switched.Task.WaitAsync(Timeout, TestContext.Current.CancellationToken));
+        await Settle();
+        Assert.Equal("2", engine.PlayingAudioStream);
+    }
+
+    [Fact]
+    public async Task PassthroughChosenAtAnotherSpeed_WaitsForTheNextTitle_AndChosenAgainAt1_TakesAtOnce()
+    {
+        string title = Kept(Ac3File.WriteTemp(Seconds));
+        using var engine = CreateEngine();
+        await Plays(engine, title);
+        engine.SetSpeed(1.5);
+
+        await _device.SetSoundAsync(new SoundOutput { Passthrough = SurroundPassthrough.DolbyOnly, Speakers = SpeakerLayout.Stereo });
+        await Until(() => engine.Option("audio-channels") == "stereo");
+        await Settle();
+        Assert.Equal("", engine.Option("audio-spdif"));
+        engine.SetSpeed(1);
+        await Settle();
+        Assert.Equal("", engine.Option("audio-spdif"));
+
+        await _device.SetSoundAsync(new SoundOutput { Passthrough = SurroundPassthrough.Automatic });
+        await Until(() => engine.ReadStats().PassthroughCodec == "ac3", () => engine.Option("audio-out-params/format") ?? "none");
+    }
+
+    [Fact]
     public async Task ATitleThatOpensAtAnotherSpeed_IsDecoded()
     {
         string title = Kept(Ac3File.WriteTemp(Seconds));

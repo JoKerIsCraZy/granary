@@ -305,8 +305,9 @@ The choices go to mpv as a title opens, and at once when one changes. mpv never 
 with the chosen one not in mpv's list, or not opening (mpv's log says so, or the title ends with `MPV_ERROR_AO_INIT_FAILED`),
 the title plays on Windows' default with no choice set, once per title, and the next one tries the choice again. At another
 speed than 1× nothing goes out undecoded, as in the Android app (`PlaybackSpeedAudioPolicy`). Here the title then stays
-decoded to its end: a Watch Party and a channel change the speed for moments, and a receiver goes silent for a second or two
-at each change of format. All of it runs off the UI thread, as opening a device takes its time. Settings asks for the list of
+decoded to its end, or until a choice changes at 1×: a Watch Party and a channel change the speed for moments, and a receiver
+goes silent for a second or two at each change of format. For the same reason a speed that is back at 1× before mpv was asked
+changes nothing. All of it runs off the UI thread, as opening a device takes its time. Settings asks for the list of
 devices with an mpv of its own (`MpvSoundDevices`), for just that long, so that the page does not start the player.
 
 **HDR output** (`HdrOutput`; Video, "HDR output"). Not one of Granary's kept options either, and found the same way: at

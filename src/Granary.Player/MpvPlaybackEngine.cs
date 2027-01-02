@@ -284,17 +284,20 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
             return false;
         }
         string id = stream.ToString(CultureInfo.InvariantCulture);
-        string previous = _mpv.GetString("aid") ?? "auto";
-        if (_mpv.SetProperty("aid", id) >= 0 && _mpv.GetString("current-tracks/audio/id") == id)
+        lock (_audioTrackGate)
         {
-            lock (_gate)
+            string previous = _mpv.GetString("aid") ?? "auto";
+            if (_mpv.SetProperty("aid", id) >= 0 && _mpv.GetString("current-tracks/audio/id") == id)
             {
-                _switchedAudio = _fileBefore ? null : stream;
+                lock (_gate)
+                {
+                    _switchedAudio = _fileBefore ? null : stream;
+                }
+                return true;
             }
-            return true;
+            _mpv.SetProperty("aid", previous);
+            return false;
         }
-        _mpv.SetProperty("aid", previous);
-        return false;
     }
 
     /// <summary>The audio stream that plays, counted from 1; null without one.</summary>

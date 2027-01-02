@@ -30,6 +30,10 @@ public sealed partial class MpvPlaybackEngine
     private bool _soundLost;
     private bool _soundDecodes;
 
+    // Held around each change of the audio track: the viewer's (SetAudioStream) and Granary's own after a fallback, which
+    // would otherwise put back the track from before a switch made meanwhile. Taken before _gate, and after _restartGate.
+    private readonly Lock _audioTrackGate = new();
+
     // Under _gate: the title plays at another speed than 1×, and the audio stream the viewer switched it to.
     private bool _otherSpeed;
     private int? _switchedAudio;
@@ -44,6 +48,9 @@ public sealed partial class MpvPlaybackEngine
     /// <summary>For tests: runs once Granary gave up the chosen sound output for this title, before mpv opens the default one.</summary>
     internal Action? BeforeSoundFallsBack { get; set; }
 
+    /// <summary>For tests: runs while Granary turns the audio track on again, once it knows which.</summary>
+    internal Action? WhileAudioIsReselected { get; set; }
+
     // Null when mpv gives no list.
     private IReadOnlyList<SoundDevice>? ConnectedDevices() =>
         MpvSound.Devices(SoundDeviceList is { } list ? list() : _mpv.GetString(MpvSound.DeviceListProperty));
@@ -53,6 +60,7 @@ public sealed partial class MpvPlaybackEngine
         // A new choice gets its own try, also after one that did not open.
         bool lost = _soundLost;
         _soundFellBack = false;
+        _soundDecodes = IsOtherSpeed;
         ApplySound();
         if (lost)
         {
@@ -78,6 +86,8 @@ public sealed partial class MpvPlaybackEngine
         {
             ChangeSound(() =>
             {
+                // Back at 1× before mpv was asked: the format stays, and the receiver is spared the silence. The title that
+                // plays now may also be another one.
                 if (IsOtherSpeed)
                 {
                     _soundDecodes = true;
@@ -196,18 +206,22 @@ public sealed partial class MpvPlaybackEngine
     // Under _restartGate: mpv turned the track off, and opens the device again only for a track it is given anew.
     private void ReselectAudio(long loadId)
     {
-        int? stream;
-        lock (_gate)
+        lock (_audioTrackGate)
         {
-            if (_activeLoad != loadId || _fileBefore)
+            int? stream;
+            lock (_gate)
             {
-                return;
+                if (_activeLoad != loadId || _fileBefore)
+                {
+                    return;
+                }
+                stream = _switchedAudio ?? _loadAudio;
             }
-            stream = _switchedAudio ?? _loadAudio;
+            WhileAudioIsReselected?.Invoke();
+            _soundLost = false;
+            _mpv.SetProperty("aid", "no");
+            _mpv.SetProperty("aid", stream?.ToString(CultureInfo.InvariantCulture) ?? "auto");
         }
-        _soundLost = false;
-        _mpv.SetProperty("aid", "no");
-        _mpv.SetProperty("aid", stream?.ToString(CultureInfo.InvariantCulture) ?? "auto");
     }
 
     // Once per start with a mpv.conf: the sound options it names.
