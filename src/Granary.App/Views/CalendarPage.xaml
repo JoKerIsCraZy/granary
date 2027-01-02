@@ -15,7 +15,7 @@
     xmlns:views="using:Granary.App.Views"
     xmlns:vm="using:Granary.Core.ViewModels"
     xmlns:t="using:Granary.Core.Texts"
-    Background="{StaticResource SiloBackgroundBrush}"
+    Background="Transparent"
     NavigationCacheMode="Enabled">
 
     <Page.Resources>

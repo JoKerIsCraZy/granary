@@ -45,7 +45,7 @@ public sealed partial class FocusBackdrop : UserControl
         _fadeDone = Timer();
         WeakTick.Subscribe(_fadeDone, this, static backdrop => backdrop.FinishFade());
         _fadedOut = Timer();
-        WeakTick.Subscribe(_fadedOut, this, static backdrop => backdrop.FinishFadeOut());
+        WeakTick.Subscribe(_fadedOut, this, static backdrop => backdrop.Release());
         SizeChanged += (_, e) => OnSizeChanged(e.NewSize);
         // As BrowseHero: a title shown while the page was out of the window gets its picture now that it is in it.
         Loaded += (_, _) => ShowPicture();
@@ -82,8 +82,8 @@ public sealed partial class FocusBackdrop : UserControl
 
     private void Show(BrowseHeroTitle? title)
     {
-        _shown = title;
-        if (title is null)
+        _shown = title?.BackdropUrl is null && string.IsNullOrWhiteSpace(title?.BackdropThumbhash) ? null : title;
+        if (_shown is null)
         {
             FadeOut();
             return;
@@ -123,6 +123,7 @@ public sealed partial class FocusBackdrop : UserControl
             return;
         }
         var layer = _layers[front];
+        ArtworkLayer.Visibility = Visibility.Visible;
         layer.Fill(title, DecodeWidth(), folded: false);
         Canvas.SetZIndex(layer.Grid, 1);
         Canvas.SetZIndex(_layers[1 - front].Grid, 0);
@@ -151,6 +152,10 @@ public sealed partial class FocusBackdrop : UserControl
     // a title that comes during the fade goes to the other layer and fades in over it.
     private void FadeOut()
     {
+        if (_picturesOf is null)
+        {
+            return;
+        }
         _fadeDone.Stop();
         if (_crossfade.IsFading)
         {
@@ -164,21 +169,13 @@ public sealed partial class FocusBackdrop : UserControl
         _fadedOut.Start();
     }
 
-    // Faded out: the layers let go of their pictures.
-    private void FinishFadeOut()
-    {
-        _crossfade.Reset();
-        foreach (var layer in _layers)
-        {
-            layer.Clear();
-        }
-    }
-
     // A layer's picture fades in over its blur once it is decoded.
     private void OnArtOpened(object sender, RoutedEventArgs e) => ((Image)sender).Opacity = 1;
 
+    // Once the last picture has faded out or the page is left, its shades go too.
     private void Release()
     {
+        ArtworkLayer.Visibility = Visibility.Collapsed;
         _fadeDone.Stop();
         _fadedOut.Stop();
         _crossfade.Reset();

@@ -3,6 +3,7 @@ using Granary.App.Controls;
 using Granary.App.Services;
 using Granary.App.Views;
 using Granary.Core.Abstractions;
+using Granary.Core.Navigation;
 using Granary.Core.Playback;
 using Granary.Core.Plugins;
 using Granary.Core.Texts;
@@ -126,6 +127,7 @@ public sealed partial class MainWindow : Window
         StyleCaptionButtons();
         InitializeFullScreen();
         InitializeWordmark();
+        Root.SizeChanged += (_, e) => GlowEdge.Visibility = e.NewSize.Width >= 1024 ? Visibility.Visible : Visibility.Collapsed;
         ContentFrame.Navigated += KeepInWindow;
         InitializeRemote();
         InitializeController();
@@ -773,7 +775,12 @@ public sealed partial class MainWindow : Window
     {
         bool isPlayer = route == AppRoute.Player;
         // The settings and the admin area bring their own sidebar, as on the web.
-        bool hidesPane = isPlayer || route is AppRoute.Settings or AppRoute.Admin or AppRoute.Reader;
+        bool ownSidebar = route is AppRoute.Settings or AppRoute.Admin;
+        bool hidesPane = isPlayer || ownSidebar || route == AppRoute.Reader;
+        double glow = PageGlow.Opacity(route, Shell.IsSignedIn);
+        PageTint.Opacity = glow;
+        ShellGlow.Margin = ownSidebar ? new Thickness(SettingsSidebarWidth, 0, 0, 0) : default;
+        ShellGlow.Visibility = glow > 0 ? Visibility.Visible : Visibility.Collapsed;
         // A detail page's rail opens over the page (compact mode), not beside it: the page keeps its width.
         _isRail = IsRail(route);
         _railHover.Stop();

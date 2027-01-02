@@ -264,6 +264,12 @@ View models build `MediaCard`s with the texts already worded; the controls only 
 
 ## Layout
 
+- A soft glow in the server's accent stays at the top of the page while its contents scroll, as in the web's
+  `components/ShellGlow.tsx`. Granary uses the same 8 % strength throughout, including Settings, Downloads and Admin.
+  The colour fades down over 280 px. In windows at least 1024 px wide it also fades out over the
+  last 256 px beside the scrollbar. The sidebar keeps its own colour. A banner, a collection's artwork or a search result's
+  backdrop lies over the glow. The title and box set pages keep their own backgrounds, as do sign-in, the profile
+  picker, the reader, plugin apps and the player.
 - Beside the sidebar the page's edge runs down its left and rounds off into the top with a 12 px corner, the sidebar's
   colour filling around it; no line runs along the top, so a title's picture reaches the title bar unbroken. The edge is
   opaque (#1D1D21, the border colour as it looks on the background), so a picture under it does not tint it. The title
@@ -2290,8 +2296,8 @@ starts anew. An opened topic scrolls into view, focus on a page that folds away 
 go through folded pages too, which opens their topic. A screen reader hears a heading expanded or collapsed. As in Settings, the head and
 BUILD stay and the pages between them scroll in a window too short for them. Request integration settings open in Silo web. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
-1560 px, 40 px from the sides and 56 px down, on the web's glow of the accent along the top (`SiloPageGlowBrush` at 6 %, gone after
-about 240 px, in place while the page scrolls), each under the page header; cards are the surface with a hairline and 16 px corners. Administrators can send
+1560 px, 40 px from the sides and 56 px down, each under the page header. The same 8 % accent glow as on the other pages
+stays at the top of this column. Cards use the surface colour with a hairline and 16 px corners. Administrators can send
 commands on Activity, decide requests, handle issues and manage accounts, invitations and invite codes.
 
 The accent stands where the web has it: the page open in the sidebar, primary buttons, a chosen time range and what waits for someone
