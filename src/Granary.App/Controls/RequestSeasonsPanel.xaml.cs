@@ -21,6 +21,8 @@ public sealed partial class RequestSeasonsPanel : UserControl
         set => SetValue(PickerProperty, value);
     }
 
-    // Instance helper because x:Bind function bindings call it on the control.
+    // Instance helpers because x:Bind function bindings call them on the control.
     public Visibility Show(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility ShowAny(bool first, bool second) => Show(first || second);
 }

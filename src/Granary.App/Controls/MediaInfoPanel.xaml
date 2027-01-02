@@ -14,6 +14,9 @@
     xmlns:t="using:Granary.Core.Texts">
 
     <UserControl.Resources>
+        <!-- Silo's border colour cannot be told from the dialog's surface, which is lighter than the web's. -->
+        <SolidColorBrush x:Key="HairlineBrush" Color="#1AFFFFFF" />
+
         <!-- The web's accordion: no box, a hairline under each file. -->
         <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="Transparent" />
         <SolidColorBrush x:Key="ExpanderHeaderBorderBrush" Color="Transparent" />
@@ -25,7 +28,7 @@
         <Thickness x:Key="ExpanderContentPadding">0,0,0,16</Thickness>
 
         <DataTemplate x:Key="RowTemplate" x:DataType="detail:DetailInfoRow">
-            <Grid Padding="12,6,12,6" ColumnSpacing="16" BorderBrush="{StaticResource SiloBorderBrush}">
+            <Grid Padding="12,6,12,6" ColumnSpacing="16" BorderBrush="{StaticResource HairlineBrush}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -39,14 +42,14 @@
             <StackPanel Margin="0,0,0,16" Spacing="6">
                 <TextBlock Text="{x:Bind controls:MediaInfoPanel.Heading(Title)}" Style="{StaticResource SiloSectionLabelTextStyle}" CharacterSpacing="25"
                            AutomationProperties.Name="{x:Bind Title}" AutomationProperties.HeadingLevel="Level2" />
-                <Border BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1" CornerRadius="8" Background="#66141417">
+                <Border BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1" CornerRadius="8" Background="#66141417">
                     <ItemsRepeater ItemsSource="{x:Bind Rows}" ItemTemplate="{StaticResource RowTemplate}" ElementPrepared="OnRowPrepared" />
                 </Border>
             </StackPanel>
         </DataTemplate>
 
         <DataTemplate x:Key="VersionTemplate" x:DataType="detail:MediaInfoVersion">
-            <Border BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,0,0,1">
+            <Border BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,0,0,1">
                 <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="{x:Bind IsOpen}" AutomationProperties.Name="{x:Bind Name}">
                     <Expander.Header>
                         <StackPanel Spacing="2">

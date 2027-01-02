@@ -2,6 +2,7 @@ using Granary.Core.Texts;
 using Granary.Core.ViewModels.Detail;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -72,6 +73,7 @@ public sealed partial class MediaInfoPanel : UserControl
     private static StackPanel Title(MediaInfoSheet sheet) => new()
     {
         Spacing = 4,
+        Margin = new Thickness(0, 0, 0, 8),
         Children =
         {
             new TextBlock { Text = AppText.Get("web.detail.mediaInfo.title"), FontSize = 18, FontFamily = Font("SiloFontSemiBold") },
@@ -80,6 +82,8 @@ public sealed partial class MediaInfoPanel : UserControl
                 Text = sheet.Title,
                 FontSize = 14,
                 FontFamily = Font("SiloFontRegular"),
+                // Not the weight of the dialog's title, which it stands in.
+                FontWeight = FontWeights.Normal,
                 Foreground = (Brush)Application.Current.Resources["SiloMutedBrush"],
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 TextWrapping = TextWrapping.NoWrap,
