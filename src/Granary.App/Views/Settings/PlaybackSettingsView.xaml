@@ -343,6 +343,12 @@
                     <ComboBox Style="{StaticResource SiloSettingsComboBoxStyle}" ItemsSource="{x:Bind ViewModel.NextUpChoices, Mode=OneWay}"
                               SelectedItem="{x:Bind ViewModel.SelectedNextUp, Mode=TwoWay}" />
                 </controls:SettingsRow>
+                <!-- Granary's own and kept on this PC; it belongs to the choice above, so it stands here and not under This PC. -->
+                <controls:SettingsRow Label="{x:Bind t:AppText.Get('granary.settings.playback.countdownAtCredits')}"
+                                      Description="{x:Bind t:AppText.Get('granary.settings.playback.countdownAtCreditsDescription')}"
+                                      Visibility="{x:Bind ViewModel.OffersCreditsCountdown, Mode=OneWay}">
+                    <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.CountsDownAtCredits, Mode=TwoWay}" />
+                </controls:SettingsRow>
                 <controls:SettingsRow Label="{x:Bind t:AppText.Get('settingsManifest.playback.auto_play_next.label')}"
                                       Description="{x:Bind t:AppText.Get('web.settings.playback.autoPlayNext.description')}">
                     <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.AutoPlayNext, Mode=TwoWay}" />

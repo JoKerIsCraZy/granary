@@ -742,6 +742,8 @@
   "granary.settings.phoneRemote.visibility": "开启期间，此网络中的设备可以看到这台电脑的名称和你的服务器地址。",
   "granary.settings.playback.audioSyncLoadFailed": "无法加载你的音频同步偏移。请重试。",
   "granary.settings.playback.audioSyncRetry": "重新加载音频同步偏移",
+  "granary.settings.playback.countdownAtCredits": "片尾期间倒计时",
+  "granary.settings.playback.countdownAtCreditsDescription": "下一集会在片尾开始 10 秒后播放，而不是等片尾结束。想看片尾之后的片段，请返回视频。保存在这台电脑上，而不是你的个人资料中。",
   "granary.settings.playback.discord": "在Discord中显示正在播放的内容",
   "granary.settings.playback.discordDescription": "Granary播放时，你的Discord状态会显示作品、当前集和剩余时间。需要在这台电脑上安装Discord应用。",
   "granary.settings.playback.loadFailed": "无法加载播放设置。{reason}",

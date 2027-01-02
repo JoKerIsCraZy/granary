@@ -131,8 +131,10 @@ public sealed class JsonPlaybackDevicePreferencesTests : IDisposable
         await preferences.SetVolumeAsync(new PlayerVolume(35, IsMuted: true));
         await preferences.SetPlayerFullScreenAsync(true);
         await preferences.SetPhoneRemoteAsync(true);
+        await preferences.SetCountsDownAtCreditsAsync(true);
 
         var again = Create();
+        Assert.True(again.CountsDownAtCredits);
         Assert.True(again.DecodesInSoftware);
         Assert.Equal(PlayerUpDown.Volume, again.UpDown);
         Assert.True(again.TimeLeft);
@@ -437,6 +439,21 @@ public sealed class JsonPlaybackDevicePreferencesTests : IDisposable
         var preferences = Create();
 
         Assert.Equal(ReadAheadBuffer.Default, preferences.ReadAhead);
+        Assert.Equal(PlayerUpDown.Volume, preferences.UpDown);
+    }
+
+    [Theory]
+    [InlineData("{ \"up_down\": \"volume\" }", false)]
+    [InlineData("{ \"up_down\": \"volume\", \"counts_down_at_credits\": true }", true)]
+    [InlineData("{ \"up_down\": \"volume\", \"counts_down_at_credits\": \"yes\" }", false)]
+    public async Task TheCountdownAtTheCredits_IsOffUnlessTheFileTurnsItOn_AndKeepsTheOtherChoices(string file, bool expected)
+    {
+        Directory.CreateDirectory(_directory);
+        await File.WriteAllTextAsync(FilePath, file, TestContext.Current.CancellationToken);
+
+        var preferences = Create();
+
+        Assert.Equal(expected, preferences.CountsDownAtCredits);
         Assert.Equal(PlayerUpDown.Volume, preferences.UpDown);
     }
 

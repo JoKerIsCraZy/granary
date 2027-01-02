@@ -659,6 +659,8 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         ErrorMessage = message;
         CanRetry = canRetry;
         Phase = PlayerPhase.Failed;
+        _nextUp.Interrupt();
+        ShowNextUp();
     }
 
     private void OnPlaybackStatusChanged(object? sender, ServerPlaybackStatus status)

@@ -85,6 +85,7 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
         ShowStillWatching(devicePreferences.PassoutThreshold);
         ResumeRewindSeconds = devicePreferences.ResumeRewindSeconds;
         DiscordStatus = devicePreferences.DiscordStatus;
+        CountsDownAtCredits = devicePreferences.CountsDownAtCredits;
         _saves = new SettingSaves(logger);
     }
 

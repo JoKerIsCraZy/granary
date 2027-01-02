@@ -36,7 +36,24 @@ public sealed partial class PlaybackSettingsViewModel
     public partial IReadOnlyList<SettingChoice> NextUpChoices { get; private set; } = [];
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(OffersCreditsCountdown))]
     public partial SettingChoice? SelectedNextUp { get; set; }
+
+    /// <summary>The countdown at the credits is only for a next episode offered there.</summary>
+    public bool OffersCreditsCountdown => SelectedNextUp?.Value == NextUpAtCredits;
+
+    /// <summary>The countdown runs from the credits' start (<see cref="IPlaybackDevicePreferences.CountsDownAtCredits"/>).</summary>
+    [ObservableProperty]
+    public partial bool CountsDownAtCredits { get; set; }
+
+    partial void OnCountsDownAtCreditsChanged(bool value)
+    {
+        if (value != _devicePreferences.CountsDownAtCredits)
+        {
+            // Never fails, as this PC's other choices; it counts from the next title.
+            _ = _devicePreferences.SetCountsDownAtCreditsAsync(value);
+        }
+    }
 
     // Another client can store a time that is none of the choices: it joins them, so it reads as itself.
     private void ApplyNextUp(IReadOnlyDictionary<string, EffectiveSetting> values)

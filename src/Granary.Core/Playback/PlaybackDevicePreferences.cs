@@ -34,6 +34,12 @@ public interface IPlaybackDevicePreferences
     int PassoutThreshold { get; }
 
     /// <summary>
+    /// Where Show Next Up opens as the credits start, the countdown to the next episode runs from there too, not only from the
+    /// end (<see cref="NextUpFlow"/>). Granary's own, so no server knows it; off by default.
+    /// </summary>
+    bool CountsDownAtCredits { get; }
+
+    /// <summary>
     /// How many seconds before the saved point a resume starts, 0 to 30 (<c>player.resume_rewind_seconds</c>, client-local
     /// in the contract); 0, the exact point, by default (<see cref="ResumeRewind.DefaultSeconds"/>).
     /// </summary>
@@ -86,6 +92,8 @@ public interface IPlaybackDevicePreferences
 
     Task SetPassoutThresholdAsync(int episodes);
 
+    Task SetCountsDownAtCreditsAsync(bool enabled);
+
     /// <summary>Saves <see cref="ResumeRewindSeconds"/>, brought into 0 to 30 first.</summary>
     Task SetResumeRewindSecondsAsync(int seconds);
 
@@ -126,9 +134,9 @@ public sealed record PlayerVolume(double Percent, bool IsMuted);
 /// <see cref="IPlaybackDevicePreferences"/> in <c>playback-device.json</c> in the data directory
 /// (<c>{ "decodes_in_software": true, "up_down": "volume", "read_ahead": "1gb", "time_left": true, "passout_threshold": 5,
 /// "resume_rewind_seconds": 7, "discord_status": true, "volume": 40, "muted": false, "player_full_screen": true,
-/// "phone_remote": true }</c>).
+/// "phone_remote": true, "counts_down_at_credits": true }</c>).
 /// Without the file, or with one that cannot be read, direct play needs the GPU, Up and Down show the controls and menus,
-/// the player reads ahead by the default buffer, the player's time shows the duration, the player waits after three episodes, a resume lands on the saved point,
+/// the player reads ahead by the default buffer, the player's time shows the duration, the player waits after three episodes, counts down to the next one only at the end, a resume lands on the saved point,
 /// Discord's status stays as it is, the player keeps mpv's own volume and opens in a window, and no phone controls this
 /// PC, as by default; a value it does
 /// not know, or one an older file lacks, is the default. A volume out of range is brought into it; one that is not a
@@ -154,6 +162,7 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
     private volatile ReadAheadBuffer _readAhead;
     private volatile bool _timeLeft;
     private volatile int _passoutThreshold;
+    private volatile bool _countsDownAtCredits;
     private volatile int _resumeRewindSeconds;
     private volatile bool _discordStatus;
     private volatile bool _phoneRemote;
@@ -176,6 +185,7 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
         _passoutThreshold = file?.PassoutThreshold is { } episodes and >= 0 and <= AutoPlayStreak.MaxThreshold
             ? episodes
             : AutoPlayStreak.DefaultThreshold;
+        _countsDownAtCredits = file?.CountsDownAtCredits == true;
         _resumeRewindSeconds = file?.ResumeRewindSeconds is { } seconds and >= 0 and <= ResumeRewind.MaxSeconds && double.IsInteger(seconds)
             ? (int)seconds
             : ResumeRewind.DefaultSeconds;
@@ -200,6 +210,8 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
     public bool TimeLeft => _timeLeft;
 
     public int PassoutThreshold => _passoutThreshold;
+
+    public bool CountsDownAtCredits => _countsDownAtCredits;
 
     public int ResumeRewindSeconds => _resumeRewindSeconds;
 
@@ -265,6 +277,12 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
     public Task SetPassoutThresholdAsync(int episodes)
     {
         _passoutThreshold = episodes;
+        return QueueSave();
+    }
+
+    public Task SetCountsDownAtCreditsAsync(bool enabled)
+    {
+        _countsDownAtCredits = enabled;
         return QueueSave();
     }
 
@@ -352,6 +370,7 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
                 var file = new PlaybackDeviceFile(_decodesInSoftware, _upDown == PlayerUpDown.Volume ? VolumeValue : ControlsValue, _passoutThreshold)
                 {
                     TimeLeft = _timeLeft,
+                    CountsDownAtCredits = _countsDownAtCredits,
                     ReadAhead = ReadAheadBuffers.Name(_readAhead),
                     ResumeRewindSeconds = _resumeRewindSeconds,
                     DiscordStatus = _discordStatus,
@@ -414,6 +433,10 @@ internal sealed record PlaybackDeviceFile(bool? DecodesInSoftware, string? UpDow
     // Read leniently too: missing, or anything but true or false, opens the player in a window.
     [JsonConverter(typeof(AnyFlagConverter))]
     public bool? PlayerFullScreen { get; init; }
+
+    // The same: missing or unreadable, the countdown runs only at the end.
+    [JsonConverter(typeof(AnyFlagConverter))]
+    public bool? CountsDownAtCredits { get; init; }
 
     // Only in a file that had it: Settings no longer sets it.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

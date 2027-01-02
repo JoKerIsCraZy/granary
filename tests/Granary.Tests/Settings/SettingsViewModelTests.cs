@@ -706,6 +706,41 @@ public sealed class SettingsViewModelTests : IDisposable
         Assert.Equal(["save playback.next_up_enabled false"], _settings.Writes[5..]);
     }
 
+    [Fact]
+    public async Task TheCountdownAtTheCredits_IsOfferedWithThem_AndStaysOnThisPC()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpAtCredits, "false");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+        Assert.False(page.OffersCreditsCountdown);
+
+        page.SelectedNextUp = page.NextUpChoices.Single(c => c.Label == "When credits start");
+        Assert.True(page.OffersCreditsCountdown);
+        Assert.False(page.CountsDownAtCredits);
+
+        int writes = _settings.Writes.Count;
+        page.CountsDownAtCredits = true;
+        Assert.Equal([true], _device.SavedCountsDownAtCredits);
+        Assert.Equal(writes, _settings.Writes.Count);
+
+        page.SelectedNextUp = page.NextUpChoices.Single(c => c.Label == "At end");
+        Assert.False(page.OffersCreditsCountdown);
+    }
+
+    [Fact]
+    public void TheCountdownAtTheCredits_ShowsWhatThisPcHolds_WithoutSavingIt()
+    {
+        _device.CountsDownAtCredits = true;
+
+        var page = Playback();
+
+        Assert.True(page.CountsDownAtCredits);
+        Assert.Empty(_device.SavedCountsDownAtCredits);
+    }
+
     [Theory]
     [InlineData("true", "When credits start")]
     [InlineData("false", "Off")]

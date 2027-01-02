@@ -16,9 +16,9 @@ public sealed class NextUpFlowTests
     private TimeSpan _now;
     private double? _credits;
 
-    private NextUpFlow Episode(MarkerSettings? settings = null, bool gated = false)
+    private NextUpFlow Episode(MarkerSettings? settings = null, bool gated = false, bool countsDownAtCredits = false)
     {
-        _flow.Start(isEpisode: true, settings ?? MarkerSettings.Default, gated);
+        _flow.Start(isEpisode: true, settings ?? MarkerSettings.Default, gated, countsDownAtCredits: countsDownAtCredits);
         _flow.TakeNext(Next, _now);
         return _flow;
     }
@@ -32,6 +32,8 @@ public sealed class NextUpFlowTests
             _flow.Update(position, Length, _now, _credits);
         }
     }
+
+    private void Pause(double position) => _flow.Update(position, Length, _now, _credits, isPaused: true);
 
     private NextUpStep After(double seconds)
     {
@@ -322,6 +324,166 @@ public sealed class NextUpFlowTests
 
         Assert.True(_flow.IsShown);
         Assert.False(_flow.IsCountingDown);
+    }
+
+    [Fact]
+    public void CountingDownAtCredits_TheNextEpisodeStartsTenSecondsIntoThem()
+    {
+        _credits = 2000;
+        Episode(AtCredits, countsDownAtCredits: true);
+
+        Play(1995, 2000);
+        Assert.True(_flow.IsShown);
+        Assert.Equal(10, _flow.Seconds);
+        Assert.False(_flow.WillCountDown);
+
+        Play(2000.25, 2009.75);
+        Assert.Equal(1, _flow.Seconds);
+        Assert.Equal(NextUpStep.PlayNext, After(0.25));
+
+        // The title plays on while the next one loads: nothing counts again.
+        Play(2010, 2030);
+        Assert.False(_flow.IsCountingDown);
+    }
+
+    [Fact]
+    public void CountingDownAtCredits_ANextEpisodeFoundLate_GetsTheWholeCountdown()
+    {
+        _credits = 2000;
+        _flow.Start(isEpisode: true, AtCredits, gated: false, countsDownAtCredits: true);
+        Play(1995, 2005);
+        Assert.False(_flow.IsCountingDown);
+
+        _flow.TakeNext(Next, _now);
+
+        Assert.Equal(10, _flow.Seconds);
+    }
+
+    [Theory]
+    [InlineData("a time before the end")]
+    [InlineData("no marker")]
+    [InlineData("credits that skip themselves")]
+    [InlineData("auto-play off")]
+    [InlineData("gated")]
+    [InlineData("sleep")]
+    public void CountingDownAtCredits_NothingCountsBeforeTheEnd_With(string what)
+    {
+        _credits = what == "no marker" ? null : 2000;
+        var settings = what switch
+        {
+            "a time before the end" => MarkerSettings.Default,
+            "credits that skip themselves" => AtCredits with { AutoSkipCredits = true },
+            "auto-play off" => AtCredits with { AutoPlayNext = false },
+            _ => AtCredits,
+        };
+        Episode(settings, gated: what == "gated", countsDownAtCredits: true);
+        _flow.Hold(what == "sleep", _now);
+
+        Play(1995, 2099.75);
+
+        Assert.True(_flow.IsShown);
+        Assert.False(_flow.IsCountingDown);
+    }
+
+    [Fact]
+    public void CountingDownAtCredits_APause_StopsIt_AndPlayingOnStartsItAgain()
+    {
+        _credits = 2000;
+        Episode(AtCredits, countsDownAtCredits: true);
+        Play(1995, 2005);
+
+        Pause(2005);
+        Assert.False(_flow.IsCountingDown);
+        // Nor does the screen say that the next episode waits for the credits' end.
+        Assert.False(_flow.WillCountDown);
+        Assert.Equal(NextUpStep.None, After(60));
+
+        Play(2005, 2005);
+        Assert.Equal(10, _flow.Seconds);
+        Assert.Equal(NextUpStep.PlayNext, After(10));
+    }
+
+    [Fact]
+    public void CountingDownAtCredits_ASeek_LeavesItToTheEnd()
+    {
+        _credits = 2000;
+        Episode(AtCredits, countsDownAtCredits: true);
+        Play(1995, 2005);
+
+        _flow.Sought();
+        Assert.Null(_flow.Seconds);
+        Play(2020, 2099.75);
+        Assert.False(_flow.IsCountingDown);
+        Assert.True(_flow.WillCountDown);
+
+        _flow.End(_now);
+        Assert.Equal(10, _flow.Seconds);
+    }
+
+    [Fact]
+    public void CountingDownAtCredits_KeepWatching_PlaysThemToTheEnd_AlsoASecondTime()
+    {
+        _credits = 2000;
+        Episode(AtCredits, countsDownAtCredits: true);
+        Play(1995, 2005);
+
+        _flow.Dismiss(_now);
+        Play(2005.25, 2050);
+        Assert.False(_flow.IsShown);
+        Assert.False(_flow.IsCountingDown);
+
+        // Skipped, then back before them: the screen stays away, so nothing may start behind the video.
+        _flow.SkipCredits();
+        _flow.Sought();
+        Play(1995, 2050);
+        Assert.False(_flow.IsShown);
+        Assert.False(_flow.IsCountingDown);
+    }
+
+    [Fact]
+    public void CountingDownAtCredits_AutoPlayOrTheSleepTimer_StopsItAndLetsItStartAgain()
+    {
+        _credits = 2000;
+        Episode(AtCredits, countsDownAtCredits: true);
+        Play(1995, 2005);
+
+        _flow.SetAutoPlayNext(false, _now);
+        Play(2005.25, 2006);
+        Assert.False(_flow.IsCountingDown);
+        _flow.SetAutoPlayNext(true, _now);
+        Assert.Equal(10, _flow.Seconds);
+
+        _flow.Hold(true, _now);
+        Play(2006.25, 2007);
+        Assert.False(_flow.IsCountingDown);
+        _flow.Hold(false, _now);
+        Assert.Equal(10, _flow.Seconds);
+    }
+
+    [Fact]
+    public void CountingDownAtCredits_ShorterThanTheCountdown_TheEndGoesOnWithWhatIsLeft()
+    {
+        _credits = 2096;
+        Episode(AtCredits, countsDownAtCredits: true);
+        Play(2090, 2100);
+
+        Assert.Equal(NextUpStep.None, _flow.End(_now));
+
+        Assert.Equal(6, _flow.Seconds);
+        Assert.Equal(NextUpStep.PlayNext, After(6));
+    }
+
+    [Fact]
+    public void CountingDownAtCredits_APlaybackThatFails_StopsIt()
+    {
+        _credits = 2000;
+        Episode(AtCredits, countsDownAtCredits: true);
+        Play(1995, 2005);
+
+        _flow.Interrupt();
+
+        Assert.False(_flow.IsCountingDown);
+        Assert.Equal(NextUpStep.None, After(60));
     }
 
     [Fact]

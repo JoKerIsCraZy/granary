@@ -33,6 +33,7 @@ public sealed class PlayerViewModelNextUpTests
     private readonly AutoPlayStreak _streak = new();
     private readonly List<FakeServerPlayback> _playbacks = [];
     private readonly PlaybackStops _stops = new();
+    private readonly InMemoryPlaybackDevicePreferences _device = new();
     private EpisodeSpoilerSettings? _spoilers;
     private double _position;
     private double _stillWidth;
@@ -51,7 +52,7 @@ public sealed class PlayerViewModelNextUpTests
             };
             _playbacks.Add(playback);
             return playback;
-        }, _stops, _time, _source, _streak, spoilers: _spoilers);
+        }, _stops, _time, _source, _streak, spoilers: _spoilers, devicePreferences: _device);
         viewModel.NextUpStillWidth = _stillWidth;
         _navigation.NavigateTo(AppRoute.Item, "detail");
         _navigation.NavigateTo(AppRoute.Player);
@@ -226,6 +227,57 @@ public sealed class PlayerViewModelNextUpTests
         Assert.True(viewModel.StartsAfterCredits);
         // Skip Credits gives way to the screen, as ever.
         Assert.False(viewModel.HasSkipPrompt);
+    }
+
+    [Fact]
+    public async Task CountingDownAtCredits_TheNextEpisodeStartsByItself_TenSecondsIntoThem()
+    {
+        _device.CountsDownAtCredits = true;
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+
+        PlayTo(2040);
+        Assert.True(viewModel.IsNextUpCountingDown);
+        Assert.Equal("Starts in 10s", viewModel.NextUpCountdownText);
+        Assert.False(viewModel.StartsAfterCredits);
+
+        PlayTo(2051);
+        Assert.Equal(2, _playbacks.Count);
+        Assert.Equal(PlayRequest.FromStart("episode-1-4"), Playback.Started);
+        Assert.Equal(1, _playbacks[0].Stops);
+        // Nobody asked for it, so it counts towards Still watching.
+        Assert.Equal(1, _streak.Count);
+    }
+
+    [Fact]
+    public async Task CountingDownAtCredits_WhilePaused_NothingStarts()
+    {
+        _device.CountsDownAtCredits = true;
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        PlayTo(2042);
+
+        _engine.RaiseState(new PlaybackSnapshot(true, true, TimeSpan.FromSeconds(2042), TimeSpan.FromSeconds(Length), null, HasStarted: true));
+        _time.Advance(TimeSpan.FromSeconds(60));
+
+        Assert.False(viewModel.IsNextUpCountingDown);
+        Assert.Single(_playbacks);
+
+        PlayTo(2043);
+        Assert.True(viewModel.IsNextUpCountingDown);
+    }
+
+    [Fact]
+    public async Task CountingDownAtCredits_APlaybackThatFails_StartsNothing()
+    {
+        _device.CountsDownAtCredits = true;
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        PlayTo(2042);
+
+        Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Failed));
+        _time.Advance(TimeSpan.FromSeconds(60));
+
+        Assert.True(viewModel.IsFailed);
+        Assert.False(viewModel.IsNextUpCountingDown);
+        Assert.Single(_playbacks);
     }
 
     [Fact]

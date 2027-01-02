@@ -133,11 +133,11 @@ public sealed class DownloadPreviewsTests : IAsyncDisposable
         await assets.FetchAsync(ScriptedSilo.Base, stored, Token);
 
         var previews = assets.FetchPreviewsAsync(ScriptedSilo.Base, stored, Token);
-        await asked.Task.WaitAsync(TimeSpan.FromSeconds(5), Token);
+        await asked.Task.WaitAsync(DownloadHarness.HangLimit, Token);
         _h.Time.Advance(DownloadAssets.PreviewDeadline - TimeSpan.FromSeconds(1));
         Assert.False(previews.IsCompleted);
         _h.Time.Advance(TimeSpan.FromSeconds(1));
-        await previews.WaitAsync(TimeSpan.FromSeconds(5), Token);
+        await previews.WaitAsync(DownloadHarness.HangLimit, Token);
 
         Assert.DoesNotContain(FilesIn(stored), name => name == DownloadPaths.Previews || name.StartsWith("tp-", StringComparison.Ordinal));
         Assert.Contains(_h.Logs.Lines, line => line.Contains("were not kept (took too long)", StringComparison.Ordinal));
@@ -154,7 +154,7 @@ public sealed class DownloadPreviewsTests : IAsyncDisposable
         var queue = _h.NewQueue(assets: Assets());
         queue.Start();
 
-        await asked.Task.WaitAsync(TimeSpan.FromSeconds(5), Token);
+        await asked.Task.WaitAsync(DownloadHarness.HangLimit, Token);
         await Until(() => _h.Find("dl_1")?.Record.State == DownloadState.Completed, "the media came");
 
         Assert.Single(_h.FileRequests("dl_1"));
