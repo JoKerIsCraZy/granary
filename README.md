@@ -31,15 +31,15 @@ Silo's Android and Apple apps.
 
 ## Screenshots
 
-![Home: the hero with the title's logo and picture, then Continue Watching and Trending This Week](docs/screenshots/home.jpg)
+![Home: a featured title with its logo and picture, then Continue Watching and Trending This Week](docs/screenshots/home.jpg)
 
 | | |
 |---|---|
-| ![A movie's title page with Play, Mark Watched, Info, Favorite and More](docs/screenshots/title.jpg) | ![For You: personalized rows under a hero, with the taste profile](docs/screenshots/foryou.jpg) |
+| ![A movie's title page with Play, Mark Watched, Info, Favorite, a star rating, the audio and subtitle menus, and trailers](docs/screenshots/title.jpg) | ![A series' page with its season pills and the first season's episodes](docs/screenshots/series.jpg) |
+| ![A movie library's poster grid, sorted by IMDb rating](docs/screenshots/library.jpg) | ![For You: personalized rows under a hero, with the taste profile](docs/screenshots/foryou.jpg) |
+| ![The calendar's week with the episodes and movies of each day](docs/screenshots/calendar.jpg) | ![The player with the seek bar, skip buttons, volume, sleep timer and the player's menus](docs/screenshots/player.jpg) |
 
-![The player, paused, with the seek bar, skip buttons, volume and the player's menus](docs/screenshots/player.jpg)
-
-<sub>The player shows the [Sintel](https://durian.blender.org) trailer, © Blender Foundation, under
+<sub>The player shows [Sintel](https://durian.blender.org), © Blender Foundation, under
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Posters and pictures come from the server the
 screenshots were taken on.</sub>
 
