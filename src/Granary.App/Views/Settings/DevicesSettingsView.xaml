@@ -88,7 +88,7 @@
                         </StackPanel>
                         <StackPanel Grid.Row="1" Spacing="4">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.settings.sessions.row.ipAddress')}" FontSize="12" Foreground="{StaticResource SiloMutedBrush}" />
-                            <TextBlock Text="{x:Bind IpAddress}" FontSize="12" Foreground="{StaticResource SiloForegroundBrush}" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind IpAddress}" FlowDirection="LeftToRight" FontSize="12" Foreground="{StaticResource SiloForegroundBrush}" IsTextSelectionEnabled="True" />
                         </StackPanel>
                         <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.settings.sessions.row.expires')}" FontSize="12" Foreground="{StaticResource SiloMutedBrush}" />

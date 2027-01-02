@@ -546,7 +546,7 @@
                                     <StackPanel Spacing="10">
                                         <TextBlock Text="{x:Bind PosterLinkLabel}" Style="{StaticResource EditorLabelStyle}" FontSize="13.5" />
                                         <TextBox x:Name="PosterLinkBox" Text="{x:Bind ViewModel.PosterLink, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                 PlaceholderText="https://" CornerRadius="8" KeyDown="OnPosterLinkKeyDown"
+                                                 FlowDirection="LeftToRight" PlaceholderText="https://" CornerRadius="8" KeyDown="OnPosterLinkKeyDown"
                                                  AutomationProperties.Name="{x:Bind PosterLinkLabel}" />
                                         <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
                                             <Button Content="{x:Bind t:AppText.Get('common.cancel')}" Style="{StaticResource EditorGhostButtonStyle}" Command="{x:Bind ViewModel.CancelPosterLinkCommand}" />

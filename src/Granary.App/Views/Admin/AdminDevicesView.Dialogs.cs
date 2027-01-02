@@ -113,6 +113,7 @@ public sealed partial class AdminDevicesView
             var editor = new TextBox
             {
                 Text = row.Raw,
+                FlowDirection = FlowDirection.LeftToRight,
                 AcceptsReturn = json,
                 TextWrapping = TextWrapping.Wrap,
                 MinHeight = json ? 180 : 36,

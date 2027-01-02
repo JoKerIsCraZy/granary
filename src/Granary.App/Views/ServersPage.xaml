@@ -56,7 +56,7 @@
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                                     <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}"
                                                TextTrimming="CharacterEllipsis" />
-                                    <TextBlock Text="{x:Bind Url}" Style="{StaticResource CaptionTextBlockStyle}"
+                                    <TextBlock Text="{x:Bind Url}" FlowDirection="LeftToRight" Style="{StaticResource CaptionTextBlockStyle}"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                TextTrimming="CharacterEllipsis" />
                                     <TextBlock Text="{x:Bind AccountText}" Visibility="{x:Bind HasAccount}"

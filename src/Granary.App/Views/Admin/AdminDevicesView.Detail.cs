@@ -236,7 +236,9 @@ public sealed partial class AdminDevicesView
         }
         if (row.Definition is not { } definition)
         {
-            box.Children.Add(Label(row.Raw, 12));
+            var raw = Label(row.Raw, 12);
+            raw.FlowDirection = FlowDirection.LeftToRight;
+            box.Children.Add(raw);
             return box;
         }
 

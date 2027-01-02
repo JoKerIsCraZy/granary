@@ -461,7 +461,7 @@
                                     <TextBlock Text="{x:Bind InviteHeading}" Style="{StaticResource EyebrowStyle}" VerticalAlignment="Center" />
                                     <Border Grid.Column="1" Background="{StaticResource SiloSurfaceRaisedBrush}" CornerRadius="6" Padding="10,6"
                                             Visibility="{x:Bind ViewModel.HasInviteLink, Mode=OneWay}">
-                                        <TextBlock Text="{x:Bind ViewModel.InviteText, Mode=OneWay}" FontFamily="Consolas" FontSize="12" Foreground="{StaticResource SiloMutedBrush}"
+                                        <TextBlock Text="{x:Bind ViewModel.InviteText, Mode=OneWay}" FlowDirection="LeftToRight" FontFamily="Consolas" FontSize="12" Foreground="{StaticResource SiloMutedBrush}"
                                                    TextTrimming="CharacterEllipsis" IsTextSelectionEnabled="True" />
                                     </Border>
                                     <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.watchTogether.inviteBar.shareCode')}" Style="{StaticResource SmallMutedStyle}" VerticalAlignment="Center"

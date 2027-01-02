@@ -58,7 +58,7 @@
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <Button Style="{StaticResource AdminRowIconButtonStyle}" Tag="{x:Bind}" Click="OnFirst" IsEnabled="{x:Bind HasPrevious}"
                                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.pagination.first')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.ui.pagination.first')}">
-                                <FontIcon Glyph="&#xE892;" FontSize="14" />
+                                <FontIcon Glyph="&#xE892;" MirroredWhenRightToLeft="True" FontSize="14" />
                             </Button>
                             <Button Style="{StaticResource AdminRowIconButtonStyle}" Tag="{x:Bind}" Click="OnPrevious" IsEnabled="{x:Bind HasPrevious}"
                                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.pagination.previous')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.ui.pagination.previous')}">

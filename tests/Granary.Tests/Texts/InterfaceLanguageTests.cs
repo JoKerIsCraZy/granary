@@ -140,15 +140,32 @@ public sealed class InterfaceLanguageTests
     [InlineData("Controls/EpisodesSection.xaml")]
     [InlineData("Controls/FeaturedBannerControls.xaml")]
     [InlineData("Views/AdminPage.xaml")]
+    [InlineData("Views/Admin/AdminProblemsView.xaml")]
     [InlineData("Views/SettingsPage.xaml")]
     public void NavigationArrows_MirrorWithTheirButtons(string file)
     {
         var document = XDocument.Load(Path.Combine(RepositoryFiles.Root, "src", "Granary.App", file));
         var arrows = document.Descendants().Where(node =>
-            (string?)node.Attribute("Glyph") is "\uE72B" or "\uE72A" or "\uE76B" or "\uE76C").ToList();
+            (string?)node.Attribute("Glyph") is "\uE72B" or "\uE72A" or "\uE76B" or "\uE76C" or "\uE892").ToList();
 
         Assert.NotEmpty(arrows);
         Assert.All(arrows, arrow => Assert.Equal("True", (string?)arrow.Attribute("MirroredWhenRightToLeft")));
+    }
+
+    [Theory]
+    [InlineData("Views/WatchPartyRoomPage.xaml", "ViewModel.InviteText, Mode=OneWay")]
+    [InlineData("Views/CollectionEditorPage.xaml", "ViewModel.PosterLink, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged")]
+    [InlineData("Views/Admin/AdminActivityView.xaml", "ViewModel.IpQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged")]
+    [InlineData("Views/Admin/AdminPasswordResetDialog.xaml", "ViewModel.ResetUrl, Mode=OneWay")]
+    [InlineData("Views/ServersPage.xaml", "Url")]
+    [InlineData("Views/Settings/DevicesSettingsView.xaml", "IpAddress")]
+    [InlineData("Views/Admin/AdminUserDetailView.xaml", "IpAddress")]
+    public void RawAddresses_StayLeftToRightWhenDisplayedOrEdited(string file, string binding)
+    {
+        var document = XDocument.Load(Path.Combine(RepositoryFiles.Root, "src", "Granary.App", file));
+        var address = document.Descendants().Single(node => (string?)node.Attribute("Text") == $"{{x:Bind {binding}}}");
+
+        Assert.Equal("LeftToRight", address.AncestorsAndSelf().Attributes("FlowDirection").FirstOrDefault()?.Value);
     }
 
     [Theory]

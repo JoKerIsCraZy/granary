@@ -139,7 +139,7 @@
                                 <TextBlock Text="{x:Bind Username, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis" />
                                 <TextBlock Text="{x:Bind Profile, Mode=OneWay}" Style="{StaticResource LiveSecondary}" Visibility="{x:Bind HasProfile, Mode=OneWay}" />
                                 <TextBlock Text="{x:Bind Client, Mode=OneWay}" Style="{StaticResource LiveSecondary}" Visibility="{x:Bind HasClient, Mode=OneWay}" />
-                                <HyperlinkButton Padding="0" FontSize="11" MinHeight="16" Tag="{x:Bind ClientIp, Mode=OneWay}" Click="OnLookupAddressClick"
+                                <HyperlinkButton Padding="0" FontSize="11" MinHeight="16" FlowDirection="LeftToRight" Tag="{x:Bind ClientIp, Mode=OneWay}" Click="OnLookupAddressClick"
                                                  Visibility="{x:Bind HasClientIp, Mode=OneWay}" Content="{x:Bind local:AdminActivityView.AddressLine(ClientIp, Location), Mode=OneWay}" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Spacing="3">
@@ -204,7 +204,7 @@
                         <TextBlock Text="{x:Bind Username, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis" />
                         <TextBlock Text="{x:Bind Profile, Mode=OneWay}" Style="{StaticResource LiveSecondary}" Visibility="{x:Bind HasProfile, Mode=OneWay}" />
                         <TextBlock Text="{x:Bind Client, Mode=OneWay}" Style="{StaticResource LiveSecondary}" Visibility="{x:Bind HasClient, Mode=OneWay}" />
-                        <HyperlinkButton Padding="0" FontSize="11" MinHeight="16" Tag="{x:Bind ClientIp, Mode=OneWay}" Click="OnLookupAddressClick"
+                        <HyperlinkButton Padding="0" FontSize="11" MinHeight="16" FlowDirection="LeftToRight" Tag="{x:Bind ClientIp, Mode=OneWay}" Click="OnLookupAddressClick"
                                          Visibility="{x:Bind HasClientIp, Mode=OneWay}" Content="{x:Bind local:AdminActivityView.AddressLine(ClientIp, Location), Mode=OneWay}" />
                     </StackPanel>
                     <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
@@ -291,7 +291,7 @@
                         </Grid.ColumnDefinitions>
                         <!-- WinUI's template keeps the text at the top of a box taller than 32 px, so the field takes the sign-in fields'
                              padding (SiloAuthTextBoxStyle), which centres the address at Lookup's 36 px. -->
-                        <TextBox Text="{x:Bind ViewModel.IpQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        <TextBox FlowDirection="LeftToRight" Text="{x:Bind ViewModel.IpQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  PlaceholderText="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.placeholder')}" Padding="12,8,8,8" VerticalAlignment="Center"
                                  AutomationProperties.Name="{x:Bind t:AppText.Get('granary.admin.activity.ipAddress')}" KeyDown="OnIpKeyDown" />
                         <Button Grid.Column="1" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Command="{x:Bind ViewModel.LookupCommand}">
@@ -781,7 +781,7 @@
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Visibility="{x:Bind HasClientIp, Mode=OneWay}">
                                         <TextBlock Text="{x:Bind t:AppText.Get('granary.admin.activity.address')}" Style="{StaticResource ActivityDetailLabelStyle}" />
-                                        <TextBlock Text="{x:Bind local:AdminActivityView.AddressLine(ClientIp, Location), Mode=OneWay}" Style="{StaticResource ActivityDetailValueStyle}" />
+                                        <TextBlock FlowDirection="LeftToRight" Text="{x:Bind local:AdminActivityView.AddressLine(ClientIp, Location), Mode=OneWay}" Style="{StaticResource ActivityDetailValueStyle}" />
                                         <HyperlinkButton Content="{x:Bind t:AppText.Get('granary.admin.activity.lookUp')}" FontSize="11" Padding="8,0" Click="OnLookupAddressClick"
                                                          Tag="{x:Bind ClientIp, Mode=OneWay}" />
                                     </StackPanel>
