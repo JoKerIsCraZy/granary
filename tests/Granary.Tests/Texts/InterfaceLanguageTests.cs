@@ -152,6 +152,25 @@ public sealed class InterfaceLanguageTests
         Assert.All(arrows, arrow => Assert.Equal("True", (string?)arrow.Attribute("MirroredWhenRightToLeft")));
     }
 
+    [Fact]
+    public void PageTurnsAndProgress_FollowTheBookEvenWhenTheInterfaceReadsTheOtherWay()
+    {
+        XNamespace xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
+        var page = XDocument.Load(Path.Combine(RepositoryFiles.Root, "src", "Granary.App", "Views", "ReaderPage.xaml"));
+        XElement Element(string name) => page.Descendants().Single(node => (string?)node.Attribute(xaml + "Name") == name);
+
+        const string direction = "{x:Bind ReadingDirection(ViewModel.TurnsRightToLeft), Mode=OneWay}";
+        Assert.Equal(direction, (string?)Element("Scrub").Attribute("FlowDirection"));
+        Assert.Same(Element("Previous").Parent, Element("Next").Parent);
+        foreach (string name in new[] { "Previous", "Next" })
+        {
+            var arrow = Element(name).Descendants().Single(node => node.Name.LocalName == "FontIcon");
+            Assert.Equal("True", (string?)arrow.Attribute("MirroredWhenRightToLeft"));
+            Assert.Equal(direction, arrow.AncestorsAndSelf().Attributes("FlowDirection").First().Value);
+        }
+        Assert.DoesNotContain(Element("Leave").AncestorsAndSelf().Attributes("FlowDirection"), a => a.Value == direction);
+    }
+
     [Theory]
     [InlineData("Views/WatchPartyRoomPage.xaml", "ViewModel.InviteText, Mode=OneWay")]
     [InlineData("Views/CollectionEditorPage.xaml", "ViewModel.PosterLink, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged")]

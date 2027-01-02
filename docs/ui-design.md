@@ -2739,8 +2739,10 @@ edited or deleted only with its version. The page can follow the next chapter of
 Text uses light, sepia or dark paper. Choose a reading profile or adjust font, size, spacing, width, brightness,
 direction, writing mode, spread and scrolling. The reading ruler can be dragged or moved with Up and Down.
 Windows voices can read a selection or the remaining chapter. PDF and comic pages are images, without text
-search or speech. Page Up and Page Down turn pages. Left and Right follow reading direction. Back returns to
-the previous page. An unsupported, encrypted or damaged file offers a retry and alternate versions when available.
+search or speech. Page Up and Page Down turn pages. Left and Right, the page arrows and the progress slider
+follow the book's reading direction, even when the interface reads the other way. Vertical text advances to the
+left. This writing mode leaves PDF and comic page turns alone. Back returns to the previous page. An unsupported,
+encrypted or damaged file offers a retry and alternate versions when available.
 
 ## Player
 

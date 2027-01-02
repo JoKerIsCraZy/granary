@@ -87,16 +87,19 @@
                     <Button x:Name="PanelToggle" Style="{StaticResource ReaderIcon}" Click="OnTogglePanel">
                         <FontIcon x:Name="PanelGlyph" Glyph="&#xE8A0;" FontSize="16" />
                     </Button>
-                    <Button x:Name="Previous" Style="{StaticResource ReaderIcon}" Click="OnPrevious"
-                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.previousPage')}"
-                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.previousPage')}">
-                        <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="16" />
-                    </Button>
-                    <Button x:Name="Next" Style="{StaticResource ReaderIcon}" Click="OnNext"
-                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.nextPage')}"
-                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.nextPage')}">
-                        <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="16" />
-                    </Button>
+                    <StackPanel Orientation="Horizontal" Spacing="4"
+                                FlowDirection="{x:Bind ReadingDirection(ViewModel.TurnsRightToLeft), Mode=OneWay}">
+                        <Button x:Name="Previous" Style="{StaticResource ReaderIcon}" Click="OnPrevious"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.previousPage')}"
+                                ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.previousPage')}">
+                            <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="16" />
+                        </Button>
+                        <Button x:Name="Next" Style="{StaticResource ReaderIcon}" Click="OnNext"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.nextPage')}"
+                                ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.nextPage')}">
+                            <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="16" />
+                        </Button>
+                    </StackPanel>
                 </StackPanel>
                 <Button x:Name="SaveFile" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Height="32" MinHeight="0"
                         IsEnabled="False" Click="OnSaveFile" Padding="10,3" AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.downloadFile')}">
@@ -115,6 +118,7 @@
             </Grid.ColumnDefinitions>
             <FontIcon Glyph="&#xE8F1;" Foreground="{StaticResource SiloMutedBrush}" FontSize="16" />
             <Slider x:Name="Scrub" Grid.Column="1" Minimum="0" Maximum="1000" StepFrequency="1" SmallChange="5" LargeChange="50"
+                    FlowDirection="{x:Bind ReadingDirection(ViewModel.TurnsRightToLeft), Mode=OneWay}"
                     IsThumbToolTipEnabled="False" VerticalAlignment="Center" IsEnabled="False"
                     ValueChanged="OnScrub" AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.progress')}" />
             <TextBlock x:Name="Percent" Grid.Column="2" Style="{StaticResource ReaderSmall}" TextAlignment="End" MinWidth="44" />

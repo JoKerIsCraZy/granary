@@ -44,10 +44,11 @@ public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatch
     public partial ReaderFile? File { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Ready))]
+    [NotifyPropertyChangedFor(nameof(Ready), nameof(TurnsRightToLeft))]
     public partial ReaderBook? Book { get; private set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TurnsRightToLeft))]
     public partial ReaderSettings Settings { get; private set; } = new();
 
     [ObservableProperty]
@@ -59,6 +60,10 @@ public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatch
     public string Location { get; private set; } = "";
     public string? ContentId => _viewer?.ContentId;
     public bool Ready => !Busy && Book is not null && File is not null && _visit is not null;
+
+    // Match the arrow keys and swipes inside Reader/Surface.js. Image pages have no writing mode.
+    public bool TurnsRightToLeft => Settings.Rtl || (Book is { IsText: true } && Settings.WritingMode == "vertical-rl");
+
     public MangaChapter? NextChapter => Series.SkipWhile(c => c.ContentId != ContentId).Skip(1).FirstOrDefault();
 
     private EbookViewer? Actor(string id) => session is { State: SessionState.Ready, ActiveServer: { } server,
