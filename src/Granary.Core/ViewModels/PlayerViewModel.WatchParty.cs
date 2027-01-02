@@ -136,6 +136,7 @@ public sealed partial class PlayerViewModel
         }
         OnPropertyChanged(nameof(CanSeekInRoom));
         OnPropertyChanged(nameof(CanPauseInRoom));
+        _companion?.FollowRoom();
         FollowRoom(party);
     }
 

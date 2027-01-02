@@ -39,6 +39,29 @@ public sealed class MarkerPromptsTests
         Assert.Null(_prompts.Prompt);
     }
 
+    [Theory]
+    [InlineData(61, null)]
+    [InlineData(20, 120.0)]
+    public void APartThatSkipsItself_PlaysOnce_WhenTheViewerAskedToHearALineInIt(double line, double? target)
+    {
+        With(MarkerSettings.Default with { IntroSkipMode = MarkerSettings.Always });
+
+        _prompts.Hear(line);
+
+        Assert.Equal(target, At(60));
+    }
+
+    [Fact]
+    public void APartThatIsOnlyOffered_IsOfferedStill_WhenALineInItIsHeard()
+    {
+        With();
+
+        _prompts.Hear(61);
+        At(61);
+
+        Assert.Equal("Skip Intro", _prompts.Prompt?.Label);
+    }
+
     [Fact]
     public void Ask_GoesAwayAfterTenSecondsOfPlaying_AndComesBackWhenTheViewerSeeksIn()
     {

@@ -1339,11 +1339,19 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   can hide the button (below): `PlayerViewModel.ShowsSleepTimer` goes false, a running timer ends as Turn off ends it,
   and a hold the timer left after the end lets go (`NextUpFlow.Hold(false)` then starts the countdown). A tick reads the
   latest bar the player was told of, so one that waits behind a change from another thread does not run out.
+- **Watch Companion** (`ViewModels/Player/Companion`, `WatchCompanionApi`, `PlayerViewModel.Companion.cs`,
+  `Controls/Companion`; the web's `player/companion`, docs/api-contract.md 9.10): the page owns one
+  `WatchCompanionViewModel` and the player has it follow each title of the server (`IServerPlayback`) through
+  `ICompanionPlayer`, the little it may know of the player. Everything for one file (`CompanionScope`) ends with the file, the
+  title or the viewer; a new attempt for the same file only ends what was asked in the old one's name. `CompanionQuery` reads
+  and reads on, `RecapStarts` asks for a recap once. A replay starts a moment before its line and a marked part that skips
+  itself does not pass over it (`MarkerPrompts.Hear`). What a section tells goes once the playhead is back before the place it
+  tells up to (`CompanionPlayhead`, `PausePoint`). With its button hidden in Settings nothing of it runs.
 - **Player buttons** (`PlayerBar`, `PlayerButtonsLayout`, `PlayerViewModel.Buttons.cs`; Granary's own, Silo's clients
-  have no such editor): which of the eleven buttons on the right of the bar and in its More menu may show, and in which order, for each server
+  have no such editor): which of the twelve buttons on the right of the bar and in its More menu may show, and in which order, for each server
   and profile on this PC (`player-buttons.json`, by "server id/profile id", as `SidebarLayout` keeps the sidebar; the
   server keeps nothing). A `PlayerBar` is immutable: every `PlayerButton` in the profile's order and the hidden ones. A
-  profile's order names buttons by id (`volume`, `sleep_timer`, `audio`, `subtitles`, `chapters`, `settings`,
+  profile's order names buttons by id (`volume`, `sleep_timer`, `audio`, `subtitles`, `chapters`, `watch_companion`, `settings`,
   `fill`, `playback_info`, `edit_markers`, `mini_view`, `full_screen`); an id this Granary does not know is left out, and a
   button the order lacks, one an update added, takes its own place, after the one before it in the bar's own order, and
   shows. The order is written only when it is not the bar's own. A file that cannot be read shows today's bar and is

@@ -601,6 +601,53 @@ public sealed class ServerPlaybackTests
     }
 
     [Fact]
+    public async Task APause_HasItsNumber_BeforeTheServerTakesItsReport()
+    {
+        var playback = await _fixture.PlayingAsync();
+        var heard = new List<string>();
+        playback.PauseChanged += (_, pause) => heard.Add($"{(pause.IsPaused ? "pause" : "play")} {pause.Number}");
+        playback.ReportAccepted += (_, report) => heard.Add($"{report.SessionId == playback.SessionId} {report.Position} {report.IsPaused} {report.Pause}");
+
+        _fixture.Engine.RaiseState(Frame(20, paused: true));
+        await _fixture.AdvanceAsync(TimeSpan.FromSeconds(1));
+        _fixture.Engine.RaiseState(Frame(20));
+        _fixture.Engine.RaiseState(Frame(25, paused: true));
+
+        double source = 20 + playback.TimelineOffsetSeconds;
+        Assert.Equal(["pause 1", $"True {source} True 1", "play 1", "pause 2"], heard.Where(h => !h.Contains("False", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public async Task APositionAskedForNow_IsReported_OrNullWhenTheServerDidNotTakeIt()
+    {
+        var playback = await _fixture.PlayingAsync();
+        _fixture.Engine.RaiseState(Frame(33));
+
+        var taken = await playback.ReportNowAsync();
+        _fixture.Silo.On(HttpMethod.Post, ProgressPath, ScriptedSilo.Problem(503, "unavailable"));
+        var refused = await playback.ReportNowAsync();
+        await playback.StopAsync();
+
+        Assert.Equal((playback.TimelineOffsetSeconds + 33, false, 0), (taken!.Position, taken.IsPaused, taken.Pause));
+        Assert.Null(refused);
+        Assert.Null(await playback.ReportNowAsync());
+    }
+
+    [Fact]
+    public async Task TheAttempt_IsNamedWhileItsSessionPlays()
+    {
+        var playback = _fixture.Create();
+        Assert.Null(playback.AttemptId);
+
+        playback = await _fixture.PlayingAsync();
+        string? attempt = playback.AttemptId;
+
+        Assert.Equal(_fixture.Body(HttpMethod.Post, StartPath).GetProperty("playback_attempt_id").GetString(), attempt);
+        await playback.StopAsync();
+        Assert.Null(playback.AttemptId);
+    }
+
+    [Fact]
     public async Task ThePauseOfAStreamThatBrokeOff_IsNoPause()
     {
         // mpv pauses a moment before it says the stream ended (keep-open); the viewer paused nothing.

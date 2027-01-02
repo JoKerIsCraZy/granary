@@ -115,6 +115,11 @@ public sealed partial class PlayerPage
             // Only Esc, Esc is the way out that keeps full screen for the next title (PlayerFullScreen).
             _fullScreen.ForgetEscape();
         }
+        if (ClosesCompanion(e))
+        {
+            e.Handled = true;
+            return;
+        }
         // Holding Back after hiding the controls must not show them again. Text fields
         // keep Backspace, and the docked bar leaves Back to the page.
         if (e.KeyStatus.WasKeyDown && (e.Key == VirtualKey.Enter || (IsBack(e.Key) && !IsDocked && AcceptsShortcut())))
@@ -515,7 +520,8 @@ public sealed partial class PlayerPage
         {
             return false;
         }
-        return FocusManager.GetFocusedElement(XamlRoot) is not (TextBox or PasswordBox or RichEditBox) && !HasOpenMenu() && !IsPanelOpen;
+        return FocusManager.GetFocusedElement(XamlRoot) is not (TextBox or PasswordBox or RichEditBox) && !HasOpenMenu() && !IsPanelOpen
+            && !HasFocusInCompanion();
     }
 
     // Ctrl+Left and Ctrl+Right with no other modifier: Ctrl takes the place of the Mac's ⌘.

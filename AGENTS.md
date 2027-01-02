@@ -121,6 +121,9 @@ classes in `tests/Granary.Tests/Fakes`.
   `Visibility` generates broken code (`Controls/AddSubtitlesPanel.xaml.cs`). Do not put an `x:Bind` function inside
   a `Run` (use separate `TextBlock`s), and do not pass an indexer into a function (`Fn(List[0].X)`): both break the
   XAML compiler.
+- **x:Bind functions and null:** when a value a function takes turns null, the function is not called again and the element keeps
+  what it showed. Bind a `bool` of the view model instead (`PreviouslyViewModel.IsShowingEarlier`), or set it from code
+  (`CompanionNoticeView`).
 - **x:Bind and shared objects:** `x:Bind` calls a static function once for all places on a page that pass the same constants and
   gives them the one result. An icon's `Geometry` cannot belong to two elements, so the page throws as it opens: let a small
   control draw its own.

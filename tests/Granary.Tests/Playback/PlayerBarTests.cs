@@ -8,8 +8,8 @@ public sealed class PlayerBarTests
     private static readonly PlayerButton[] Today =
     [
         PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Audio, PlayerButton.Subtitles, PlayerButton.Chapters,
-        PlayerButton.Settings, PlayerButton.Fill, PlayerButton.PlaybackInfo, PlayerButton.EditMarkers, PlayerButton.MiniView,
-        PlayerButton.FullScreen,
+        PlayerButton.Companion, PlayerButton.Settings, PlayerButton.Fill, PlayerButton.PlaybackInfo, PlayerButton.EditMarkers,
+        PlayerButton.MiniView, PlayerButton.FullScreen,
     ];
 
     [Fact]
@@ -63,16 +63,17 @@ public sealed class PlayerBarTests
     {
         Assert.Equal(
             [PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Audio, PlayerButton.Subtitles, PlayerButton.Chapters,
-             PlayerButton.Settings, null, PlayerButton.FullScreen],
+             PlayerButton.Companion, PlayerButton.Settings, null, PlayerButton.FullScreen],
             PlayerBar.Default.Rail(isCompact: false));
         Assert.Equal([PlayerButton.Fill, PlayerButton.PlaybackInfo, PlayerButton.EditMarkers, PlayerButton.MiniView],
             PlayerBar.Default.More(isCompact: false));
     }
 
     [Fact]
-    public void ACompactBar_LeavesSubtitlesSettingsAndFullScreen_AndMoreStartsWithTheVolume()
+    public void ACompactBar_LeavesSubtitlesCompanionSettingsAndFullScreen_AndMoreStartsWithTheVolume()
     {
-        Assert.Equal([PlayerButton.Subtitles, PlayerButton.Settings, null, PlayerButton.FullScreen], PlayerBar.Default.Rail(isCompact: true));
+        Assert.Equal([PlayerButton.Subtitles, PlayerButton.Companion, PlayerButton.Settings, null, PlayerButton.FullScreen],
+            PlayerBar.Default.Rail(isCompact: true));
         Assert.Equal(
             [PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Audio, PlayerButton.Chapters, PlayerButton.Fill,
              PlayerButton.PlaybackInfo, PlayerButton.EditMarkers, PlayerButton.MiniView],
@@ -83,7 +84,7 @@ public sealed class PlayerBarTests
     public void More_FollowsTheProfilesOrder_AndStandsAtTheFirstOfItsOwnButtons()
     {
         var bar = PlayerBar.Default.WithMoved(PlayerButton.MiniView, -1);
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < 7; i++)
         {
             bar = bar.WithMoved(PlayerButton.Fill, -1);
         }
@@ -123,8 +124,8 @@ public sealed class PlayerBarTests
 
         Assert.Equal(
             [PlayerButton.FullScreen, PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Audio, PlayerButton.Subtitles,
-             PlayerButton.Chapters, PlayerButton.Settings, PlayerButton.Fill, PlayerButton.PlaybackInfo, PlayerButton.EditMarkers,
-             PlayerButton.MiniView],
+             PlayerButton.Chapters, PlayerButton.Companion, PlayerButton.Settings, PlayerButton.Fill, PlayerButton.PlaybackInfo,
+             PlayerButton.EditMarkers, PlayerButton.MiniView],
             bar.Order);
         Assert.True(bar.Shows(PlayerButton.Chapters));
     }

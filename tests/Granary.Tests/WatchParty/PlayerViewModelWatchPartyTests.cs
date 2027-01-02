@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json;
 using Granary.Core.Abstractions;
 using Granary.Core.Api.Catalog;
+using Granary.Core.Api.Companion;
 using Granary.Core.Api.Playback;
 using Granary.Core.Api.Requests;
 using Granary.Core.Api.WatchParty;
@@ -10,6 +11,7 @@ using Granary.Core.Playback;
 using Granary.Core.Remote;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Player;
+using Granary.Core.ViewModels.Player.Companion;
 using Granary.Core.WatchParty;
 using Granary.Tests.Fakes;
 using Granary.Tests.Playback;
@@ -129,6 +131,46 @@ public sealed class PlayerViewModelWatchPartyTests : IAsyncDisposable
         Assert.False(_engine.Current.IsPaused);
         await ServerPlaybackFixture.Until(() => Socket.Sent.Any(f => f.Contains("\"transport_request\"", StringComparison.Ordinal)), "the request");
         Assert.Contains(Socket.Sent, f => f.Contains("\"action\":\"pause\"", StringComparison.Ordinal));
+    }
+
+    // The companion beside the room's title, with one line said before the playhead.
+    private async Task<WatchCompanionViewModel> CompanionAsync(PlayerViewModel player)
+    {
+        string watch = "api/v2/watch/" + Uri.EscapeDataString("movie:heat");
+        _silo.On(HttpMethod.Get, "api/v2/capabilities/watch-companion", ScriptedSilo.Json(HttpStatusCode.OK,
+                """{ "state": "available", "allowed": true, "recaps": false, "ask": false }"""))
+            .On(HttpMethod.Get, watch + "/dialogue/lines", ScriptedSilo.Json(HttpStatusCode.OK,
+                """{ "state": "ready", "lines": [ { "start_seconds": 20, "text": "Who is there?" } ] }"""));
+        _session.Account = new("1", "alex", "", "user", [], true, false, null);
+        var companion = new WatchCompanionViewModel(new WatchCompanionApi(_silo.Http), _session, new ImmediateDispatcher(), _time);
+        Playback.PlayingFileId = "77";
+        Playback.AttemptId = "att-1";
+        player.AttachCompanion(companion);
+        await ServerPlaybackFixture.Until(() => companion.IsOffered, "the companion");
+        companion.ToggleCommand.Execute(null);
+        await ServerPlaybackFixture.Until(() => companion.JustSaid!.Lines.Count == 1, "the lines");
+        return companion;
+    }
+
+    [Theory]
+    [InlineData("host", true, "Select a line to replay.")]
+    [InlineData("guest", false, "Only the host can seek in a Watch Party.")]
+    public async Task TheCompanionsLines_AreButtonsForTheHostAlone(string role, bool canSelect, string footer)
+    {
+        var companion = await CompanionAsync(await PlayingAsync(role));
+
+        Assert.Equal((canSelect, footer), (companion.JustSaid!.Lines[0].CanSelect, companion.JustSaid.Footer));
+    }
+
+    [Fact]
+    public async Task ARoomThatGoesBack_MovesTheCompanionsLinesBack()
+    {
+        var companion = await CompanionAsync(await PlayingAsync("guest"));
+        Assert.Equal("Before 0:30", companion.JustSaid!.Scope);
+
+        At(25);
+
+        Assert.Equal("Before 0:25", companion.JustSaid.Scope);
     }
 
     [Fact]

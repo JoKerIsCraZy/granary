@@ -1579,6 +1579,8 @@
   "@granary.settings.playerButtons.audioNote": { "description": "Settings → Playback → Player buttons: under Audio tracks." },
   "granary.settings.playerButtons.chaptersNote": "Shows when a title has chapters.",
   "@granary.settings.playerButtons.chaptersNote": { "description": "Settings → Playback → Player buttons: under Chapters." },
+  "granary.settings.playerButtons.companionNote": "Shows when your Silo server offers it.",
+  "@granary.settings.playerButtons.companionNote": { "description": "Settings → Playback → Player buttons: under Watch Companion, a panel in the player with recaps and questions about the story." },
   "granary.settings.playerButtons.description": "Which buttons the player shows on the right of its controls, and in which order, for this profile on this PC. Some show only when a title has what they need. A hidden button's keys do nothing too, such as C for Subtitles.",
   "@granary.settings.playerButtons.description": { "description": "Settings → Playback: under Player buttons. C is the keyboard key of Subtitles; keep it." },
   "granary.settings.playerButtons.editMarkersNote": "Shows when your account may edit markers.",

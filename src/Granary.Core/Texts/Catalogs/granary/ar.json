@@ -789,6 +789,7 @@
   "granary.settings.sound.speakersDescription": "أقصى عدد من القنوات يرسله Granary إلى الجهاز. يتبع خيار «تلقائي» إعداد الجهاز في Windows.",
   "granary.settings.playerButtons.audioNote": "يظهر عندما يحتوي العنوان على مسارات صوتية.",
   "granary.settings.playerButtons.chaptersNote": "يظهر عندما يحتوي العنوان على فصول.",
+  "granary.settings.playerButtons.companionNote": "يظهر عندما يوفّر خادم Silo هذه الميزة.",
   "granary.settings.playerButtons.description": "الأزرار التي يعرضها المشغّل على يمين عناصر التحكم وترتيبها، لهذا الملف الشخصي على هذا الكمبيوتر. يظهر بعضها فقط عندما يحتوي العنوان على ما تحتاجه. ولا تعمل أيضًا مفاتيح الزر المخفي، مثل C للترجمة.",
   "granary.settings.playerButtons.editMarkersNote": "يظهر عندما يُسمح لحسابك بتعديل العلامات.",
   "granary.settings.playerButtons.fullScreen": "ملء الشاشة",

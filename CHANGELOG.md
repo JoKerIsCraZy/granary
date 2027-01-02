@@ -14,6 +14,8 @@ release's section is what its update says it changes (docs/release.md).
 
 - **Settings → Playback → Sound:** choose the output device, stereo, 5.1 or 7.1, surround passthrough for a receiver or
   soundbar, and exclusive mode.
+- **Watch Companion:** ask about the story, see what was just said and catch up on what happened so far, right in the player,
+  when your Silo server offers it.
 - **Countdown to the next episode:** choose how long it runs, from 5 to 30 seconds (Settings → Playback).
 
 ### Changed

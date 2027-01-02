@@ -412,6 +412,16 @@ public sealed class MarkerPrompts
         return part.EndSeconds;
     }
 
+    /// <summary>The viewer plays a line at <paramref name="seconds"/>: the part around it that would skip itself plays too.</summary>
+    public void Hear(double seconds)
+    {
+        bool skipsIntro = _settings.IntroSkipMode == MarkerSettings.Always;
+        foreach (var part in _markers.Where(m => m.Contains(seconds) && (m.Kind == WatchMarkerKinds.Intro ? skipsIntro : SkipsItself(m))))
+        {
+            _resolved.Add(part);
+        }
+    }
+
     /// <summary>
     /// The viewer turned the timed pill away (Esc): it goes and its part is not offered again. False when none shows, or
     /// only a pill back with the controls, which claims no Esc.

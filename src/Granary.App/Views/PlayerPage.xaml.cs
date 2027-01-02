@@ -82,6 +82,7 @@ public sealed partial class PlayerPage : Page
         InitializeDock();
         InitializeNotices();
         InitializePartyPanel();
+        InitializeCompanion();
         InitializeDiagnosis();
         InitializeVolume();
         InitializeHud();
@@ -252,6 +253,7 @@ public sealed partial class PlayerPage : Page
         StopNextUpStill();
         StopSubtitlePanels();
         StopPartyPanel();
+        StopCompanion();
         _taskbarToolbar?.Dispose();
         _taskbarToolbar = null;
         _systemMedia?.Dispose();

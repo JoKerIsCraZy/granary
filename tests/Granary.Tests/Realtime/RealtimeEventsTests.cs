@@ -204,6 +204,19 @@ public sealed class RealtimeEventsTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task AChangeOfTheAccountsAccess_IsTold_ForTheFollowedProfileOnly()
+    {
+        await StartedAsync();
+        int changes = 0;
+        _events.AccessChanged += (_, _) => changes++;
+
+        _events.Handle(new EventsFrame(EventsFrameTypes.AccessChanged), "8");
+        _events.Handle(new EventsFrame(EventsFrameTypes.AccessChanged), "7");
+
+        Assert.Equal(1, changes);
+    }
+
+    [Fact]
     public async Task TheProfilesChange_ProgressAndACatchUp_AreTheViewers_AlsoInABurstWithTheCatalog()
     {
         var socket = await StartedAsync();

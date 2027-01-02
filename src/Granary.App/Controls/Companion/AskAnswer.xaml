@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An answer with its sources' numbers in the text, as the web's AskTab.tsx: a number leads to the line it stands for. -->
+<UserControl
+    x:Class="Granary.App.Controls.Companion.AskAnswer"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:companion="using:Granary.App.Controls.Companion"
+    xmlns:controls="using:Granary.App.Controls"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/SiloHud.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="PinStyle" TargetType="Button" BasedOn="{StaticResource SiloHudMiniButtonStyle}">
+                <Setter Property="MinWidth" Value="24" />
+                <Setter Property="MinHeight" Value="24" />
+                <Setter Property="Height" Value="24" />
+                <Setter Property="Margin" Value="1,0" />
+                <Setter Property="Padding" Value="4,0" />
+                <Setter Property="FontSize" Value="12" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <RichTextBlock x:Name="Words" Padding="16,0" FontFamily="{StaticResource SiloFontRegular}" FontSize="15" LineHeight="28" LineStackingStrategy="BlockLineHeight"
+                   Foreground="{StaticResource SiloHudPaperBrush}" TextWrapping="Wrap" HorizontalTextAlignment="DetectFromContent" IsTextSelectionEnabled="False" />
+</UserControl>

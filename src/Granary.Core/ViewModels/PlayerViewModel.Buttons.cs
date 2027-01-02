@@ -79,7 +79,12 @@ public sealed partial class PlayerViewModel
             return;
         }
         bool hidesSleepTimer = Bar.SleepTimer && !bar.SleepTimer;
+        bool changesCompanion = Bar.Companion != bar.Companion;
         Bar = bar;
+        if (changesCompanion)
+        {
+            FollowInCompanion();
+        }
         if (hidesSleepTimer)
         {
             EndSleepTimerWithItsButton();
