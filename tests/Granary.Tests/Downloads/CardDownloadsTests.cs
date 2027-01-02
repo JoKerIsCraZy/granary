@@ -478,9 +478,13 @@ public sealed class CardDownloadsTests : IAsyncDisposable
         var stopped = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _h.Silo.OnCancellable(HttpMethod.Get, ItemDetailFixture.ItemPath("mv_1"), async cancellationToken =>
         {
-            await using (cancellationToken.Register(() => stopped.TrySetResult()))
+            try
             {
                 await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            }
+            finally
+            {
+                stopped.TrySetResult();
             }
             return new HttpResponseMessage(HttpStatusCode.NoContent);
         });
