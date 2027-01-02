@@ -23,7 +23,7 @@ public sealed partial record DeviceSettingDefinition(string Key, int Revision, s
 
     public IReadOnlyList<string> Options => Key switch
     {
-        "ui.app_language" => AppLanguages,
+        "ui.app_language" => AppLanguage.Enabled,
         "playback.audio_language" => MediaLanguages,
         "playback.subtitle_language" => SubtitleLanguages,
         _ => Choices ?? [],
@@ -33,6 +33,7 @@ public sealed partial record DeviceSettingDefinition(string Key, int Revision, s
     {
         "enum" => AppText.Get($"settingsManifest.{Key}.option.{option.Replace('-', '_')}"),
         "integerChoice" => option + " s",
+        "language_tag" when Key == "ui.app_language" => AppLanguage.Endonym(option) ?? NativeName(option),
         "language_tag" => NativeName(option),
         _ => option,
     };

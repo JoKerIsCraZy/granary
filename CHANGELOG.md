@@ -6,6 +6,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **App language** now offers all 39 Silo Web language options, including right-to-left layouts for Arabic and Hebrew.
+
 ## [0.7.1] - 2027-01-02
 
 ### Added

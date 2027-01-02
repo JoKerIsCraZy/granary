@@ -437,8 +437,7 @@ mpv closes: where no panel holds it, the new one can get its address, and that s
 ## Texts
 
 Granary shows its texts from Silo's translation catalogs, used by key as Silo's web uses them (silo-server
-`web/src/i18n/README.md` and `docs/architecture/i18n.md`), in English, Spanish, German, French, Brazilian Portuguese,
-Japanese and Simplified Chinese. Arabic ships too but is held back until Granary lays out right to left (below). A text
+`web/src/i18n/README.md` and `docs/architecture/i18n.md`), in all 39 web locales. A text
 the web has for the same place takes the web's key, and with it the web's English where Granary had worded it
 differently; a text only Granary has keeps its English under a key of its own. All of it is in
 `src/Granary.Core/Texts`.
@@ -464,9 +463,9 @@ differently; a text only Granary has keeps its English under a key of its own. A
 - **Formatting** (`MessageFormatter`, `PluralRules`) gives what react-intl gives for the same message: `{name}`; a
   number in the language's culture, without grouping in `{n}` and grouped in `#` and `{n, number}` (in Spanish from five
   digits on, as CLDR and the web have it); `select`; `plural`
-  with CLDR's cardinal rules for the eight languages, an exact value (`=0`) first and the offset applied; and rich-text
-  tags, whose children show as plain text (`AppText.Runs` keeps the tags, for inlines). In Arabic, printed values are
-  wrapped in Unicode isolates as on the web, and numbers take the digits of the format locale (below): Arabic-Indic
+  with CLDR's cardinal rules for the shipped languages, an exact value (`=0`) first and the offset applied; and rich-text
+  tags, whose children show as plain text (`AppText.Runs` keeps the tags, for inlines). In Arabic and Hebrew, printed values are
+  wrapped in Unicode isolates as on the web. Arabic takes the digits of the format locale (below): Arabic-Indic
   with Arabic marks where it writes them (`ar`, `ar-EG`), Latin with Latin marks where it does not (`ar-AE`), as the
   web's `ar-u-nu-…` locale; an English fallback keeps Latin digits. Strings are never changed.
 - **Dates and numbers** (`FormatLocale`, `DateText`, `NumberText`) follow the web's format locale (`lib/appLocale.ts`,
@@ -532,14 +531,14 @@ differently; a text only Granary has keeps its English under a key of its own. A
   must be in the English catalog, the web's or Granary's, as the web's typecheck holds its keys to `en.json`.
 - **Choosing the language** (`AppLanguage.Resolve`): the profile's `ui.app_language`, then Windows' preferred languages,
   then English, each matched only against the enabled languages (`AppLanguage.Enabled`), as in Silo's apps. A language is
-  enabled as the web's `hasCatalog` decides it: each shipped language whose catalogs Granary carries (`TextCatalog.Ships`),
-  except one written right to left, which is Arabic: the web sets `dir="rtl"` for it, which mirrors the whole layout, and
-  Granary lays out only left to right. A profile that chose Arabic, and an Arabic Windows, get the next language in line,
-  else English. Matching follows the web's `lib/appLocale.ts`: a tag selects the shipped language (`AppLanguage.Shipped`: en,
-  es, de, fr, pt-BR, ja, zh-Hans, ar) with the same language and likely script, so `es-MX` is `es`, `pt` and `pt-PT` are
-  `pt-BR`, `zh`, `zh-CN` and `zh-SG` are `zh-Hans`, and `zh-TW`, `zh-HK` and `zh-Hant` match nothing; English found in
-  Windows' list ends the search. Each shipped language has its name in itself ("Español", "Português (Brasil)", "简体中文";
-  `AppLanguage.Endonym`), from the web's fixed table rather than .NET's culture names, so every PC names them alike.
+  enabled once Granary carries both of its catalogs (`TextCatalog.AvailableLanguages`). Matching follows the web's
+  `lib/appLocale.ts`. The language and likely script must match, preferring a matching region. Bare `pt` and `pt-AO`
+  select `pt-BR`, while `pt-PT` selects European Portuguese. Chinese follows the explicit script or region (`zh-CN`
+  selects `zh-Hans`, `zh-TW` and `zh-HK` select `zh-Hant`). Norwegian `no` selects Bokmål (`nb`). English in the
+  Windows list ends the search. Both profile and device pickers use Silo's language order and native names.
+- **Writing direction** follows the app language. The window sets `Language` and `FlowDirection` before navigating.
+  Arabic and Hebrew mirror the interface. The Windows caption area, intro, server address, video, timeline, transport
+  and embedded web content keep their own orientation.
 - **The profile's language** (`AppLanguageSetting`): `ui.app_language` is read for every profile, as the web's
   `LocaleProvider` reads it (the effective value, so this PC's own `profile_device` row wins), at sign-in, with every
   server or profile, and each time Settings → Accessibility shows; a read that a choice overtook is dropped and made again

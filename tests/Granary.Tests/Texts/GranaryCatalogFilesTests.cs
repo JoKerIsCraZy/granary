@@ -48,9 +48,10 @@ public sealed partial class GranaryCatalogFilesTests
     [MemberData(nameof(Translations))]
     public void ATranslation_HasEveryEnglishKey_InTheEnglishOrder_WithoutNotes(string tag)
     {
-        var keys = Messages(tag).Select(message => message.Key).ToList();
+        var messages = Messages(tag);
 
-        Assert.Equal(EnglishKeys(), keys);
+        Assert.Equal(EnglishKeys(), messages.Select(message => message.Key));
+        Assert.All(messages, message => Assert.False(string.IsNullOrWhiteSpace(message.Value), $"{tag}: {message.Key}"));
     }
 
     /// <summary>The read-ahead buffer's row (Settings → Playback → This PC) speaks every shipped language, the English with its notes.</summary>

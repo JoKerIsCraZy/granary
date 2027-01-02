@@ -73,8 +73,8 @@ screenshots were taken on.</sub>
   Settings also include playback, language and subtitles, card badges and the sidebar's entries per profile, the app's
   language, servers, and About with Check for updates. Granary takes the server's accent colour.
 - **Library administration** lets administrators manage server folders, run scans and correct catalog matches.
-- **Languages:** English, Spanish, German, French, Brazilian Portuguese, Japanese and Simplified Chinese, in the
-  translations of Silo's web and apps where they have the text, chosen per profile or from Windows' languages.
+- **Languages** match all 39 choices in Silo Web. Granary follows Windows or your profile language after a restart.
+  Arabic and Hebrew use a right-to-left layout.
 - **Admin** (for a server's administrators): the Dashboard, Activity with the streams playing now,
   Insights with live stream cards and tables, interactive playback and usage charts, dashboard pins, media requests, reported issues and Users.
 
@@ -136,7 +136,7 @@ For development:
 - `--remote` (debug builds) shows a TV remote and a game controller on screen beside the window, to try Granary
   without them; VS Code's "Granary: with TV remote" starts it.
 - `--language <tag>` (debug builds) shows Granary's texts in another of the languages it ships, such as `de`, to check
-  translated texts; `ar` shows Arabic, which is not offered yet, left to right.
+  translated texts. Try `ar` or `he` to check the right-to-left layout.
 - Set `GRANARY_DATA_DIR` to an empty folder to keep servers, sign-ins, cache and logs out of your own
   `%LOCALAPPDATA%\Granary`, for example when you run a second copy.
 

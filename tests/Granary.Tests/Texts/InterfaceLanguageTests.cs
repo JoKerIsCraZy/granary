@@ -1,0 +1,101 @@
+using System.Xml.Linq;
+using Granary.Core.Texts;
+using Granary.Core.ViewModels.Admin;
+
+namespace Granary.Tests.Texts;
+
+public sealed class InterfaceLanguageTests
+{
+    [Fact]
+    public void CatalogDiscovery_LeavesOutMissingFilesAndPreservesTheOrder()
+    {
+        var available = TextCatalog.AvailableLanguages(["he", "en-XA", "pt-PT", "ar-XB", "en"]);
+
+        Assert.Equal(["he", "pt-PT", "en"], available);
+    }
+
+    [Fact]
+    public void TheDeviceEditor_OffersTheSameLanguagesAndNamesAsTheProfile()
+    {
+        var choice = Assert.IsType<DeviceSettingDefinition>(DeviceSettingDefinition.Find("ui.app_language"));
+
+        Assert.Equal(AppLanguage.Enabled, choice.Options);
+        Assert.All(choice.Options, tag => Assert.Equal(AppLanguage.Endonym(tag), choice.OptionName(tag)));
+    }
+
+    [Fact]
+    public void Hebrew_IsolatesAHostName_ButKeepsWesternDigits()
+    {
+        var hebrew = TextLanguage.Load("he");
+
+        Assert.True(hebrew.IsRightToLeft);
+        Assert.Null(hebrew.MessageDigits);
+        Assert.Contains("\u2068media.example.org\u2069", hebrew.Get("granary.addServer.connectingTo", [("address", "media.example.org")]),
+            StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("pt-PT", "1234")]
+    [InlineData("pt-BR", "1.234")]
+    [InlineData("pl", "1234")]
+    [InlineData("en", "1,234")]
+    public void MessageNumbers_GroupFourDigitsOnlyWhereTheLocaleDoes(string tag, string expected)
+    {
+        var catalog = TextFixtures.Catalog(tag, null, """{"granary.number":"{n, number}"}""");
+        var language = new TextLanguage(catalog, TextFixtures.EnglishCatalog(), logger: null);
+
+        Assert.Equal(expected, language.Get("granary.number", [("n", 1234)]));
+    }
+
+    [Theory]
+    [MemberData(nameof(WebCatalogFilesTests.Languages), MemberType = typeof(WebCatalogFilesTests))]
+    public void EachPickerLanguage_FormatsBothWebAndGranaryMessages(string tag)
+    {
+        var language = TextLanguage.Load(tag);
+
+        Assert.Equal(tag, language.Tag);
+        Assert.NotEmpty(language.Get("common.cancel"));
+        string empty = language.Get("granary.watchlist.titlesTabName", [("count", 0), ("attention", "no")]);
+        string titles = language.Get("granary.watchlist.titlesTabName", [("count", 5), ("attention", "no")]);
+        string attention = language.Get("granary.watchlist.titlesTabName", [("count", 5), ("attention", "yes")]);
+        Assert.NotEmpty(empty);
+        Assert.NotEmpty(titles);
+        Assert.NotEmpty(attention);
+        Assert.NotEqual(empty, titles);
+        Assert.NotEqual(titles, attention);
+    }
+
+    [Theory]
+    [InlineData("MainWindow.xaml", "Splash")]
+    [InlineData("Controls/ConnectPhonePanel.xaml", "QrImage")]
+    [InlineData("Controls/DeviceSignInPanel.xaml", "QrImage")]
+    [InlineData("Views/Settings/MpvConfigEditorView.xaml", "Editor")]
+    [InlineData("Views/PlayerPage.xaml", "VideoHost")]
+    [InlineData("Views/PlayerPage.xaml", "DockSeekBar")]
+    [InlineData("Views/PlayerPage.xaml", "Transport")]
+    [InlineData("Views/AddServerPage.xaml", "AddressBox")]
+    public void DirectionalSurfaces_AreNotMirroredWithTheInterface(string file, string name)
+    {
+        XNamespace xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
+        var document = XDocument.Load(Path.Combine(RepositoryFiles.Root, "src", "Granary.App", file));
+        var element = document.Descendants().Single(node => (string?)node.Attribute(xaml + "Name") == name);
+
+        Assert.Equal("LeftToRight", (string?)element.Attribute("FlowDirection"));
+    }
+
+    [Fact]
+    public void TheMiniPlayer_AndItsClickTargets_FollowTheSameLayoutDirection()
+    {
+        XNamespace xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
+        var page = XDocument.Load(Path.Combine(RepositoryFiles.Root, "src", "Granary.App", "Views", "PlayerPage.xaml"));
+        XElement Element(string name) => page.Descendants().Single(node => (string?)node.Attribute(xaml + "Name") == name);
+
+        var picture = Element("VideoFrame");
+        foreach (string name in new[] { "DockBar", "DockVideoButton", "DockVideoHover", "MiniPlayerButton" })
+        {
+            var overlay = Element(name);
+            Assert.Same(picture.Parent, overlay.Parent);
+            Assert.Equal((string?)picture.Attribute("FlowDirection"), (string?)overlay.Attribute("FlowDirection"));
+        }
+    }
+}

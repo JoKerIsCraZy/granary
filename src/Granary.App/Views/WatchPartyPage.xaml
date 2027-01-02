@@ -190,7 +190,7 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <!-- The web's code box (monospace, 18 px, 0.3 em apart, in capitals), its text kept in the middle. -->
-                                <TextBox Text="{x:Bind ViewModel.Code, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                <TextBox Text="{x:Bind ViewModel.Code, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"
                                          PlaceholderText="{x:Bind t:AppText.Get('web.watchTogether.hub.codePlaceholder')}"
                                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.watchTogether.hub.codeLabel')}" MinHeight="48" FontFamily="Consolas"
                                          FontSize="18" CharacterSpacing="300"

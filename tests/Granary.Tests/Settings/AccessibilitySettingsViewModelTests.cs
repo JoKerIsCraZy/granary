@@ -93,24 +93,30 @@ public sealed class AccessibilitySettingsViewModelTests : IDisposable
     public async Task ALanguageGranaryDoesNotOffer_StaysListedUnderItsName_AndThePageSaysGranaryFollowsTheDevice()
     {
         // As the web lists a stored tag it does not ship, so saving here never clears what another app chose.
-        Answer("it");
+        Answer("is");
 
         var page = await OpenAsync();
 
-        Assert.Equal(("it", "Italian"), (page.Choices[1].Value, page.Choices[1].Label));
-        Assert.Equal("it", page.SelectedChoice?.Value);
+        Assert.Equal(("is", "Icelandic"), (page.Choices[1].Value, page.Choices[1].Label));
+        Assert.Equal("is", page.SelectedChoice?.Value);
         Assert.Equal("This language isn't available in Granary yet, so Granary follows your device.", page.UnavailableNote);
     }
 
-    [Fact]
-    public async Task AShippedLanguageGranaryDoesNotOffer_IsNamedInItself()
+    [Theory]
+    [InlineData("ar", "العربية")]
+    [InlineData("he", "עברית")]
+    [InlineData("zh-Hant", "繁體中文")]
+    [InlineData("pt-PT", "Português (Portugal)")]
+    public async Task ANewlyAvailableLanguage_IsSelectedOnce_ByItsOwnName(string tag, string name)
     {
-        Answer("ar");
+        Answer(tag);
 
         var page = await OpenAsync();
 
-        Assert.Equal(("ar", "العربية"), (page.Choices[1].Value, page.Choices[1].Label));
-        Assert.NotEmpty(page.UnavailableNote);
+        Assert.Equal(name, Assert.Single(page.Choices, choice => choice.Value == tag).Label);
+        Assert.Equal(tag, page.SelectedChoice?.Value);
+        Assert.Empty(page.UnavailableNote);
+        Assert.Empty(Saved());
     }
 
     [Fact]

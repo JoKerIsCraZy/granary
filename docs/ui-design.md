@@ -2092,9 +2092,10 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   formats; Granary has its Language and Date & time groups, so the page's line is the settings manifest's own ("Language
   of the app's menus, buttons and messages. Separate from the audio, subtitle and metadata languages."). Language: "The language this app
   uses, saved for the active profile. Match device follows your PC's language." (the web says browser), with App
-  language, a select of Match device, then each language Granary offers by its own name, in the web's order: English,
-  Español, Deutsch, Français, Português (Brasil), 日本語, 简体中文. A language another Silo app chose that Granary does not
-  offer (Arabic, which needs a right-to-left layout, or one Silo does not ship) stays listed under its name, after Match
+  language, a select of Match device, then all 39 web locales by their own names in Silo's order. Arabic and Hebrew
+  mirror the interface after restart. The sidebar moves to the right and the arrow keys follow it. Video, playback
+  controls, QR codes, addresses and the mpv configuration keep their original direction. A language chosen by
+  another app that Granary does not offer stays listed after Match
   device, so saving here never clears it, with "This language isn't available in Granary yet, so Granary follows your
   device." under the select. The select is off until the profile's choice is read, which the page reads again each time
   it shows, coming back from another settings page too. A choice saves at once for the profile, as the web's does, and

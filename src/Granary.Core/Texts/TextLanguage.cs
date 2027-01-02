@@ -79,7 +79,7 @@ public sealed class TextLanguage
     /// </summary>
     public string Number(decimal number) => NumberText.Grouped(number, Formats);
 
-    /// <summary>Whether the language is written right to left: Arabic.</summary>
+    /// <summary>Whether the language is written right to left: Arabic or Hebrew.</summary>
     public bool IsRightToLeft { get; }
 
     /// <summary>

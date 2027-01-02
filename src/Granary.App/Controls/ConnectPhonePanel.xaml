@@ -21,11 +21,11 @@
 
         <!-- Scanners need dark modules on a light background; the image brings its own quiet zone. -->
         <Border Width="220" Height="220" HorizontalAlignment="Center" CornerRadius="10" Background="White">
-            <Image x:Name="QrImage" Stretch="Uniform" AutomationProperties.Name="{x:Bind QrName}" />
+            <Image x:Name="QrImage" FlowDirection="LeftToRight" Stretch="Uniform" AutomationProperties.Name="{x:Bind QrName}" />
         </Border>
 
         <StackPanel Spacing="4">
-            <TextBlock Text="{x:Bind ViewModel.AddressText, Mode=OneWay}" HorizontalAlignment="Center" FontFamily="Cascadia Mono, Consolas"
+            <TextBlock Text="{x:Bind ViewModel.AddressText, Mode=OneWay}" FlowDirection="LeftToRight" HorizontalAlignment="Center" FontFamily="Cascadia Mono, Consolas"
                        FontSize="16" Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HelpText="{x:Bind t:AppText.Get('granary.settings.phoneRemote.addressName')}" />
             <TextBlock Text="{x:Bind ViewModel.ServerHint, Mode=OneWay}" Style="{StaticResource SiloSettingsMutedTextStyle}" HorizontalAlignment="Center"
                        TextAlignment="Center" Visibility="{x:Bind controls:SettingsText.Shows(ViewModel.ServerHint), Mode=OneWay}" />

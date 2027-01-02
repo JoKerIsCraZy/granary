@@ -274,8 +274,8 @@ By hand, from the repository's root, signed in to the GitHub CLI:
 ## Translations
 
 Granary reuses the translations of Silo's web client by key. The web's catalogs are `web/src/locales/<tag>.json` in
-silo-server: one compiled message per key, in English (`en`) and seven translations (`de`, `es`, `fr`, `pt-BR`, `ja`,
-`zh-Hans`, `ar`). Granary takes only the keys it uses:
+silo-server. Granary keeps only the keys it uses, with the compiled messages for English and all 38 translations.
+The complete language list is in `texts.lock.json`.
 
 - `texts.lock.json` pins them. Its `web` entry names the `repository`, the full `commit`, the `path` of the catalogs in
   it, and in `sha256` the SHA-256 of each language's whole file, by language tag. Its `note` says the same in short.
@@ -296,7 +296,7 @@ a listed key. A key another language lacks is only reported: that language shows
 
 **A text of Granary's own.** A text the web lacks gets a `granary.<area>.<thing>` key in
 `src/Granary.Core/Texts/Catalogs/granary/en.json`, with an `@` note on where it sits, and its message in each of the
-seven other files of that folder in the same commit, in the English order (`GranaryCatalogFilesTests` fails otherwise).
+other catalogs in that folder in the same commit, in the English order (`GranaryCatalogFilesTests` fails otherwise).
 Where Silo's apps have a text for the same place (`.ref/silo-android/android-shared/src/androidMain/res/values*/strings_catalog.xml`,
 `.ref/silo-apple/iosApp/iosApp/Localizable.xcstrings`), take their English and translations and name the app's key in
 the note (`Silo apps: <key>`); otherwise translate it with the terms and voice of Silo's catalogs in each language
@@ -320,11 +320,11 @@ web's pseudo-locales `en-XA` and `ar-XB`, made for testing the web, are not take
 
 1. Add its tag to `sha256` in `texts.lock.json` with an empty value and run the script with `-Commit` (the pinned
    commit will do). That writes `src/Granary.Core/Texts/Catalogs/web/<tag>.json` and its SHA-256.
-2. Add the tag to `Tags` in `tests/Granary.Tests/Texts/WebCatalogFilesTests.cs`, which holds the catalogs and the lock
-   to that list.
+2. Add the language to the expected web list in `AppLanguageTests`. The file tests compare the lock and the two
+   catalog folders with the shipped languages.
 3. Teach `AppLanguage` (`src/Granary.Core/Texts/AppLanguage.cs`) the language, with tests in `AppLanguageTests`:
    - `Shipped` gets the tag, in the web's order;
-   - `Match` gets its language and script, and `LikelyScript` the script CLDR's likely subtags give the language
+   - `Match` and `ShippedScript` get its language and the script CLDR's likely subtags give the language
      (`new Intl.Locale(tag).maximize()` says it; where it differs by region, as Chinese does, list the regions);
    - `IsRightToLeft`, when it is written right to left.
 4. Give `PluralRules.Category` its CLDR cardinal rule, with cases in `PluralRulesTests` checked against
@@ -335,8 +335,10 @@ web's pseudo-locales `en-XA` and `ar-XB`, made for testing the web, are not take
 7. Translate Granary's own texts into `src/Granary.Core/Texts/Catalogs/granary/<tag>.json`, every key of the English
    file in its order (`GranaryCatalogFilesTests` takes the languages from `AppLanguage.Shipped`).
 
-The language ships then, and a debug build shows it with `--language <tag>`. Users get it once it is in
-`AppLanguage.Enabled` (docs/architecture.md, "Texts").
+Once both catalogs ship, the language appears in `AppLanguage.Enabled` (docs/architecture.md, "Texts").
+Test it in a debug build with `--language <tag>` and an empty `GRANARY_DATA_DIR`. Check the picker, restart with the
+saved language and check dates, numbers, plurals, layout and playback. For right-to-left languages, verify the video,
+timeline, sign-in codes and window controls as well.
 
 The source catalog that Silo translates in, `Silo-Server/silo-translations`, is private; the web's generated files in
 silo-server are public, under the AGPL with Silo's platform exception (`THIRD_PARTY_NOTICES.md`).

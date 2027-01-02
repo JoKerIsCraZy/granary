@@ -23,7 +23,7 @@ public sealed class FormatLocale
         // A sort order Windows may name after the culture (de-DE_phoneb) is no part of the locale.
         string name = culture.Name.Split('_')[0];
         IcuName = name.Length == 0 ? AppLanguage.English : name.Replace('-', '_');
-        GroupsFromFiveDigits = IcuNumbers.GroupsFourDigits(IcuName) is { } groups ? !groups : AppLanguage.Match(name) == "es";
+        GroupsFromFiveDigits = NeedsFiveDigits(IcuName);
         HourCycle = HourCycleOf(culture.DateTimeFormat.ShortTimePattern);
     }
 
@@ -41,9 +41,14 @@ public sealed class FormatLocale
 
     /// <summary>
     /// CLDR's minimumGroupingDigits 2, as ICU's number formatter gives it: Spanish writes 1234 but 12.345, as
-    /// Intl.NumberFormat does; .NET always groups. Without ICU, Spanish alone.
+    /// Intl.NumberFormat does; .NET always groups.
     /// </summary>
     internal bool GroupsFromFiveDigits { get; }
+
+    // ICU knows regional differences (es-MX and es-ES). Without it use the shipped locales' CLDR defaults.
+    internal static bool NeedsFiveDigits(string locale) =>
+        IcuNumbers.GroupsFourDigits(locale) is { } groups ? !groups
+            : AppLanguage.Match(locale) is "es" or "pt-PT" or "it" or "pl" or "hu" or "sl" or "lv" or "et" or "bg";
 
     /// <summary>
     /// The clock of the culture's short time, <c>H</c> for 24 hours or <c>h</c> for 12, as Windows' own time format sets

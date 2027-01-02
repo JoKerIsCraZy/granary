@@ -55,7 +55,7 @@ public sealed partial class PluginAppPage : Page
     {
         TearDown();
         // Out of sight until the page shows, so no blank page flashes up.
-        var web = new WebView2 { DefaultBackgroundColor = (Color)Application.Current.Resources["SiloBackgroundColor"], Opacity = 0 };
+        var web = new WebView2 { FlowDirection = FlowDirection.LeftToRight, DefaultBackgroundColor = (Color)Application.Current.Resources["SiloBackgroundColor"], Opacity = 0 };
         AutomationProperties.SetName(web, ViewModel.Title);
         _web = web;
         WebHost.Child = web;

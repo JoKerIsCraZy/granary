@@ -24,8 +24,8 @@ namespace Granary.App;
 
 // A TV remote on a media PC, or the keyboard alone, as Silo's TV app: the arrows move focus, OK picks, and Back climbs out
 // (BackLadder). Remotes send keys: the arrows, Enter, and Esc, Backspace or Browser Back for their Back button. Focus is
-// remembered per page, so Back and Right out of the sidebar return to the card it was on. Up at a page's top edge goes to
-// the administrator's activity indicator while it shows (MainWindow.Activity.cs), Down or Left from it back to the page.
+// remembered per page, so leaving the sidebar returns to the last card. Up at a page's top edge goes to
+// the administrator's activity indicator while it shows (MainWindow.Activity.cs). Down returns to the page.
 public sealed partial class MainWindow
 {
     // How long a page opened or returned to may take to show the element focus belongs on, and how often it is looked for.
@@ -155,12 +155,16 @@ public sealed partial class MainWindow
         _ => FocusNavigationDirection.None,
     };
 
+    // FocusManager takes physical directions. The sidebar moves with the language of the window.
+    private FocusNavigationDirection TowardSidebar =>
+        Root.FlowDirection == FlowDirection.RightToLeft ? FocusNavigationDirection.Right : FocusNavigationDirection.Left;
+
     // What an arrow does before XAML moves focus with it. A game controller's D-pad goes the same way
     // (MainWindow.Controller.Pages.cs).
     private bool TakesArrowFirst(FocusNavigationDirection arrow, bool repeat) => GuideAround(FocusedElement())?.MoveFocus(arrow) == true || arrow switch
     {
-        FocusNavigationDirection.Right => MovesAlongDock(arrow) || StopsAtRowEnd() || LeavesRadioGroup(arrow, repeat),
-        FocusNavigationDirection.Left => MovesAlongDock(arrow) || LeavesRadioGroup(arrow, repeat),
+        FocusNavigationDirection.Left or FocusNavigationDirection.Right =>
+            MovesAlongDock(arrow) || (arrow != TowardSidebar && StopsAtRowEnd(arrow)) || LeavesRadioGroup(arrow, repeat),
         FocusNavigationDirection.Down => MovesAlongDock(arrow) || EntersDock(repeat) || LeavesRadioGroup(arrow, repeat),
         FocusNavigationDirection.Up => MovesAlongDock(arrow) || LeavesRadioGroup(arrow, repeat),
         _ => false,
@@ -173,8 +177,8 @@ public sealed partial class MainWindow
     // indicator.
     private bool TakesArrowLast(FocusNavigationDirection arrow, bool repeat) => arrow switch
     {
-        FocusNavigationDirection.Left => EnterSidebar(repeat) || LeaveActivity(repeat),
-        FocusNavigationDirection.Right => LeaveSidebar(repeat),
+        FocusNavigationDirection.Left or FocusNavigationDirection.Right =>
+            arrow == TowardSidebar ? EnterSidebar(repeat) || LeaveActivity(repeat) : LeaveSidebar(repeat),
         FocusNavigationDirection.Up => EnterActivity(repeat),
         FocusNavigationDirection.Down => LeaveActivity(repeat),
         _ => false,
@@ -301,7 +305,7 @@ public sealed partial class MainWindow
         }
     }
 
-    // Left at the page's left edge goes to the section's entry, not to whichever entry is nearest, as Up into the TV app's
+    // An arrow into the sidebar goes to the section's entry instead of whichever entry is nearest, as Up into the TV app's
     // menu bar does. A held key stops at the edge: crossing into the sidebar takes a new press.
     private bool EnterSidebar(bool repeat)
     {
@@ -309,7 +313,7 @@ public sealed partial class MainWindow
         {
             return false;
         }
-        var next = FocusManager.FindNextElement(FocusNavigationDirection.Left, new FindNextElementOptions { SearchRoot = root.Content });
+        var next = FocusManager.FindNextElement(TowardSidebar, new FindNextElementOptions { SearchRoot = root.Content });
         if (next is not null && AreaOf(next) == FocusArea.Content)
         {
             return false;
@@ -318,7 +322,7 @@ public sealed partial class MainWindow
         return repeat || FocusSidebarEntry() || (next is NavigationViewItem nearest && nearest.Focus(FocusState.Keyboard));
     }
 
-    // Right out of the sidebar goes back to where focus was on the page, else to its first element.
+    // An arrow out of the sidebar goes back to where focus was on the page, else to its first element.
     private bool LeaveSidebar(bool repeat)
     {
         if (repeat || AreaOf(FocusedElement()) != FocusArea.Sidebar || ShownPage is not Page page)
@@ -346,16 +350,15 @@ public sealed partial class MainWindow
         }
     }
 
-    // A row's last card keeps focus on Right, as the TV app's rows stop at their end: the arrows went on to whatever lay
-    // nearest, the "Explore all" link high up at the page's right edge.
-    private bool StopsAtRowEnd()
+    // As in the TV app, the last card keeps focus when moving along the row. Otherwise focus can jump to "Explore all".
+    private bool StopsAtRowEnd(FocusNavigationDirection direction)
     {
         if (FocusedElement() is not Button card || !IsCard(card) || Root.XamlRoot is not { } root
             || FindAncestorOrSelf<ItemsRepeater>(VisualTreeHelper.GetParent(card)) is not { Layout: StackLayout { Orientation: Orientation.Horizontal } } row)
         {
             return false;
         }
-        var next = FocusManager.FindNextElement(FocusNavigationDirection.Right, new FindNextElementOptions { SearchRoot = root.Content });
+        var next = FocusManager.FindNextElement(direction, new FindNextElementOptions { SearchRoot = root.Content });
         return next is null || !IsWithin(next, row);
     }
 
@@ -413,7 +416,7 @@ public sealed partial class MainWindow
     // A radio button keeps every arrow to move along its group, and checks each one it comes to, so focus never left a row
     // of tabs (the library's Recommended / Library / Collections) or the Watch Party's Host picks / Everyone votes, and
     // Down switched tabs. An arrow towards another radio of the group still moves along it; any other way focus goes where
-    // the arrow points (Left at the page's edge into the sidebar, Up at its top to the activity indicator), and with nothing
+    // the arrow points (into the sidebar at the page's edge, Up at its top to the activity indicator), and with nothing
     // that way it stays.
     private bool LeavesRadioGroup(FocusNavigationDirection direction, bool repeat)
     {
@@ -434,7 +437,7 @@ public sealed partial class MainWindow
         }
         if (next is not null && AreaOf(next) != FocusArea.Content)
         {
-            if (direction == FocusNavigationDirection.Left)
+            if (direction == TowardSidebar)
             {
                 EnterSidebar(repeat);
             }

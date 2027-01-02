@@ -102,6 +102,9 @@ public sealed partial class MainWindow : Window
         DownloadsActivity = downloadActivity;
         DownloadNotices = downloadNotices;
         InitializeComponent();
+        // The language applies on restart. Apply its direction before navigating, including to the signed-out pages.
+        Root.Language = AppText.Language.Tag;
+        Root.FlowDirection = AppText.Language.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         InitializeTrailers();
         InitializeThemeMusic();
         _railHover = DispatcherQueue.CreateTimer();

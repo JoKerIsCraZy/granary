@@ -232,14 +232,14 @@ independent client and not an official Silo product.
 
 ### Translations of Silo's web client
 
-`src/Granary.Core/Texts/Catalogs/web/<tag>.json` hold interface texts of Silo's web client in English and seven
+`src/Granary.Core/Texts/Catalogs/web/<tag>.json` hold interface texts of Silo's web client in English and 38
 translations, as Silo publishes them for its web client. They are not translations Silo made for Granary.
 
 | | |
 |---|---|
 | Source | `web/src/locales/<tag>.json` of <https://github.com/Silo-Server/silo-server> |
-| Commit | `df1ec5d0ae8096d87f31bf7dc199907afc815bb7` (2026-12-30), with each file's SHA-256 pinned in `texts.lock.json` |
-| Languages | `en`, `de`, `es`, `fr`, `pt-BR`, `ja`, `zh-Hans`, `ar` |
+| Commit | `1f43696fd22d94ada6df81fa0697b0e57ec34cc7` (2027-01-01), with each file's SHA-256 pinned in `texts.lock.json` |
+| Languages | `en`, `es`, `de`, `fr`, `pt-BR`, `pt-PT`, `nl`, `it`, `pl`, `tr`, `sv`, `da`, `nb`, `fi`, `cs`, `hr`, `hu`, `ro`, `sk`, `sl`, `ca`, `lt`, `lv`, `et`, `id`, `ms`, `vi`, `el`, `bg`, `ru`, `uk`, `hi`, `th`, `ja`, `ko`, `zh-Hans`, `zh-Hant`, `ar`, `he` |
 | Changes | Trimmed to the keys Granary uses (`src/Granary.Core/Texts/Catalogs/web-keys.txt`); each message is unchanged |
 | Copyright | Copyright (C) 2026 Silo Media L.L.C. and contributors |
 | License | AGPL-3.0-or-later with Silo's platform library exception (`PLATFORM-EXCEPTION.md` of silo-server), as Granary is |
