@@ -569,8 +569,9 @@ calls; never to other origins (artwork CDNs, S3). Sources:
 `silo-server/internal/auth/client_device.go:14-55`, `silo-server/internal/apiv2/device_header.go:24-57`,
 `silo-server/docs/settings-api.md:724-781`.
 
-The same requests carry `Accept-Language` with one tag, the language on screen (`AppText.Language`: `en`, `es`, `de`, `fr`,
-`pt-BR`, `ja` or `zh-Hans`), as Silo's Android and Apple apps send it. It is a hint for text the server writes for that
+The same requests carry `Accept-Language` with one tag, the language on screen (`AppText.Language.Tag`).
+Granary sends the selected catalog tag, including the region or script where applicable, such as `pt-PT` or
+`zh-Hant`. As in Silo's Android and Apple apps, it is a hint for text the server writes for that
 request: no answer depends on it yet, so the server sends no `Vary: Accept-Language`, and its plugin route proxy
 forwards it to plugins. Text the server writes for a profile rather than a request follows the profile's
 `ui.app_language` instead (`silo-server/docs/architecture/i18n.md`, "`Accept-Language`").
