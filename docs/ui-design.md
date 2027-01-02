@@ -33,7 +33,7 @@ face of the file it names, so use the `SiloFont<Weight>` resources together with
 
 | Style | Font | Use |
 |---|---|---|
-| `SiloDisplayTextStyle` | 56 / ExtraBold / tight | Title fallback on detail pages (when there is no logo), Search's empty page ("Search", 60 px) |
+| `SiloDisplayTextStyle` | 56 / ExtraBold / tight | Search's empty page ("Search", 60 px) |
 | `SiloPageTitleTextStyle` | 32 / Bold, −0.035 em | Page titles (`PageHeader`) |
 | `SiloPageSubtitleTextStyle` | 14 / Regular, line height 23, muted, 620 px at most | The line under a page title |
 | `SiloRowTitleTextStyle` | 20 / SemiBold | Row titles ("Continue Watching") |
@@ -48,7 +48,9 @@ Buttons: `SiloPrimaryButtonStyle` (accent pill: Play, Resume), `SiloSecondaryBut
 Mark watched), `SiloIconButtonStyle` (round: favourite, more), `SiloLinkButtonStyle` ("EXPLORE ALL"). The title bar's
 own buttons are drawn as Windows' caption buttons: `SiloTitleBarButtonStyle` (Full screen) and
 `SiloTitleBarCloseButtonStyle` (Close in full screen, red under the pointer).
-Chips: `SiloChipStyle` (year, rating, runtime), and `SiloAccentChipStyle` for one of them in the accent. `SiloQualityBadgeStyle`
+Chips: `SiloChipStyle` with `SiloChipTextStyle` (year, rating, runtime: the web's `metadata-badge`, a pill 26 high, the foreground at
+8 %, 11.2 px semibold capitals), and `SiloAccentChipStyle` with `SiloAccentChipTextStyle` for one of them in the accent, a series'
+status; `FactChips` lays them out, 8 apart and wrapping. `SiloQualityBadgeStyle`
 with `SiloQualityBadgeTextStyle` is the web's `QualityBadges` look for a file's quality ("1080P", "DD+ ATMOS"): the accent
 at 20 % round the accent at 10 %, radius 8, 8 px in and about 22 high, 11 px semibold capitals in the accent.
 
@@ -235,7 +237,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   `ScrollToTopButton` (a library's three tabs: the web's 36 px button with an arrow up at the bottom right, past 600 px, on a
   ground of its own since posters can lie under it; the A–Z bar ends above it. It glides up from at most three pages down and
   jumps from further, and a keyboard's focus goes on to the top of the page),
-  `DetailHero`, `DetailActions`, `DetailShelf`, `EpisodesSection` with `SeasonPicker`, `EpisodePickerPanel` and
+  `DetailHero` with `DetailPoster`, `DetailTitleText`, `FactChips`, `FoldingText` and `HeroCrewLine`, `DetailActions`, `DetailShelf`, `EpisodesSection` with `SeasonPicker`, `EpisodePickerPanel` and
   `SeasonDetailsPanel`, `DetailEpisodeCard`, `DetailEpisodePlaceholderCard`, `MissingStackCard`, `DetailExtrasSection`, `DetailExtraCard`,
   `DetailInfoPanel`, `DetailTrailerCard`, `PeopleShelf`, `PersonCreditCard`, `CrewList`
   (detail pages; a card with a person opens their page, one without, as a TMDB title's cast, is only a card),
@@ -764,8 +766,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   comes into view, with Load more for the keyboard and "Couldn’t load more titles." beside Try again. The web's texts
   for a row that does not exist, TMDB not answering, and nothing matching.
 - A title from TMDB (`TitlePage`, the web's `TitleDetail.tsx` / `ExternalTitleContent.tsx`): laid out like a library
-  title (backdrop, poster, "MOVIE · DC STUDIOS", chips, the TMDB score with its votes and TMDB's logo for its mark, overview, "Directed by" or
-  "Created by", genres), with request actions in place of playback: Request movie / Request series, or the request's
+  title (backdrop, poster, "MOVIE • DC STUDIOS", chips with a series' status in the accent, the TMDB score with its votes and TMDB's logo for its
+  mark, the whole overview, "Directed by" or "Created by" with the genres in one line, whose names open nothing), with request actions in place of playback: Request movie / Request series, or the request's
   state greyed ("Requested", "Approved"), Open in library; Add to Watchlist / On Watchlist ("Adding it to your
   watchlist also requests it." when it does), Cancel request for the account's own while withdrawable, Notify me when
   available for someone else's open request, IMDb and TMDB in the browser, the download's progress; what an action did,
@@ -1028,25 +1030,42 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   any other row's card, nor On Deck under the player's Playing Next screen, as on the web. A change of the switch shows in
   the rows as they are, without a reload; starting the episode lifts the blur with the reload that follows. The top of
   Home, its banner and its hero, follows the same rule (Home's hero, above).
-- Detail pages: a layout of Granary's own, a deliberate departure from the web's look (the user preferred it). What stands
+- Detail pages: the backdrop behind the page and the buttons are Granary's own, a deliberate departure from the web's look (the
+  user preferred it); what the head says, its order and its sizes are the web's (`pages/ItemDetail/DetailHero.tsx`). What stands
   under a series' hero, its seasons and episodes, looks and works as on the web. A series, a season and an episode open the
   same page, the series' (`ItemPageViewModel`; the web's `SeriesContent.tsx`): the hero shows the series or the episode
   chosen, and a choice changes the page in place, so Back leaves the series.
   - On black, the backdrop stands at the top right, 85 % of the page's height, and stays put while the hero and rows
     scroll over it. It fades to black toward the left (100 % → 92 % at a quarter → 25 % at 65 % → clear) and
     down (clear at 35 % → black at 82 %). Its thumbhash shows first, then the image fades in.
-  - Hero, 48 px in, 100 from the top, 14 apart: over an episode the way back to its series, "← Back to Lupin" (the web's
-    glass pill: the surface at 70 %, 14 px semibold); the series' next airing (below); the logo at most 140 high and 520 wide, taking no room until it is in (or the title in 50 Bold, also
-    whenever Title Pages → Show title art is off; until the profile's choice is read, a title with a logo shows neither,
-    for 1.5 s at most, then its logo); an episode's series' logo, at most 56 high, over its
-    own title "S03E01 · Chapter 1"; one meta line in 17 at 60 % white ("2026 · 1h 58m · R · Mystery, Thriller", a series' air years,
-    rating, regular seasons and genres, an episode's "S2 E7 · 54m · Oct 30, 2026"; with Title Pages → Show advisory age a
-    movie's or series' suggested age follows its rating in the web's words, "Common Sense 13+", "MDBList 16+" or "13+");
+  - Hero, 48 px in and 100 from the top (84 below 1400 px of window), at least 72 % of the page high for a movie and 58 %,
+    384 px or more, for a series and its episodes, its content at the foot (`DetailHeroLayout` in Core). It stops at 704 px, as
+    the web's does for a series only: on a tall window most of a movie's stood empty. Over an episode
+    the way back to its series stands first, "← Back to Lupin" (the web's glass pill: the surface at 70 %, 14 px semibold).
+  - The cover stands at the left of the text, 220 × 330 and 24 before it, level with its foot (`DetailPoster`): its thumbhash until
+    it is in, the title on grey where there is none. Below 1024 px of window it stands over a movie's text, as the web's; a series
+    shows it beside the text only, so its episodes stay on the first screen. An episode has none, as on the web. The web's own
+    series page left its cover out again in a later version; Granary keeps it.
+  - The text, top to bottom: the series' next airing (below); the context line "MOVIE • AMAZON MGM STUDIOS", "SERIES • FOX"
+    (12 semibold, spaced, the studio or network brighter; an episode has none; not a link, as Granary has no page of a studio's
+    library titles); the logo, a movie's at most 112 high and a series' 80, 480 wide, taking no room until it is in (or the title in
+    72 ExtraBold, also whenever Title Pages → Show title art is off; until the profile's choice is read, a title with a logo
+    shows neither, for 1.5 s at most, then its logo). A series' title steps down to 60 and 48 until it fits in two lines, three at
+    the smallest (`DetailTitleText`, the web's `DetailTitle`). An episode has its series' logo, at most 56 high, over its own title
+    "S03E01 · Chapter 1" in 36 Bold. Below 1024 px a movie's logo is 80 high and its title 48, a series' and an episode's 30.
+    Then the tagline in 13 italic, and the facts in chips (`FactChips`, the web's `MetadataBadges`) in its order: a movie's year,
+    rating and runtime; a series' air years, rating, regular seasons and all its episodes, the specials' too; an episode's runtime
+    and air date; with Title Pages → Show advisory age a movie's or series' suggested age after its rating in the web's words,
+    "COMMON SENSE 13+", "MDBLIST 16+" or "13+", explained under the pointer;
     a movie's, series' or episode's scores, as the web's `ScoreRow` (`pages/ItemDetail/components/ScoreRow.tsx`) under
     its badges: every rating the server gives, in its order, each source's mark ("IMDb") in 13 SemiBold at 75 %
     beside its score in 15 Bold, both in the accent colour, 6 apart, and TMDB's approved logo, 10 high, for TMDB's mark,
-    as the web's `RatingEntry` (no other source's logo may be used); 20 apart, wrapping 8 below at the overview's width; the
-    tagline in 17 italic; the overview in 16/25, four lines at most and 820 wide.
+    as the web's `RatingEntry` (no other source's logo may be used); 20 apart, wrapping 8 below at 768 px; the
+    overview in 15/28, 672 wide (`FoldingText`, the web's `DetailOverview`): a movie's whole, a series' and an episode's cut after
+    three lines with More and Less.
+  - Under the overview the line of credits (`HeroCrewLine`, the web's component of that name) in 13: "Directed by A, B · Written by
+    C, D · Crime · Drama", two people at most for a job and every genre; a series is "Created by" its creators, or its directors
+    when it names none; an episode leaves the genres to its series; a book is "By" its authors. A name opens its person's page.
   - The series' next airing, Granary's own (no Silo client shows it on a title's page): the hero names
     when the series' next episode airs, the same over the series and over each episode, in a neutral chip (`SiloChipStyle`, a
     12 px calendar mark in muted grey 7 before 13 px text) above the logo or title. Its words are
@@ -1059,7 +1078,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     is no chip. It changes when the page reads its data again (opening it, or the reading after the player or a mark),
     not with the clock; a later reading the calendar does not answer keeps the chip as it was. A screen reader reads its
     text.
-  - Quality badges after a movie's or episode's meta line, the web's `QualityBadges` after its `MetadataBadges`
+  - Quality badges after a movie's or episode's chips, the web's `QualityBadges` after its `MetadataBadges`
     (`MovieContent.tsx`, `EpisodeContent.tsx`): up to three accent badges (`SiloQualityBadgeStyle`) for the file Play plays
     (the Version picker's, where a title has several), in the web's order and words: its resolution ("1080P", "2160P"), its range ("DV", "DV HDR10",
     "DV HDR10+", "DV HLG", "HDR10+", "HDR10", "HLG", "HDR"; none for SDR) and its best audio ("DD+ ATMOS",
@@ -1067,8 +1086,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     tracks, not the one that will play: among tracks of one family the one that names Atmos (in its codec, profile or
     titles) gives the badge. As on the web, a resolution or an audio family it does not rank (4320p; AC3, Opus, MP3) has
     no badge. Another pick in the Version picker changes them (`QualityBadges` in Core, `ItemDetailViewModel.QualityBadges`).
-    They stand 12 px after the text and 8 apart, centred on its line; where the line leaves no room they go under it
-    together (`WrapPanel`). A series or a season has none, as on the web. A screen reader reads each badge after the line.
+    They stand 8 px after the chips and 8 apart, centred on their line; where the line leaves no room they go under it
+    together (`WrapPanel`). A series or a season has none, as on the web. A screen reader reads each badge after the chips.
   - Granary's own buttons one size up: the Play pill in the accent ("Play", an episode's "Play Episode", or "Resume at
     1:02:33" for a movie or episode in the web's words: the saved point, which is also where playback starts unless
     Settings → Playback → This PC → Rewind on resume sets a lead-in), Play from Beginning (a round button),
@@ -1309,8 +1328,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
       "E12", "S02E12", "episode 12"), first of all, or part of a title or an air date, 20 at a time with Load more, "No
       matches" for none. Enter opens the first; focus returns to the button.
     - "…" opens the season's panel over the episodes, a card on the surface with a hairline (radius 16, 16 inside): its
-      poster, 96 wide with the profile's badges, "Season 3" in 18 px semibold, its year and episodes, four lines of its
-      description, and its own buttons in the narrow window's size (Play First Episode, Mark Season Watched, Info with the
+      poster, 96 wide with the profile's badges, "Season 3" in 18 px semibold, its year and episodes in chips, three lines
+      of its description with More, and its own buttons in the narrow window's size (Play First Episode, Mark Season Watched, Info with the
       whole description, and ⋮ with Shuffle, Download season, Start a Watch Party and Report an issue), then its cast and
       crew. Its details are read when it opens; another season closes it.
     - Another season picked leaves its pill where it was on the screen, whatever hero goes with it, and shows the series in
@@ -1465,8 +1484,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     Silo's apps, only a movie or series asks, and only a server whose search capabilities say `item_collections`. The row
     shows nothing while it loads, when no collection holds the title, or when the first read fails; after Add to a
     collection closes and its ticks on their way are answered, the row is read again, and a failed reread keeps the row as it was.
-  - Below a 1400 px window everything steps down (hero 84 from the top and 12 apart, logo 116, meta 15, overview 14/22,
-    buttons 44, rows 44 apart), so a 1280×800 window keeps it whole. The step sets sizes, not styles, so a focused
+  - Below a 1400 px window the buttons and the space around them step down (hero 84 from the top, buttons 44, pickers 34, rows 44
+    apart), so a 1280×800 window keeps it whole; the cover, the logo and the title follow the web's step at 1024. The step sets sizes, not styles, so a focused
     button keeps its focus when the window crosses it.
   - An episode without a backdrop of its own shows its thumbhash or black, never its poster stretched across.
 - A box set (`BoxSetPage`, `BoxSetViewModel`, the web's `pages/BoxSetPage.tsx`): a detail page, so the sidebar narrows

@@ -32023,6 +32023,34 @@
       "value": "+"
     }
   ],
+  "web.detail.badges.advisorySourceTitle": [
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": "の推奨年齢："
+    },
+    {
+      "type": 1,
+      "value": "age"
+    },
+    {
+      "type": 0,
+      "value": "歳以上。"
+    }
+  ],
+  "web.detail.badges.advisoryTitle": [
+    {
+      "type": 1,
+      "value": "age"
+    },
+    {
+      "type": 0,
+      "value": "歳以上におすすめです。"
+    }
+  ],
   "web.detail.badges.episodes": [
     {
       "type": 6,
@@ -32802,6 +32830,12 @@
       "value": "欠落"
     }
   ],
+  "web.detail.overview.byAuthors": [
+    {
+      "type": 0,
+      "value": "著者："
+    }
+  ],
   "web.detail.overview.createdBy": [
     {
       "type": 0,
@@ -32852,6 +32886,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.overview.writtenBy": [
+    {
+      "type": 0,
+      "value": "脚本："
     }
   ],
   "web.detail.page.itemLoadFailed": [

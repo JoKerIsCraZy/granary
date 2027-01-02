@@ -13,8 +13,14 @@ public static class DetailCredits
     // The jobs as the server names them, in English.
     private const string Director = "Director";
     private const string Creator = "Creator";
+    private const string Author = "Author";
     private const int DirectorCards = 2;
     private const int WriterCards = 3;
+
+    // How many people the hero's crew line names for a job.
+    private const int LineLeads = 2;
+    private const int LineWriters = 2;
+    private const int LineAuthors = 3;
 
     /// <summary>
     /// The director (two at most) or every creator of a series, then up to three writers who are not already shown, then
@@ -65,6 +71,32 @@ public static class DetailCredits
             .Where(job => job.People.Count > 0)];
     }
 
+    /// <summary>
+    /// The line under the hero's overview, as the web's HeroCrewLine: "Directed by A, B · Written by C · Crime · Drama", a series
+    /// "Created by" its creators, or by its directors when it names none, and a book "By" its authors. An episode leaves the
+    /// genres to its series; a season has no line.
+    /// </summary>
+    public static IReadOnlyList<DetailCrewPart> HeroLine(CatalogItemDetail item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        if (item.Type == CatalogItemTypes.Season)
+        {
+            return [];
+        }
+        return Line(
+            [
+                (AppText.Get("web.detail.overview.byAuthors"), Names(item.Crew.Where(c => c?.Job == Author), LineAuthors)),
+                (item.Type == CatalogItemTypes.Series ? AppText.Get("web.detail.overview.createdBy") : AppText.Get("web.detail.overview.directedBy"),
+                    Names(Lead(item).Members, LineLeads)),
+                (AppText.Get("web.detail.overview.writtenBy"), Names(item.Crew.Where(IsWriter), LineWriters)),
+            ],
+            item.Type == CatalogItemTypes.Episode ? [] : item.Genres);
+    }
+
+    /// <summary>The same line for a title from TMDB, whose people have no pages: its director or a series' creators, then its genres.</summary>
+    public static IReadOnlyList<DetailCrewPart> HeroLine(string label, IReadOnlyList<string> people, IReadOnlyList<string> genres) =>
+        Line([(label, Names(people.Select(name => new CrewCredit(name, "", null, null, null)), LineLeads))], genres);
+
     /// <summary>The row as laid out: each group's cards, after a separator for every group with a label.</summary>
     public static IReadOnlyList<DetailCredit> Row(IReadOnlyList<DetailCreditGroup> groups)
     {
@@ -86,6 +118,47 @@ public static class DetailCredits
         ? AppText.Get("web.detail.sections.castAndCrew")
         : AppText.Get("web.detail.sections.cast");
 
+    // Each credit with people, then the genres, a dot between any two.
+    private static List<DetailCrewPart> Line(IReadOnlyList<(string Label, IReadOnlyList<DetailCrewName> People)> credits, IReadOnlyList<string> genres)
+    {
+        var parts = new List<DetailCrewPart>();
+        foreach (var (label, people) in credits.Where(c => c.People.Count > 0))
+        {
+            Separate();
+            parts.Add(new DetailCrewPart(DetailCrewPartKind.Label, label));
+            foreach (var person in people)
+            {
+                if (person.Separator.Length > 0)
+                {
+                    parts.Add(new DetailCrewPart(DetailCrewPartKind.Comma, person.Separator));
+                }
+                parts.Add(new DetailCrewPart(DetailCrewPartKind.Name, person.Name, person));
+            }
+        }
+        foreach (string genre in genres.Where(g => !string.IsNullOrWhiteSpace(g)))
+        {
+            Separate();
+            parts.Add(new DetailCrewPart(DetailCrewPartKind.Genre, genre.Trim()));
+        }
+        return parts;
+
+        void Separate()
+        {
+            if (parts.Count > 0)
+            {
+                parts.Add(new DetailCrewPart(DetailCrewPartKind.Separator, AppText.Get("web.detail.separator.dot")));
+            }
+        }
+    }
+
+    // Up to max people of a job, each once: a screenplay and a story can be two credits of one writer.
+    private static IReadOnlyList<DetailCrewName> Names(IEnumerable<CrewCredit> members, int max) =>
+        [.. members
+            .Where(c => !string.IsNullOrWhiteSpace(c?.Name))
+            .DistinctBy(c => Key(c.PersonId, c.Name), StringComparer.Ordinal)
+            .Take(max)
+            .Select((c, i) => new DetailCrewName(c.Name.Trim(), Blank(c.PersonId), i == 0 ? "" : AppText.Get("web.detail.separator.list")))];
+
     // Each person once, up to max cards, captioned with the group's role.
     private static List<DetailPerson> CrewCards(IReadOnlyList<CrewCredit> members, string role, int max, Uri serverBase)
     {
@@ -105,12 +178,13 @@ public static class DetailCredits
         return cards;
     }
 
-    // A series leads with its creators and falls back to its directors.
+    // A series leads with its creators and falls back to its directors, also where its creators have no names.
     private static (string? Job, IReadOnlyList<CrewCredit> Members) Lead(CatalogItemDetail item)
     {
         string[] jobs = item.Type == CatalogItemTypes.Series ? [Creator, Director] : [Director];
-        string? job = jobs.FirstOrDefault(j => item.Crew.Any(c => c?.Job == j));
-        return (job, job is null ? [] : [.. item.Crew.Where(c => c?.Job == job)]);
+        var named = item.Crew.Where(c => !string.IsNullOrWhiteSpace(c?.Name)).ToList();
+        string? job = jobs.FirstOrDefault(j => named.Exists(c => c.Job == j));
+        return (job, job is null ? [] : [.. named.Where(c => c.Job == job)]);
     }
 
     private static bool IsWriter(CrewCredit? credit) => credit?.Job is "Writer" or "Screenplay";

@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using Granary.Core.Navigation;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Detail;
@@ -20,6 +21,9 @@ public sealed partial class DetailHero : UserControl
 
     public static readonly DependencyProperty BackCommandProperty =
         DependencyProperty.Register(nameof(BackCommand), typeof(ICommand), typeof(DetailHero), new PropertyMetadata(null));
+
+    public static readonly DependencyProperty PageHeightProperty =
+        DependencyProperty.Register(nameof(PageHeight), typeof(double), typeof(DetailHero), new PropertyMetadata(0d));
 
     public DetailHero() => InitializeComponent();
 
@@ -46,7 +50,16 @@ public sealed partial class DetailHero : UserControl
         set => SetValue(BackCommandProperty, value);
     }
 
+    /// <summary>How high the page shows, which the hero fills a part of (<see cref="DetailHeroLayout"/>).</summary>
+    public double PageHeight
+    {
+        get => (double)GetValue(PageHeightProperty);
+        set => SetValue(PageHeightProperty, value);
+    }
+
     // Static helpers because x:Bind function bindings call them; TitlePage shares them.
+    public static double LeastHeight(double pageHeight, bool isOfSeries) => DetailHeroLayout.MinHeight(pageHeight, isOfSeries);
+
     public static ImageSource? LoadImage(Uri? url, int decodeWidth) => Artwork.Load(url, decodeWidth);
 
     public static Visibility Shows(string? text) => string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
@@ -65,13 +78,12 @@ public sealed partial class DetailHero : UserControl
     // The line before Report an issue, when a group comes before it.
     public static Visibility AfterAny(bool shown, bool first, bool second) => shown && (first || second) ? Visibility.Visible : Visibility.Collapsed;
 
-    // The facts' row is there for its text or for the quality badges after it.
-    public static Visibility ShowsFacts(string? metaLine, bool hasQualityBadges) =>
-        !string.IsNullOrEmpty(metaLine) || hasQualityBadges ? Visibility.Visible : Visibility.Collapsed;
+    public static Visibility ShowsPoster(bool hasPoster, bool isOfSeries, bool isNarrow) =>
+        hasPoster && !(isOfSeries && isNarrow) ? Visibility.Visible : Visibility.Collapsed;
 
-    public static Style ChipStyle(bool isAccent) => (Style)Application.Current.Resources[isAccent ? "SiloAccentChipStyle" : "SiloChipStyle"];
-
-    public static Brush ChipForeground(bool isAccent) => Resource(isAccent ? "AccentTextFillColorPrimaryBrush" : "SiloForegroundBrush");
+    // A series' own logo, or a season's; an episode's has a place and size of its own.
+    public static Visibility ShowsSeriesLogo(bool showsLogo, bool isOfSeries, bool isEpisode) =>
+        showsLogo && isOfSeries && !isEpisode ? Visibility.Visible : Visibility.Collapsed;
 
     public static Brush ActiveForeground(bool isActive) => Resource(isActive ? "SiloPrimaryBrush" : "SiloForegroundBrush");
 

@@ -108,13 +108,14 @@ public sealed class TitleViewModelTests
 
         Assert.Equal(LibraryLoadState.Ready, title.State);
         Assert.Equal("The Matrix", title.Title);
-        Assert.Equal("MOVIE · WARNER BROS. PICTURES", title.Overline);
+        Assert.Equal(("MOVIE", "WARNER BROS. PICTURES"), (title.Kind, title.Studio));
         Assert.Equal(["1999", "R", "2H 16M"], title.Chips.Select(c => c.Text));
         Assert.Equal(("TMDB", "8.2"), (title.Ratings[0].Name, title.Ratings[0].Display));
         Assert.True(title.Ratings[0].ShowsLogo);
         Assert.Equal("25.8K votes", title.VotesText);
-        Assert.Equal("Directed by Lana Wachowski", title.CrewLine);
-        Assert.Equal("Action, Science Fiction", title.Genres);
+        // TMDB's names have no page of their own to open.
+        Assert.Equal(["Directed by", "Lana Wachowski", "·", "Action", "·", "Science Fiction"], title.CrewLine.Select(p => p.Text));
+        Assert.DoesNotContain(title.CrewLine, p => p.CanOpen);
         Assert.Equal(new Uri("https://image.tmdb.org/t/p/original/matrix-bg.jpg"), title.BackdropUrl);
         Assert.Equal(new Uri("https://image.tmdb.org/t/p/w500/matrix.jpg"), title.PosterUrl);
         Assert.Equal(new Uri("https://www.imdb.com/title/tt0133093"), title.ImdbUrl);
@@ -268,9 +269,11 @@ public sealed class TitleViewModelTests
     {
         var title = await ShownAsync("series", 1399);
 
-        Assert.Equal("SERIES · HBO", title.Overline);
+        Assert.Equal(("SERIES", "HBO"), (title.Kind, title.Studio));
         Assert.Equal(["2019–2026", "4 SEASONS", "30 EPISODES", "RETURNING SERIES"], title.Chips.Select(c => c.Text));
-        Assert.Equal("Created by A. Writer, B. Writer", title.CrewLine);
+        // Its state stands out in the accent, as the web's.
+        Assert.Equal([false, false, false, true], title.Chips.Select(c => c.IsAccent));
+        Assert.Equal(["Created by", "A. Writer", ", ", "B. Writer"], title.CrewLine.Take(4).Select(p => p.Text));
         Assert.Equal("Request series", title.PrimaryLabel);
         Assert.True(title.NeedsSeasonPicker);
         Assert.Equal("On Watchlist", title.WatchlistLabel);

@@ -36,12 +36,10 @@
                     <StackPanel Grid.Column="1" Spacing="12">
                         <TextBlock Text="{x:Bind ViewModel.SeasonLabel, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                                    FontSize="18" Foreground="{StaticResource SiloForegroundBrush}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level3" />
-                        <TextBlock Text="{x:Bind ViewModel.MetaLine, Mode=OneWay}" Style="{StaticResource SiloCaptionTextStyle}" FontSize="13"
-                                   Visibility="{x:Bind controls:DetailHero.Shows(ViewModel.MetaLine), Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind ViewModel.Overview, Mode=OneWay}" MaxWidth="900" HorizontalAlignment="Left" FontSize="14" LineHeight="22"
-                                   MaxLines="4" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Foreground="#D9E8E8EC"
-                                   Visibility="{x:Bind ViewModel.ShowsOverview, Mode=OneWay}" />
-                        <!-- With the Info button, whose dialog has the whole overview (the web unfolds it in place). -->
+                        <controls:FactChips HorizontalAlignment="Left" Facts="{x:Bind ViewModel.Facts, Mode=OneWay}"
+                                            Visibility="{x:Bind ViewModel.HasFacts, Mode=OneWay}" />
+                        <controls:FoldingText HorizontalAlignment="Left" Text="{x:Bind ViewModel.Overview, Mode=OneWay}"
+                                              Visibility="{x:Bind ViewModel.ShowsOverview, Mode=OneWay}" />
                         <controls:DetailActions IsSmall="True" ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
                         <InfoBar MaxWidth="560" HorizontalAlignment="Left" Severity="Error" IsClosable="True"
                                  IsOpen="{x:Bind ViewModel.HasActionError, Mode=OneWay}" Message="{x:Bind ViewModel.ActionError, Mode=OneWay}"

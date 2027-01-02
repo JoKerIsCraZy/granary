@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A title page's name where no logo stands in for it, sized to its lines as the web's DetailTitle.tsx (DetailHeroLayout). -->
+<UserControl
+    x:Class="Granary.App.Controls.DetailTitleText"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <TextBlock x:Name="Title" HorizontalAlignment="Left" Foreground="{StaticResource SiloForegroundBrush}" LineStackingStrategy="BlockLineHeight"
+               TextWrapping="Wrap" TextTrimming="CharacterEllipsis" AutomationProperties.HeadingLevel="Level1" />
+</UserControl>

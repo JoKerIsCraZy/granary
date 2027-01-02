@@ -271,16 +271,19 @@ public sealed class ItemDetailTextTests
         Assert.Equal(120, DetailFacts.RuntimeMinutes(movie with { Versions = [] }));
     }
 
-    [Fact]
-    public void MetaLine_OfAMovie_IsYearRuntimeRatingAndGenres()
-    {
-        var movie = Item(CatalogItemTypes.Movie) with { Year = 2026, Runtime = 118, ContentRating = "R", Genres = ["Mystery", "Thriller"] };
+    private static string[] Facts(CatalogItemDetail item, IReadOnlyList<Season>? seasons = null, int? listedEpisodes = null, bool showsAdvisoryAge = false) =>
+        [.. DetailFacts.Facts(item, seasons, listedEpisodes, showsAdvisoryAge).Select(f => f.Text)];
 
-        Assert.Equal("2026 · 1h 58m · R · Mystery, Thriller", DetailFacts.MetaLine(movie));
+    [Fact]
+    public void Facts_OfAMovie_AreItsYearRatingAndRuntime_InTheWebsOrder()
+    {
+        var movie = Item(CatalogItemTypes.Movie) with { Year = 2026, Runtime = 118, ContentRating = "PG-13" };
+
+        Assert.Equal(["2026", "PG-13", "1H 58M"], Facts(movie));
     }
 
     [Fact]
-    public void MetaLine_OfASeries_CountsItsRegularSeasons_AndKeepsThreeGenres()
+    public void Facts_OfASeries_CountItsRegularSeasons_AndEveryEpisode()
     {
         var series = Item(CatalogItemTypes.Series) with
         {
@@ -288,27 +291,119 @@ public sealed class ItemDetailTextTests
             LastAirDate = "2026-10-23",
             ContentRating = "TV-MA",
             SeasonCount = 3,
-            Genres = ["Crime", "Drama", "Mystery", "Thriller"],
+            EpisodeCount = 17,
         };
-        Season[] seasons = [new() { SeasonNumber = 0, IsSpecials = true }, new() { SeasonNumber = 1 }, new() { SeasonNumber = 2 }];
+        Season[] seasons =
+        [
+            new() { SeasonNumber = 0, IsSpecials = true, EpisodeCount = 2 },
+            new() { SeasonNumber = 1, EpisodeCount = 10 },
+            new() { SeasonNumber = 2, EpisodeCount = 7 },
+        ];
 
-        Assert.Equal("2021–2026 · TV-MA · 3 Seasons · Crime, Drama, Mystery", DetailFacts.MetaLine(series));
-        Assert.Equal("2021–2026 · TV-MA · 2 Seasons · Crime, Drama, Mystery", DetailFacts.MetaLine(series, seasons));
+        // The server's count leaves the specials out, the web's chip has them: no number that changes as the seasons arrive.
+        Assert.Equal(["2021–2026", "TV-MA", "3 SEASONS"], Facts(series));
+        Assert.Equal(["2021–2026", "TV-MA", "2 SEASONS", "19 EPISODES"], Facts(series, seasons));
     }
 
     [Fact]
-    public void MetaLine_OfAnEpisode_IsItsCodeRuntimeAirDateAndRating()
+    public void Facts_OfAnEpisode_AreItsRuntimeAndAirDate()
     {
+        // Its code is in its title, and the web names its rating on the series alone.
         var episode = Item(CatalogItemTypes.Episode) with { SeasonNumber = 3, EpisodeNumber = 1, Runtime = 47, AirDate = "2021-01-08", ContentRating = "TV-MA" };
 
-        Assert.Equal("S3 E1 · 47m · Jan 8, 2021 · TV-MA", DetailFacts.MetaLine(episode));
+        Assert.Equal(["47M", "JAN 8, 2021"], Facts(episode));
     }
 
     [Fact]
-    public void MetaLine_OfASeason_IsItsYearAndEpisodes_AndLeavesOutWhatIsUnknown()
+    public void Facts_OfASeason_AreItsYearAndEpisodes_AndLeaveOutWhatIsUnknown()
     {
-        Assert.Equal("2021 · 10 Episodes", DetailFacts.MetaLine(Item(CatalogItemTypes.Season) with { AirDate = "2021-01-08", EpisodeCount = 10, Genres = [] }));
-        Assert.Equal("", DetailFacts.MetaLine(Item(CatalogItemTypes.Movie) with { Genres = [] }));
+        Assert.Equal(["2021", "10 EPISODES"], Facts(Item(CatalogItemTypes.Season) with { AirDate = "2021-01-08", EpisodeCount = 10 }));
+        Assert.Equal(["2021", "4 EPISODES"], Facts(Item(CatalogItemTypes.Season) with { AirDate = "2021-01-08" }, listedEpisodes: 4));
+        Assert.Empty(Facts(Item(CatalogItemTypes.Movie)));
+    }
+
+    [Theory]
+    [InlineData("commonsense", "COMMON SENSE 13+", "Common Sense suggests age 13 and up.")]
+    [InlineData("another", "13+", "Suggested for ages 13 and up.")]
+    public void TheAdvisoryAge_SaysOnItsChipWhatItIs(string source, string text, string tip)
+    {
+        var movie = Item(CatalogItemTypes.Movie) with { Year = 2026, ContentRating = "R", Runtime = 90, AdvisoryAge = 13, AdvisorySource = source };
+
+        var chips = DetailFacts.Facts(movie, showsAdvisoryAge: true);
+
+        Assert.Equal(["2026", "R", text, "1H 30M"], chips.Select(c => c.Text));
+        Assert.Equal([null, null, tip, null], chips.Select(c => c.Tip));
+    }
+
+    [Fact]
+    public void TheContextLine_NamesTheKindAndTheFirstStudioOrNetwork()
+    {
+        var movie = Item(CatalogItemTypes.Movie) with { Studios = [" ", "Cedar Park", "Another"], Networks = ["Fox"] };
+        var series = Item(CatalogItemTypes.Series) with { Studios = ["Cedar Park"], Networks = ["Fox", "HBO"] };
+
+        Assert.Equal(("MOVIE", "CEDAR PARK"), (DetailFacts.Kind(movie), DetailFacts.Studio(movie)));
+        Assert.Equal(("SERIES", "FOX"), (DetailFacts.Kind(series), DetailFacts.Studio(series)));
+        Assert.Equal(("SERIES", ""), (DetailFacts.Kind(series), DetailFacts.Studio(series with { Networks = [] })));
+        // An episode has its series' logo there, and a season shows inside its series' page.
+        Assert.Equal(("", ""), (DetailFacts.Kind(Item(CatalogItemTypes.Episode) with { Networks = ["Fox"] }), DetailFacts.Studio(Item(CatalogItemTypes.Episode) with { Networks = ["Fox"] })));
+    }
+
+    private static string Line(IReadOnlyList<DetailCrewPart> parts) => string.Concat(parts.Select(p => p.Kind switch
+    {
+        DetailCrewPartKind.Separator => $" {p.Text} ",
+        DetailCrewPartKind.Label => $"{p.Text} ",
+        _ => p.Text,
+    }));
+
+    [Fact]
+    public void TheCrewLine_NamesTwoDirectorsTwoWritersAndEveryGenre()
+    {
+        var movie = Item(CatalogItemTypes.Movie, crew => crew.AddRange(
+        [
+            new CrewCredit("Lana", "Director", "1", null, null),
+            new CrewCredit("Lilly", "Director", null, null, null),
+            new CrewCredit("Third", "Director", null, null, null),
+            new CrewCredit("Lana", "Screenplay", "1", null, null),
+            new CrewCredit("Lana", "Writer", "1", null, null),
+            new CrewCredit("Mara", "Writer", null, null, null),
+            new CrewCredit("Nobody", "Producer", null, null, null),
+        ])) with { Genres = ["Drama", " ", "Mystery", "Crime", "Thriller"] };
+
+        var parts = DetailCredits.HeroLine(movie);
+
+        Assert.Equal("Directed by Lana, Lilly · Written by Lana, Mara · Drama · Mystery · Crime · Thriller", Line(parts));
+        // A name with a person opens their page.
+        Assert.Equal([("Lana", "1"), ("Lilly", null), ("Lana", "1"), ("Mara", null)], parts.Where(p => p.Person is not null).Select(p => (p.Person!.Name, p.Person.PersonId)));
+    }
+
+    [Fact]
+    public void ASeriesCrewLine_LeadsWithItsCreators_AndFallsBackToItsDirectors()
+    {
+        var series = Item(CatalogItemTypes.Series, crew => crew.AddRange(
+            [new CrewCredit("Kay", "Creator", null, null, null), new CrewCredit("Leterrier", "Director", null, null, null)])) with { Genres = ["Crime"] };
+
+        Assert.Equal("Created by Kay · Crime", Line(DetailCredits.HeroLine(series)));
+        // The web keeps the label: the series page names whoever leads it so.
+        Assert.Equal("Created by Leterrier · Crime", Line(DetailCredits.HeroLine(series with { Crew = [series.Crew[1]] })));
+        Assert.Equal("Crime", Line(DetailCredits.HeroLine(series with { Crew = [] })));
+        Assert.Empty(DetailCredits.HeroLine(series with { Crew = [], Genres = [] }));
+    }
+
+    [Fact]
+    public void AnEpisodesCrewLine_LeavesTheGenresToItsSeries_AndASeasonHasNone()
+    {
+        var episode = Item(CatalogItemTypes.Episode, crew => crew.Add(new CrewCredit("Bernard", "Director", null, null, null)));
+
+        Assert.Equal("Directed by Bernard", Line(DetailCredits.HeroLine(episode)));
+        Assert.Empty(DetailCredits.HeroLine(episode with { Type = CatalogItemTypes.Season }));
+    }
+
+    [Fact]
+    public void ABooksCrewLine_NamesItsAuthors()
+    {
+        var book = Item(CatalogItemTypes.Ebook, crew => crew.Add(new CrewCredit("Austen", "Author", null, null, null))) with { Genres = ["Romance"] };
+
+        Assert.Equal("By Austen · Romance", Line(DetailCredits.HeroLine(book)));
     }
 
     [Fact]
@@ -409,7 +504,7 @@ public sealed class ItemDetailTextTests
     }
 
     [Fact]
-    public void Info_OfASeries_CountsItsRegularSeasonsAndEpisodes()
+    public void Info_OfASeries_CountsItsRegularSeasonsAndEveryEpisode()
     {
         var series = Item(CatalogItemTypes.Series) with { FirstAirDate = "2021-01-08", SeasonCount = 3, EpisodeCount = 25 };
         Season[] seasons = [new() { SeasonNumber = 0, IsSpecials = true, EpisodeCount = 2 }, new() { SeasonNumber = 1, EpisodeCount = 10 }];
@@ -418,7 +513,7 @@ public sealed class ItemDetailTextTests
         var after = DetailFacts.InfoSections(series, seasons)[0].Rows.ToDictionary(r => r.Label, r => r.Value);
 
         Assert.Equal(("2021", "3 Seasons", "25 Episodes"), (before["Aired"], before["Seasons"], before["Episodes"]));
-        Assert.Equal(("1 Season", "10 Episodes"), (after["Seasons"], after["Episodes"]));
+        Assert.Equal(("1 Season", "12 Episodes"), (after["Seasons"], after["Episodes"]));
         Assert.DoesNotContain("Runtime", before.Keys);
     }
 

@@ -186,7 +186,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
 
     /// <summary>The item type (open set, <see cref="CatalogItemTypes"/>).</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(WatchedLabel), nameof(IsEpisode), nameof(ShowsTitleText), nameof(IsReadable))]
+    [NotifyPropertyChangedFor(nameof(WatchedLabel), nameof(IsEpisode), nameof(ShowsTitleText), nameof(IsReadable), nameof(IsOfSeries), nameof(HasPoster))]
     public partial string Type { get; private set; } = "";
 
     public bool IsReadable => Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga;
@@ -232,9 +232,47 @@ public sealed partial class ItemDetailViewModel : ObservableObject
     /// <summary>The hero shows the overview: there is one, and spoiler protection does not hide it (<see cref="IsOverviewHidden"/>).</summary>
     public bool ShowsOverview => HasOverview && !IsOverviewHidden;
 
-    /// <summary>The one line under the title: "2026 · 1h 58m · R · Mystery, Thriller".</summary>
+    /// <summary>
+    /// A series or a part of one, whose hero leaves room for the episodes under it, as on the web: a title in two lines and a
+    /// description cut after three with More under it, where a movie's show whole.
+    /// </summary>
+    public bool IsOfSeries => Type is CatalogItemTypes.Series or CatalogItemTypes.Season or CatalogItemTypes.Episode;
+
+    /// <summary>"MOVIE" or "SERIES" over the title, the web's context line; empty on an episode and a season.</summary>
     [ObservableProperty]
-    public partial string MetaLine { get; private set; } = "";
+    public partial string Kind { get; private set; } = "";
+
+    /// <summary>The movie's studio or the series' network beside <see cref="Kind"/>; empty without one.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasStudio))]
+    public partial string Studio { get; private set; } = "";
+
+    public bool HasStudio => Studio.Length > 0;
+
+    /// <summary>The cover beside the text; null for one the server has none of, whose place names the title.</summary>
+    [ObservableProperty]
+    public partial Uri? PosterUrl { get; private set; }
+
+    /// <summary>The cover's placeholder, shown blurred until the cover itself is in.</summary>
+    [ObservableProperty]
+    public partial string PosterThumbhash { get; private set; } = "";
+
+    /// <summary>The hero has a cover's place: not over an episode, as on the web, nor over a season, whose panel has its own.</summary>
+    public bool HasPoster => Type.Length > 0 && Type is not (CatalogItemTypes.Season or CatalogItemTypes.Episode);
+
+    /// <summary>The facts under the title, each in a chip: "2026", "R", "1H 58M".</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasFacts))]
+    public partial IReadOnlyList<DetailChip> Facts { get; private set; } = [];
+
+    public bool HasFacts => Facts.Count > 0;
+
+    /// <summary>"Directed by A · Written by B · Crime · Drama" under the description, in pieces; a name opens its person.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasCrewLine))]
+    public partial IReadOnlyList<DetailCrewPart> CrewLine { get; private set; } = [];
+
+    public bool HasCrewLine => CrewLine.Count > 0;
 
     /// <summary>
     /// The scores under the facts, "IMDb 8.3", "TMDB 8.5", as the web's ScoreRow shows them on its movie, series and episode
@@ -554,6 +592,11 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         ResetTitlePage();
         BackdropUrl = null;
         BackdropThumbhash = "";
+        PosterUrl = null;
+        PosterThumbhash = "";
+        Kind = "";
+        Studio = "";
+        CrewLine = [];
         AvailableVersionLine = "";
         Ratings = [];
         Shuffle.Reset();
@@ -604,7 +647,12 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         _titleLogo = IsEpisode ? null : ArtworkUrl.Resolve(server, item.LogoUrl);
         ShowTitleArt();
         Overview = item.Overview?.Trim() ?? "";
-        ShowMetaLine();
+        PosterUrl = HasPoster ? ArtworkUrl.Resolve(server, item.PosterUrl) : null;
+        PosterThumbhash = HasPoster ? item.PosterThumbhash ?? "" : "";
+        Kind = DetailFacts.Kind(item);
+        Studio = DetailFacts.Studio(item);
+        CrewLine = Kept(CrewLine, DetailCredits.HeroLine(item));
+        ShowFacts();
         Ratings = item.Type is CatalogItemTypes.Movie or CatalogItemTypes.Series or CatalogItemTypes.Episode ? DetailFacts.Ratings(item) : [];
         AvailableVersionLine = DetailFacts.AvailableVersionLine(item) ?? "";
         ShowPrePlay(item);
@@ -659,7 +707,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         {
             Shuffle.SetScope(new LibraryShuffleScope(CatalogItemTypes.Series, _contentId));
         }
-        ShowMetaLine(seasons);
+        ShowFacts(seasons);
         InfoSections = DetailFacts.InfoSections(item, seasons);
         SeasonList = seasons;
     }
@@ -730,7 +778,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
             Shuffle.SetScope(new LibraryShuffleScope(CatalogItemTypes.Season, _contentId));
         }
         ShowEpisodes(collection.Items);
-        ShowMetaLine(listedEpisodes: collection.Items.Count);
+        ShowFacts(listedEpisodes: collection.Items.Count);
         // The season's panel may have read its details meanwhile.
         InfoSections = DetailFacts.InfoSections(_item ?? item, listedEpisodes: collection.Items.Count);
         ShowPlayAction();

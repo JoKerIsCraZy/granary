@@ -47528,6 +47528,42 @@
       "value": "+"
     }
   ],
+  "web.detail.badges.advisorySourceTitle": [
+    {
+      "type": 0,
+      "value": "يوصي "
+    },
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": " به لمن هم في سن "
+    },
+    {
+      "type": 1,
+      "value": "age"
+    },
+    {
+      "type": 0,
+      "value": " فما فوق."
+    }
+  ],
+  "web.detail.badges.advisoryTitle": [
+    {
+      "type": 0,
+      "value": "مقترح لمن هم في سن "
+    },
+    {
+      "type": 1,
+      "value": "age"
+    },
+    {
+      "type": 0,
+      "value": " فما فوق."
+    }
+  ],
   "web.detail.badges.episodes": [
     {
       "type": 6,
@@ -48589,6 +48625,12 @@
       "value": "مفقودة"
     }
   ],
+  "web.detail.overview.byAuthors": [
+    {
+      "type": 0,
+      "value": "تأليف"
+    }
+  ],
   "web.detail.overview.createdBy": [
     {
       "type": 0,
@@ -48695,6 +48737,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.overview.writtenBy": [
+    {
+      "type": 0,
+      "value": "كتابة"
     }
   ],
   "web.detail.page.itemLoadFailed": [

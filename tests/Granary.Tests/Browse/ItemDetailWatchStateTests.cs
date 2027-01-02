@@ -63,6 +63,23 @@ public sealed class ItemDetailWatchStateTests
     }
 
     [Fact]
+    public async Task AReadingThatChangesNoFact_LeavesTheChipsAndTheCreditsAsTheyStand()
+    {
+        _fixture.Movie();
+        var detail = await _fixture.LoadAsync(MovieId);
+        detail.Activate();
+        var (facts, credits) = (detail.Facts, detail.CrewLine);
+        _fixture.Get(ItemPath(MovieId), Ok(MovieOn));
+
+        await StopPlaybackAsync(detail);
+
+        // The page did read: the saved point moved.
+        Assert.Equal("Resume at 40:00", detail.PlayButtonText);
+        Assert.Same(facts, detail.Facts);
+        Assert.Same(credits, detail.CrewLine);
+    }
+
+    [Fact]
     public async Task AStoppedPlayback_ShowsWhereTheViewerLeftOff_OnAnEpisodesPage()
     {
         _fixture.Episode().Get(ItemPath(EpisodeId), Ok(EpisodeAt(600)));

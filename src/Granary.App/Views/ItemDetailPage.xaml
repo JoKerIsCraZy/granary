@@ -19,7 +19,7 @@
         <SolidColorBrush x:Key="DetailPageBrush" Color="#FF000000" />
     </Page.Resources>
 
-    <Grid Background="{StaticResource DetailPageBrush}">
+    <Grid Background="{StaticResource DetailPageBrush}" SizeChanged="OnPageSizeChanged">
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="SizeStates">
                 <VisualState x:Name="Wide">

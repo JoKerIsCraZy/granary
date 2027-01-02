@@ -1,4 +1,5 @@
 using Granary.Core.Abstractions;
+using Granary.Core.Navigation;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Detail;
@@ -73,6 +74,9 @@ public sealed partial class TitlePage : Page, IArrivalFocus
 
     // Instance helper because x:Bind function bindings call it on the page.
     public Visibility Show(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
+
+    // The hero fills a part of what the window shows, as a library title's (DetailHero).
+    private void OnPageSizeChanged(object sender, SizeChangedEventArgs e) => Hero.MinHeight = DetailHeroLayout.MinHeight(e.NewSize.Height, isSeries: false);
 
     private static ILogger Logger() => App.Services.GetRequiredService<ILogger<TitlePage>>();
 

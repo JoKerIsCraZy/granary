@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A description cut after three lines with More under it, as the web's DetailOverview.tsx; More unfolds it in place. -->
+<UserControl
+    x:Class="Granary.App.Controls.FoldingText"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    MaxWidth="672" IsTabStop="False">
+
+    <StackPanel>
+        <TextBlock x:Name="Body" Text="{x:Bind Text, Mode=OneWay}" FontSize="15" LineHeight="28" Foreground="#B8E8E8EC"
+                   TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" IsTextTrimmedChanged="OnBodyTrimmed" />
+        <!-- More only while lines are cut off, then Less. -->
+        <HyperlinkButton x:Name="MoreButton" Margin="-4,2,0,0" Padding="4,2" MinHeight="0" FontFamily="{StaticResource SiloFontSemiBold}"
+                         FontWeight="SemiBold" FontSize="14" Foreground="#CCE8E8EC" Click="OnMoreClick" Visibility="Collapsed" />
+    </StackPanel>
+</UserControl>

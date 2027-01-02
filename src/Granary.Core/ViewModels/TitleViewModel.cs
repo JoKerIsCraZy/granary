@@ -86,9 +86,16 @@ public sealed partial class TitleViewModel : ObservableObject
     [ObservableProperty]
     public partial string Title { get; private set; } = "";
 
-    /// <summary>"SERIES · HBO", "MOVIE · WARNER BROS.".</summary>
+    /// <summary>"MOVIE" or "SERIES" over the title.</summary>
     [ObservableProperty]
-    public partial string Overline { get; private set; } = "";
+    public partial string Kind { get; private set; } = "";
+
+    /// <summary>"HBO", "WARNER BROS." beside <see cref="Kind"/>; empty without one.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasStudio))]
+    public partial string Studio { get; private set; } = "";
+
+    public bool HasStudio => Studio.Length > 0;
 
     [ObservableProperty]
     public partial string Tagline { get; private set; } = "";
@@ -112,12 +119,12 @@ public sealed partial class TitleViewModel : ObservableObject
     [ObservableProperty]
     public partial string VotesText { get; private set; } = "";
 
-    /// <summary>"Directed by X" or "Created by A, B".</summary>
+    /// <summary>"Directed by X · Action" or "Created by A, B · Crime", in pieces.</summary>
     [ObservableProperty]
-    public partial string CrewLine { get; private set; } = "";
+    [NotifyPropertyChangedFor(nameof(HasCrewLine))]
+    public partial IReadOnlyList<DetailCrewPart> CrewLine { get; private set; } = [];
 
-    [ObservableProperty]
-    public partial string Genres { get; private set; } = "";
+    public bool HasCrewLine => CrewLine.Count > 0;
 
     [ObservableProperty]
     public partial TitlePrimaryAction PrimaryAction { get; private set; }
@@ -475,10 +482,8 @@ public sealed partial class TitleViewModel : ObservableObject
         var today = DateOnly.FromDateTime(_time.GetUtcNow().UtcDateTime);
         Title = detail.Title;
         // In capitals as the web's CSS shows its context line, the studio's name with it.
-        Overline = AppText.Upper(string.Join(" · ", new[]
-        {
-            isSeries ? AppText.Get("web.detail.hero.typeSeries") : AppText.Get("web.detail.hero.typeMovie"), TitleText.Studio(detail),
-        }.Where(p => !string.IsNullOrWhiteSpace(p))));
+        Kind = AppText.Upper(isSeries ? AppText.Get("web.detail.hero.typeSeries") : AppText.Get("web.detail.hero.typeMovie"));
+        Studio = AppText.Upper(TitleText.Studio(detail)?.Trim() ?? "");
         Tagline = detail.Tagline ?? "";
         Overview = detail.Overview ?? "";
         BackdropUrl = TmdbImages.Poster(detail.BackdropPath, "original");
@@ -489,10 +494,8 @@ public sealed partial class TitleViewModel : ObservableObject
             : [];
         VotesText = Ratings.Count > 0 && detail.VoteCount is int votes and > 0 ? TitleText.Votes(votes) : "";
         IReadOnlyList<string> crew = isSeries ? detail.Creators : detail.Director is { Length: > 0 } director ? [director] : [];
-        // The job's label before the names, as the web's HeroCrewLine puts them side by side.
-        string job = isSeries ? AppText.Get("web.detail.overview.createdBy") : AppText.Get("web.detail.overview.directedBy");
-        CrewLine = crew.Count == 0 ? "" : $"{job} {string.Join(", ", crew)}";
-        Genres = string.Join(", ", detail.Genres);
+        CrewLine = DetailCredits.HeroLine(isSeries ? AppText.Get("web.detail.overview.createdBy") : AppText.Get("web.detail.overview.directedBy"),
+            crew, detail.Genres);
         ShowActions(detail);
         ImdbUrl = detail.ImdbId is { Length: > 0 } imdb && imdb.All(char.IsAsciiLetterOrDigit) ? new Uri($"https://www.imdb.com/title/{imdb}") : null;
         TmdbUrl = new Uri($"https://www.themoviedb.org/{(isSeries ? "tv" : "movie")}/{detail.TmdbId.ToString(CultureInfo.InvariantCulture)}");
@@ -557,7 +560,7 @@ public sealed partial class TitleViewModel : ObservableObject
         {
             Add(DetailFacts.SeasonsBadge(detail.NumberOfSeasons));
             Add(DetailFacts.EpisodesBadge(detail.NumberOfEpisodes));
-            Add(detail.Status);
+            Add(detail.Status, isAccent: true);
         }
         else
         {
@@ -565,11 +568,11 @@ public sealed partial class TitleViewModel : ObservableObject
         }
         return chips;
 
-        void Add(string? text)
+        void Add(string? text, bool isAccent = false)
         {
             if (!string.IsNullOrWhiteSpace(text))
             {
-                chips.Add(new DetailChip(AppText.Upper(text.Trim())));
+                chips.Add(new DetailChip(AppText.Upper(text.Trim()), isAccent));
             }
         }
     }
