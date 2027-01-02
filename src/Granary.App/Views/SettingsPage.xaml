@@ -22,7 +22,7 @@
         <KeyboardAccelerator Modifiers="Control" Key="F" Invoked="OnFindAccelerator" />
     </Page.KeyboardAccelerators>
 
-    <Grid Background="{StaticResource SiloBackgroundBrush}">
+    <Grid Background="Transparent">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="260" />
             <ColumnDefinition Width="*" />

@@ -370,6 +370,22 @@
 
             <!-- The arrows move focus across every page, as a TV remote's do (MainWindow.Remote.cs). -->
             <Grid x:Name="Stage" XYFocusKeyboardNavigation="Enabled">
+                <!--
+                    As the web's ShellGlow, fixed behind the page and its artwork. All pages, including Admin, use the
+                    same strength. At desktop widths the glow fades into the page colour over the last 16 rem.
+                -->
+                <Grid x:Name="ShellGlow" Height="280" VerticalAlignment="Top" Visibility="Collapsed"
+                      IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
+                    <Border x:Name="PageTint" Background="{StaticResource SiloPageGlowBrush}" />
+                    <Rectangle x:Name="GlowEdge" Width="256" HorizontalAlignment="Right" Visibility="Collapsed">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="#000E0E10" />
+                                <GradientStop Offset="1" Color="{StaticResource SiloBackgroundColor}" />
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </Grid>
                 <!-- Home and the library lie over it, hidden while another page shows (Views/PageStop.cs). -->
                 <Frame x:Name="ContentFrame" />
             </Grid>

@@ -10,7 +10,8 @@
     IsHitTestVisible="False"
     AutomationProperties.AccessibilityView="Raw">
 
-    <Grid>
+    <!-- The shades belong to the picture. Without one, the window's accent shows through. -->
+    <Grid x:Name="ArtworkLayer" Visibility="Collapsed">
         <!-- Two layers, so a new picture fades in over the last one; the box (code-behind) cuts them around their middle. -->
         <Grid x:Name="BackdropBox" HorizontalAlignment="Right" VerticalAlignment="Top">
             <Grid x:Name="LayerA" Opacity="0">

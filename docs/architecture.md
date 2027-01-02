@@ -1104,6 +1104,10 @@ its wordmark (`Wordmark`) and its square mark (`Mark`). Both pictures are taken 
 next start. Granary has its own name and logo; Silo's own wordmark and mark, which the web falls back on, are never shown
 for a server.
 
+- `MainWindow` draws the page glow once in `Stage`, behind both the frame and the Home and library pages kept beside
+  it. `AccentPainter` recolours the same `SiloPageGlowBrush` when the server changes. `ShowChrome` uses the common 8 %
+  strength from `PageGlow` and leaves room for Settings' or Admin's own sidebar. A new page with a clear background gets the
+  glow without adding a brush or watching the server.
 - **The sidebar's top** (`MainWindow.Wordmark.cs`) is the NavigationView's `PaneCustomContent`, not its `PaneHeader`:
   NavigationView collapses the header in the rail (`ListSizeCompact`), and the entries moved up and down under it as the
   rail opened and closed. The custom content stays in both, and holds one link with both looks in one cell: the name or

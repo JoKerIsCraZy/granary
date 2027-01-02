@@ -14,7 +14,7 @@
     xmlns:vm="using:Granary.Core.ViewModels.LiveTv"
     xmlns:t="using:Granary.Core.Texts"
     NavigationCacheMode="Enabled"
-    Background="{StaticResource SiloBackgroundBrush}">
+    Background="Transparent">
 
     <Page.Resources>
         <ResourceDictionary>
