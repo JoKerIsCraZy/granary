@@ -19,6 +19,8 @@ public sealed partial class MpvSettingsViewModel : ObservableObject, IDisposable
     private readonly MpvConfigChanges _changes;
     private readonly IConfirmation _confirmation;
 
+    private int _activeReads;
+
     // One preset action at a time: each asks first, and a second press while it asks does nothing.
     private bool _busy;
 
@@ -188,7 +190,13 @@ public sealed partial class MpvSettingsViewModel : ObservableObject, IDisposable
 
     private async Task ShowActiveAsync()
     {
+        int read = ++_activeReads;
         var active = await Task.Run(_presets.Active);
+        if (read != _activeReads)
+        {
+            // A later change reads it again; this one may have seen the files halfway through that change.
+            return;
+        }
         ActivePresetText = active is null ? ""
             : active.IsChanged ? AppText.Get("granary.settings.mpv.preset.activeChanged", ("name", active.Name))
             : AppText.Get("granary.settings.mpv.preset.active", ("name", active.Name));
