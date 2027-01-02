@@ -178,12 +178,13 @@ public static class DetailCredits
         return cards;
     }
 
-    // A series leads with its creators and falls back to its directors.
+    // A series leads with its creators and falls back to its directors, also where its creators have no names.
     private static (string? Job, IReadOnlyList<CrewCredit> Members) Lead(CatalogItemDetail item)
     {
         string[] jobs = item.Type == CatalogItemTypes.Series ? [Creator, Director] : [Director];
-        string? job = jobs.FirstOrDefault(j => item.Crew.Any(c => c?.Job == j));
-        return (job, job is null ? [] : [.. item.Crew.Where(c => c?.Job == job)]);
+        var named = item.Crew.Where(c => !string.IsNullOrWhiteSpace(c?.Name)).ToList();
+        string? job = jobs.FirstOrDefault(j => named.Exists(c => c.Job == j));
+        return (job, job is null ? [] : [.. named.Where(c => c.Job == job)]);
     }
 
     private static bool IsWriter(CrewCredit? credit) => credit?.Job is "Writer" or "Screenplay";

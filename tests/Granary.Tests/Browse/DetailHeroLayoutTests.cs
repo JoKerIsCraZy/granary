@@ -5,7 +5,8 @@ namespace Granary.Tests.Browse;
 public sealed class DetailHeroLayoutTests
 {
     [Theory]
-    [InlineData(1000, false, 720)]
+    [InlineData(900, false, 648)]
+    [InlineData(1552, false, 704)]
     [InlineData(1000, true, 580)]
     [InlineData(500, true, 384)]
     [InlineData(2000, true, 704)]

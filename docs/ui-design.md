@@ -1039,7 +1039,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     scroll over it. It fades to black toward the left (100 % → 92 % at a quarter → 25 % at 65 % → clear) and
     down (clear at 35 % → black at 82 %). Its thumbhash shows first, then the image fades in.
   - Hero, 48 px in and 100 from the top (84 below 1400 px of window), at least 72 % of the page high for a movie and 58 %,
-    between 384 and 704 px, for a series and its episodes, its content at the foot (`DetailHeroLayout` in Core). Over an episode
+    384 px or more, for a series and its episodes, its content at the foot (`DetailHeroLayout` in Core). It stops at 704 px, as
+    the web's does for a series only: on a tall window most of a movie's stood empty. Over an episode
     the way back to its series stands first, "← Back to Lupin" (the web's glass pill: the surface at 70 %, 14 px semibold).
   - The cover stands at the left of the text, 220 × 330 and 24 before it, level with its foot (`DetailPoster`): its thumbhash until
     it is in, the title on grey where there is none. Below 1024 px of window it stands over a movie's text, as the web's; a series

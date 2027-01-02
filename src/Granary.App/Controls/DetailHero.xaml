@@ -91,6 +91,7 @@
                         <Setter Target="Poster.Margin" Value="0,0,0,24" />
                         <Setter Target="Column.(Grid.Row)" Value="1" />
                         <Setter Target="Column.(Grid.Column)" Value="0" />
+                        <Setter Target="Column.(Grid.ColumnSpan)" Value="2" />
                         <Setter Target="Logo.MaxHeight" Value="80" />
                         <Setter Target="Logo.MaxWidth" Value="420" />
                         <Setter Target="TitleText.IsNarrow" Value="True" />

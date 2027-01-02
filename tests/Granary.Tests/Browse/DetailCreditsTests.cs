@@ -109,6 +109,16 @@ public sealed class DetailCreditsTests
     }
 
     [Fact]
+    public void ASeriesWhoseCreatorHasNoName_LeadsWithItsDirector()
+    {
+        var series = Item(CatalogItemTypes.Series, [Crew(" ", "Creator", "creator-1"), Crew("Noor Haddad", "Director")]);
+
+        Assert.Equal(["Noor Haddad"], Reads(series));
+        Assert.Equal("Director", DetailCredits.Groups(series, Server)[0].People[0].Role);
+        Assert.Contains(DetailCredits.HeroLine(series), part => part.Text == "Noor Haddad");
+    }
+
+    [Fact]
     public void CastOnly_HasNoLabels()
     {
         var movie = Item(CatalogItemTypes.Movie, [Crew("Leo Marchetti", "Producer")], "Tomas Lind", "Ines Varga");
