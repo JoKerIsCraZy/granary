@@ -784,7 +784,7 @@ public sealed partial class MainWindow : Window
         _showsPageBack = _navigation.CanGoBack && route is not (null or AppRoute.Player or AppRoute.Settings or AppRoute.Admin or AppRoute.Reader or AppRoute.Home
             or AppRoute.Search or AppRoute.Library or AppRoute.List or AppRoute.Collections or AppRoute.ForYou or AppRoute.Calendar
             or AppRoute.LiveTv or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.WatchPartyRoom or AppRoute.Downloads
-            or AppRoute.PluginApp);
+            or AppRoute.PluginApp or AppRoute.About);
         // Clear of the page's heading, which starts 48 px in: just right of the pane, a little further beside the rail, and
         // near the window's edge where there is no sidebar (signing in).
         bool paneShown = Shell.IsSignedIn && !hidesPane;
@@ -963,7 +963,7 @@ public sealed partial class MainWindow : Window
                 break;
             case string tag when Enum.TryParse<AppRoute>(tag, out var route)
                 && route is AppRoute.Home or AppRoute.Search or AppRoute.Collections or AppRoute.ForYou or AppRoute.Calendar or AppRoute.LiveTv
-                    or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.Downloads:
+                    or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.Downloads or AppRoute.About:
                 _navigation.ShowSection(route);
                 break;
             // Settings and Admin open over the page they were opened from, and go back to it.

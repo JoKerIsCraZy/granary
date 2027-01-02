@@ -1,6 +1,6 @@
 namespace Granary.Core.Updates;
 
-/// <summary>Whether Granary updates itself on its own (Settings → About → Automatic updates). The app's, not a server's or a profile's.</summary>
+/// <summary>Whether Granary updates itself on its own (About Granary → Automatic updates). The app's, not a server's or a profile's.</summary>
 public interface IUpdatePreferences
 {
     /// <summary>

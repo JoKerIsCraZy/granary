@@ -714,7 +714,7 @@
   "granary.settings.mpv.status.stopped": "Granary dejó de usar tu mpv.conf: {reason}. Los detalles están en el registro.",
   "granary.settings.mpv.unload": "Quitar",
   "granary.settings.mpv.unloadName": "Quitar el ajuste predefinido",
-  "granary.settings.nav.about": "Acerca de",
+  "granary.settings.nav.about": "Acerca de Granary",
   "granary.settings.nav.downloads": "Descargas",
   "granary.settings.nav.group.app": "App",
   "granary.settings.pages.description": "La parte superior de Inicio, Para ti y Descubrir, para este perfil en este equipo.",

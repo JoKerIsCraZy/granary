@@ -57,7 +57,7 @@ try {
     $vpk = & (Join-Path $PSScriptRoot 'get-vpk.ps1')
 
     # The version's section of CHANGELOG.md, "## [0.2.0] - ..." up to the next release, is what its update says it changes
-    # (Settings → About, "What's new in 0.2.0").
+    # (About Granary, "What's new in 0.2.0").
     $notesArgs = @()
     $section = [regex]::Match((Get-Content -Raw -Encoding UTF8 (Join-Path $repoRoot 'CHANGELOG.md')),
         "(?ms)^## \[$([regex]::Escape($Version))\][^\r\n]*\r?\n(.*?)(?=^## |\z)")

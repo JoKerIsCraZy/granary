@@ -38,7 +38,7 @@ public enum AppUpdateState
 /// <summary>
 /// Keeps an installed Granary up to date (docs/release.md). With automatic updates on (the default), after the start and
 /// every few hours while it runs it looks for a newer release and downloads it in the background, keeping it only once it is
-/// verified as a signed release; Settings → About looks at once on Check for updates. Once a release is ready, a notice
+/// verified as a signed release. Check for updates in About Granary looks at once. Once a release is ready, a notice
 /// offers to restart into it; left alone, it is applied when Granary closes. With them off, Granary looks only on Check for
 /// updates and only says what it found; nothing is downloaded or applied until the user chooses Download and install. One
 /// look or download runs at a time, whoever asked.
@@ -94,7 +94,7 @@ public sealed partial class AppUpdatesViewModel : ObservableObject
     public partial AppRelease? Release { get; private set; }
 
     /// <summary>
-    /// Settings → About's Automatic updates, kept in <see cref="IUpdatePreferences"/>. Off, Granary looks only when asked and
+    /// The Automatic updates switch in About Granary, kept in <see cref="IUpdatePreferences"/>. Off, Granary looks only when asked and
     /// holds back an update it has downloaded until the user chooses to install it.
     /// </summary>
     [ObservableProperty]
@@ -141,7 +141,7 @@ public sealed partial class AppUpdatesViewModel : ObservableObject
 
     public bool HasReleaseNotes => ReleaseNotes.Length > 0;
 
-    /// <summary>Settings → About's button for a ready update.</summary>
+    /// <summary>The button for a ready update in About Granary.</summary>
     public string RestartText => IsAutomatic ? AppText.Get("granary.update.restartNow") : AppText.Get("granary.update.restartToUpdate");
 
     /// <summary>What Granary does about updates on its own, under the Updates heading.</summary>
@@ -231,7 +231,7 @@ public sealed partial class AppUpdatesViewModel : ObservableObject
         }
     }
 
-    /// <summary>Settings → About's Check for updates: a look now, or the one already running.</summary>
+    /// <summary>Check for updates in About Granary starts a check or joins the one already running.</summary>
     [RelayCommand(CanExecute = nameof(CanCheckNow))]
     private Task CheckNowAsync() => LookAsync(_stopping);
 

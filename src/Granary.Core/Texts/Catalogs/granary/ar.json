@@ -714,7 +714,7 @@
   "granary.settings.mpv.status.stopped": "توقف Granary عن استخدام mpv.conf: {reason}. يحتوي السجل على التفاصيل.",
   "granary.settings.mpv.unload": "إلغاء التحميل",
   "granary.settings.mpv.unloadName": "إلغاء تحميل الإعداد المسبق",
-  "granary.settings.nav.about": "حول",
+  "granary.settings.nav.about": "حول Granary",
   "granary.settings.nav.downloads": "التنزيلات",
   "granary.settings.nav.group.app": "التطبيق",
   "granary.settings.pages.description": "الجزء العلوي من «الرئيسية» و«لك» و«استكشاف»، لهذا الملف الشخصي على هذا الكمبيوتر.",

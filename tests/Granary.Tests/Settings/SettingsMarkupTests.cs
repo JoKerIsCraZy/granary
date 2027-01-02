@@ -170,7 +170,7 @@ public sealed partial class SettingsMarkupTests
                 ("Pages", "playback subtitles"),
                 ("AppearancePages", "interface home-screen title-pages accessibility"),
                 ("AccountPages", "profiles devices"),
-                ("AppPages", "servers downloads about"),
+                ("AppPages", "servers downloads"),
             ],
             lists.Select(list => (list.Key, string.Join(' ', list.Value.Select(page => page.Tag)))));
     }
@@ -264,7 +264,6 @@ public sealed partial class SettingsMarkupTests
 
         Assert.Equal(
             [
-                "AboutSettingsView.xaml: {x:Bind ViewModel.Updates.StatusText, Mode=OneWay}",
                 "DownloadsSettingsView.xaml: {x:Bind ViewModel.DefaultMonitorLimitText, Mode=OneWay}",
                 "PlaybackSettingsView.xaml: {x:Bind ViewModel.LearnedLimitText, Mode=OneWay}",
             ],

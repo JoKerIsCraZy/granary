@@ -4,7 +4,7 @@ using Granary.Tests.Fakes;
 
 namespace Granary.Tests.ViewModels;
 
-/// <summary>The changelog as Keep a Changelog writes it, and Settings → About around it.</summary>
+/// <summary>How About Granary displays the release notes from the changelog.</summary>
 public sealed class ChangelogTests
 {
     private const string Markdown = """

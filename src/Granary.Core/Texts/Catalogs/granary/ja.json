@@ -714,7 +714,7 @@
   "granary.settings.mpv.status.stopped": "Granaryはmpv.confの使用を停止しました：{reason}。詳細はログに記録されています。",
   "granary.settings.mpv.unload": "解除",
   "granary.settings.mpv.unloadName": "プリセットを解除",
-  "granary.settings.nav.about": "情報",
+  "granary.settings.nav.about": "Granary について",
   "granary.settings.nav.downloads": "ダウンロード",
   "granary.settings.nav.group.app": "アプリ",
   "granary.settings.pages.description": "このPCのこのプロフィールでの、ホーム、おすすめ、ディスカバーの上部の表示です。",

@@ -6,7 +6,7 @@ using Granary.Core.Texts;
 namespace Granary.Core.ViewModels;
 
 /// <summary>
-/// Settings → About, as the apps' About (Version, Acknowledgements) with Granary's own: the version, Check for updates and
+/// About Granary, as the apps' About (Version, Acknowledgements) with Granary's own: the version, Check for updates and
 /// Automatic updates (<see cref="Updates"/>), what a ready update changes, the changelog shipped with the app, the licence
 /// and third-party notices, the source, and the folders Granary keeps its data and logs in.
 /// </summary>
