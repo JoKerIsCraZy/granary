@@ -8,13 +8,13 @@ using Granary.Core.ViewModels.Detail;
 namespace Granary.Core.ViewModels;
 
 // The profile's Title Pages settings on this page (Settings → Title Pages, the web's TitlePagesSettings.tsx): the title
-// named with its logo or in text, the advisory age in the meta line, and the theme music while the page shows (ThemeMusic
+// named with its logo or in text, the advisory age among the facts, and the theme music while the page shows (ThemeMusic
 // decides when it plays). An open page follows a change.
 public sealed partial class ItemDetailViewModel
 {
-    // The counts the sections brought for the meta line, kept so the line can be written again when a setting changes.
-    private IReadOnlyList<Season>? _metaSeasons;
-    private int? _metaListedEpisodes;
+    // The counts the sections brought for the facts, kept so they can be written again when a setting changes.
+    private IReadOnlyList<Season>? _factSeasons;
+    private int? _factListedEpisodes;
 
     /// <summary>How long a title with a logo is held for the profile's choice of title art before its logo shows anyway.</summary>
     public static readonly TimeSpan TitleHoldLimit = TimeSpan.FromMilliseconds(1500);
@@ -43,13 +43,13 @@ public sealed partial class ItemDetailViewModel
 
     private void ResetTitlePage()
     {
-        _metaSeasons = null;
-        _metaListedEpisodes = null;
+        _factSeasons = null;
+        _factListedEpisodes = null;
         _titleLogo = null;
         StopTitleHold();
         _titleHoldOver = false;
         HoldsTitle = false;
-        MetaLine = "";
+        Facts = [];
     }
 
     private void FollowTitlePage()
@@ -115,7 +115,7 @@ public sealed partial class ItemDetailViewModel
     private void ShowTitlePage()
     {
         ShowTitleArt();
-        ShowMetaLine();
+        ShowFacts();
     }
 
     // As the web's DetailHero: the logo while title art is on, the name in text while it is off, neither until it is known. A
@@ -158,13 +158,17 @@ public sealed partial class ItemDetailViewModel
     }
 
     // The advisory age follows the rating while the profile asked for it, as the web's MetadataBadges shows it.
-    private void ShowMetaLine(IReadOnlyList<Season>? seasons = null, int? listedEpisodes = null)
+    private void ShowFacts(IReadOnlyList<Season>? seasons = null, int? listedEpisodes = null)
     {
-        _metaSeasons = seasons ?? _metaSeasons;
-        _metaListedEpisodes = listedEpisodes ?? _metaListedEpisodes;
+        _factSeasons = seasons ?? _factSeasons;
+        _factListedEpisodes = listedEpisodes ?? _factListedEpisodes;
         if (_item is { } item)
         {
-            MetaLine = DetailFacts.MetaLine(item, _metaSeasons, _metaListedEpisodes, TitlePage.ShowsAdvisoryAge, _rangeRow);
+            Facts = Kept(Facts, DetailFacts.Facts(item, _factSeasons, _factListedEpisodes, TitlePage.ShowsAdvisoryAge, _rangeRow));
         }
     }
+
+    // The list on screen when nothing in it changed: the page reads its item again after every mark, and drawing the same
+    // names anew would take the keyboard's focus off one.
+    private static IReadOnlyList<T> Kept<T>(IReadOnlyList<T> shown, IReadOnlyList<T> read) => shown.SequenceEqual(read) ? shown : read;
 }

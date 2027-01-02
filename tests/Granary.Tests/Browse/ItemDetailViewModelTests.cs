@@ -29,8 +29,12 @@ public sealed class ItemDetailViewModelTests
         Assert.True(detail.IsReady);
         Assert.Equal("Masterplan", detail.DisplayTitle);
         Assert.Equal("One plan. No second chances.", detail.Tagline);
-        Assert.Equal("2026 · 1h 49m · R · Action, Thriller", detail.MetaLine);
+        Assert.Equal(["2026", "R", "1H 49M"], detail.Facts.Select(f => f.Text));
+        Assert.Equal(("MOVIE", "AMAZON MGM STUDIOS"), (detail.Kind, detail.Studio));
         Assert.Equal("A former soldier takes one last job.", detail.Overview);
+        Assert.False(detail.IsOfSeries);
+        Assert.Equal(Art("/api/v2/artwork/movies/1001/poster/w342.ab12.webp?exp=1767225600&sig=poster-sig"), detail.PosterUrl);
+        Assert.Equal(["David Ayer", "Sylvester Stallone", "David Ayer"], detail.CrewLine.Where(p => p.Person is not null).Select(p => p.Text));
         // What the hero leaves out is in the Info dialog: the ratings, the crew by job, the played file's audio badge.
         var info = detail.InfoSections.ToDictionary(s => s.Title, s => s.Rows.ToDictionary(r => r.Label, r => r.Value));
         Assert.Equal("IMDb 5.4 · TMDB 7.1", info["Details"]["Ratings"]);
@@ -180,10 +184,14 @@ public sealed class ItemDetailViewModelTests
         var detail = await _fixture.Series().LoadAsync(SeriesId);
 
         Assert.Equal("Every story has its gentleman thief.", detail.Tagline);
-        Assert.Equal("2021–2026 · TV-MA · 3 Seasons · Crime, Drama, Mystery", detail.MetaLine);
-        // Specials do not count as a season; the regular seasons hold 10 + 7 + 8 episodes.
+        Assert.Equal(("SERIES", "NETFLIX"), (detail.Kind, detail.Studio));
+        Assert.True(detail.IsOfSeries);
+        Assert.Equal(Art("/api/v2/artwork/series/96677/poster/w342.webp?exp=1&sig=p"), detail.PosterUrl);
+        Assert.Equal(["George Kay", "François Uzan"], detail.CrewLine.Where(p => p.Person is not null).Select(p => p.Text));
+        Assert.Equal(["2021–2026", "TV-MA", "3 SEASONS", "27 EPISODES"], detail.Facts.Select(f => f.Text));
+        // Specials do not count as a season, but their two episodes count with the regular seasons' 10 + 7 + 8.
         var details = detail.InfoSections[0].Rows.ToDictionary(r => r.Label, r => r.Value);
-        Assert.Equal(("3 Seasons", "25 Episodes"), (details["Seasons"], details["Episodes"]));
+        Assert.Equal(("3 Seasons", "27 Episodes"), (details["Seasons"], details["Episodes"]));
         Assert.Equal("IMDb 7.5 · TMDB 7.7 · Rotten Tomatoes 98% · Metacritic 75", details["Ratings"]);
         Assert.Equal("George Kay, François Uzan", detail.InfoSections.Single(s => s.Title == "Crew").Rows.Single(r => r.Label == "Creator").Value);
         Assert.Equal([("George Kay", "Creator"), ("François Uzan", "Creator"), ("Omar Sy", "Assane Diop")], detail.People.Select(p => (p.Name, p.Role ?? "")));
@@ -192,11 +200,11 @@ public sealed class ItemDetailViewModelTests
     }
 
     [Fact]
-    public async Task Movie_HasOneMetaLine_TheResumePoint_AndItsFile()
+    public async Task Movie_HasItsFacts_TheResumePoint_AndItsFile()
     {
         var detail = await _fixture.Movie().LoadAsync(MovieId);
 
-        Assert.Equal("2026 · 1h 49m · R · Action, Thriller", detail.MetaLine);
+        Assert.Equal(["2026", "R", "1H 49M"], detail.Facts.Select(f => f.Text));
         Assert.Equal("Resume at 21:52", detail.PlayButtonText);
         Assert.Equal("Available version: 1080P · H264 · EAC3 · 3.8 GB", detail.AvailableVersionLine);
         Assert.Equal(["Details", "Cast", "Crew", "File"], detail.InfoSections.Select(s => s.Title));
@@ -217,22 +225,22 @@ public sealed class ItemDetailViewModelTests
     }
 
     [Fact]
-    public async Task ASeasonsMetaLine_CountsItsListedEpisodes_WhenItSaysNoNumber()
+    public async Task ASeasonsFacts_CountItsListedEpisodes_WhenItSaysNoNumber()
     {
         _fixture.Season().Get(ItemPath(Season3Id), Ok(Season.Replace("\"episode_count\": 8,", "", StringComparison.Ordinal)));
 
         var detail = await _fixture.LoadAsync(Season3Id);
 
-        Assert.Equal("2026 · 2 Episodes", detail.MetaLine);
+        Assert.Equal(["2026", "2 EPISODES"], detail.Facts.Select(f => f.Text));
         Assert.Equal("2 Episodes", detail.InfoSections[0].Rows.Single(r => r.Label == "Episodes").Value);
     }
 
     [Fact]
-    public async Task Series_MetaLine_CountsItsRegularSeasonsOnceTheyAreRead()
+    public async Task Series_Facts_CountItsRegularSeasonsOnceTheyAreRead()
     {
         var detail = await _fixture.Series().LoadAsync(SeriesId);
 
-        Assert.Equal("2021–2026 · TV-MA · 3 Seasons · Crime, Drama, Mystery", detail.MetaLine);
+        Assert.Equal(["2021–2026", "TV-MA", "3 SEASONS", "27 EPISODES"], detail.Facts.Select(f => f.Text));
         Assert.False(detail.HasAvailableVersionLine);
     }
 
@@ -295,7 +303,7 @@ public sealed class ItemDetailViewModelTests
         Assert.True(detail.HasSimilar);
         Assert.True(detail.HasPeople);
         // The counts fall back to the detail's own.
-        Assert.Equal("2021–2026 · TV-MA · 3 Seasons · Crime, Drama, Mystery", detail.MetaLine);
+        Assert.Equal(["2021–2026", "TV-MA", "3 SEASONS"], detail.Facts.Select(f => f.Text));
         var details = detail.InfoSections[0].Rows.ToDictionary(r => r.Label, r => r.Value);
         Assert.Equal(("3 Seasons", "25 Episodes"), (details["Seasons"], details["Episodes"]));
         Assert.Contains(_fixture.Logs.Lines, l => l.StartsWith("Warning", StringComparison.Ordinal) && l.Contains("seasons", StringComparison.Ordinal));
@@ -320,7 +328,7 @@ public sealed class ItemDetailViewModelTests
         var detail = await _fixture.Season().LoadAsync(Season3Id);
 
         Assert.Equal("Season 3", detail.SeasonLabel);
-        Assert.Equal("2026 · 8 Episodes", detail.MetaLine);
+        Assert.Equal(["2026", "8 EPISODES"], detail.Facts.Select(f => f.Text));
         var details = detail.InfoSections[0].Rows.ToDictionary(r => r.Label, r => r.Value);
         Assert.Equal(("Season 3", "8 Episodes"), (details["Season"], details["Episodes"]));
         Assert.Equal("Assane faces his most personal heist yet.", detail.Overview);
@@ -362,7 +370,7 @@ public sealed class ItemDetailViewModelTests
         Assert.True(detail.IsReady);
         Assert.True(detail.EpisodesFailed);
         Assert.False(detail.ShowsNoEpisodes);
-        Assert.Equal("2026 · 8 Episodes", detail.MetaLine);
+        Assert.Equal(["2026", "8 EPISODES"], detail.Facts.Select(f => f.Text));
         // Which episode is its first is not known.
         Assert.Null(detail.PlayTargetId);
     }
@@ -385,11 +393,16 @@ public sealed class ItemDetailViewModelTests
 
         Assert.Equal("S03E01 · Chapter 1", detail.DisplayTitle);
         Assert.Equal("Chapter 1", detail.Title);
+        // The web's episode has no poster, and its crew line no genres.
+        Assert.False(detail.HasPoster);
+        Assert.Null(detail.PosterUrl);
+        Assert.Equal(("", ""), (detail.Kind, detail.Studio));
+        Assert.Equal(["Directed by", "Ludovic Bernard", "·", "Written by", "George Kay"], detail.CrewLine.Select(p => p.Text));
         // The series' logo would hide which episode this is.
         Assert.Null(detail.LogoUrl);
         Assert.True(detail.ShowsTitleText);
         Assert.Equal(Art("/api/v2/artwork/episodes/1/still/w1280.webp?exp=1&sig=still"), detail.BackdropUrl);
-        Assert.Equal("S3 E1 · 52m · Oct 23, 2026", detail.MetaLine);
+        Assert.Equal(["52M", "OCT 23, 2026"], detail.Facts.Select(f => f.Text));
         Assert.Equal("", detail.AvailableVersionLine);
         Assert.Equal("2160p · HEVC · HDR · TrueHD", detail.Pickers.VersionSummary);
         Assert.Equal(["Details", "Cast", "Crew", "Version 1", "Version 2"], detail.InfoSections.Select(s => s.Title));

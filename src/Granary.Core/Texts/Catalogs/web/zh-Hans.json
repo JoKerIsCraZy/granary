@@ -32271,6 +32271,38 @@
       "value": "+"
     }
   ],
+  "web.detail.badges.advisorySourceTitle": [
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": "建议"
+    },
+    {
+      "type": 1,
+      "value": "age"
+    },
+    {
+      "type": 0,
+      "value": "岁及以上观看。"
+    }
+  ],
+  "web.detail.badges.advisoryTitle": [
+    {
+      "type": 0,
+      "value": "建议"
+    },
+    {
+      "type": 1,
+      "value": "age"
+    },
+    {
+      "type": 0,
+      "value": "岁及以上观看。"
+    }
+  ],
   "web.detail.badges.episodes": [
     {
       "type": 6,
@@ -33046,6 +33078,12 @@
       "value": "缺失"
     }
   ],
+  "web.detail.overview.byAuthors": [
+    {
+      "type": 0,
+      "value": "作者："
+    }
+  ],
   "web.detail.overview.createdBy": [
     {
       "type": 0,
@@ -33096,6 +33134,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.overview.writtenBy": [
+    {
+      "type": 0,
+      "value": "编剧："
     }
   ],
   "web.detail.page.itemLoadFailed": [

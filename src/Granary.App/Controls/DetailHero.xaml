@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    The top of the detail page (docs/ui-design.md), on the backdrop the page itself draws
-    behind its scrolling content. The way back to the series over an episode, the logo (or the title), one line of facts with
-    the web's quality badges of the chosen file after it, the web's scores, the tagline and four lines of overview, then
-    Granary's own buttons at a larger size with the web's stars (DetailActions), and the file's short facts. Credits and the
-    files' details are in the Info dialog. Below 1400 px of window everything steps down a size, so a 1280 window keeps it
-    whole; the step sets sizes rather than styles, so a button keeps its focus when the window crosses it.
+    The top of the detail page (docs/ui-design.md), on the backdrop the page itself draws behind its scrolling content, in the
+    order and sizes of the web's DetailHero.tsx: the cover at the left, over the text below 1024 px of window; the kind and the
+    studio, the logo (or the title), the tagline, the facts in chips with the chosen file's quality badges after them, the
+    scores, the description and the line of credits and genres. Then Granary's own buttons at a larger size with the web's
+    stars (DetailActions), the pickers and the file's short facts. The way back to the series stands over an episode. Below
+    1400 px of window the pickers step down a size, so a 1280 window keeps them whole; the step sets sizes rather than styles,
+    so a button keeps its focus when the window crosses it.
 -->
 <UserControl
     x:Class="Granary.App.Controls.DetailHero"
@@ -22,11 +23,8 @@
             <!-- The web's glass: the surface at 70 % over the backdrop. -->
             <Setter Property="Background" Value="#B31B1B1E" />
         </Style>
-        <SolidColorBrush x:Key="DetailMetaBrush" Color="#99EDEDED" />
         <SolidColorBrush x:Key="DetailTextBrush" Color="#F2EDEDED" />
         <SolidColorBrush x:Key="DetailFaintBrush" Color="#73EDEDED" />
-        <SolidColorBrush x:Key="DetailCreditLabelBrush" Color="#99A4A4AE" />
-        <SolidColorBrush x:Key="DetailCreditSeparatorBrush" Color="#FF5C5C66" />
 
         <!--
             The web's stream pickers under the buttons (ActionBar.tsx): smaller pills with an icon, the label, what is chosen in
@@ -70,24 +68,32 @@
                 </VisualState>
                 <VisualState x:Name="Compact">
                     <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="1024" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="Layout.Padding" Value="48,84,48,0" />
+                        <Setter Target="VersionPicker.MinHeight" Value="34" />
+                        <Setter Target="VersionPicker.FontSize" Value="13" />
+                        <Setter Target="AudioPicker.MinHeight" Value="34" />
+                        <Setter Target="AudioPicker.FontSize" Value="13" />
+                        <Setter Target="SubtitlePicker.MinHeight" Value="34" />
+                        <Setter Target="SubtitlePicker.FontSize" Value="13" />
+                        <Setter Target="VersionText.FontSize" Value="12" />
+                    </VisualState.Setters>
+                </VisualState>
+                <!-- The web's step below 1024 px: the cover over the text, and a smaller logo and title. -->
+                <VisualState x:Name="Narrow">
+                    <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowWidth="0" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
-                        <Setter Target="Column.Padding" Value="48,84,48,0" />
-                        <Setter Target="Column.Spacing" Value="12" />
-                        <Setter Target="Logo.MaxHeight" Value="116" />
-                        <Setter Target="Logo.MaxWidth" Value="430" />
-                        <Setter Target="TitleText.FontSize" Value="42" />
-                        <Setter Target="TitleText.LineHeight" Value="46" />
-                        <Setter Target="TitleText.MaxWidth" Value="720" />
-                        <Setter Target="MetaText.FontSize" Value="15" />
-                        <Setter Target="TaglineText.FontSize" Value="15" />
-                        <Setter Target="ScoreRow.MaxWidth" Value="720" />
-                        <Setter Target="TaglineText.MaxWidth" Value="720" />
-                        <Setter Target="OverviewText.FontSize" Value="14" />
-                        <Setter Target="OverviewText.LineHeight" Value="22" />
-                        <Setter Target="OverviewText.MaxWidth" Value="720" />
-                        <Setter Target="Pickers.Spacing" Value="8" />
+                        <Setter Target="Layout.Padding" Value="48,84,48,0" />
+                        <Setter Target="Poster.Margin" Value="0,0,0,24" />
+                        <Setter Target="Column.(Grid.Row)" Value="1" />
+                        <Setter Target="Column.(Grid.Column)" Value="0" />
+                        <Setter Target="Logo.MaxHeight" Value="80" />
+                        <Setter Target="Logo.MaxWidth" Value="420" />
+                        <Setter Target="TitleText.IsNarrow" Value="True" />
                         <Setter Target="VersionPicker.MinHeight" Value="34" />
                         <Setter Target="VersionPicker.FontSize" Value="13" />
                         <Setter Target="AudioPicker.MinHeight" Value="34" />
@@ -100,304 +106,345 @@
             </VisualStateGroup>
         </VisualStateManager.VisualStateGroups>
 
-        <StackPanel x:Name="Column" Padding="48,100,48,0" Spacing="14" HorizontalAlignment="Left">
+        <Grid x:Name="Layout" Padding="48,100,48,0"
+              MinHeight="{x:Bind controls:DetailHero.LeastHeight(PageHeight, ViewModel.IsOfSeries), Mode=OneWay, FallbackValue=0}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
             <!-- On an episode, the way back to its series, as the web's EpisodeContent.tsx: a glass pill with an arrow in its text. -->
-            <Button x:Name="BackToSeries" Style="{StaticResource HeroBackButtonStyle}" HorizontalAlignment="Left" Click="OnBackClick"
+            <Button x:Name="BackToSeries" Margin="0,0,0,24" Style="{StaticResource HeroBackButtonStyle}" HorizontalAlignment="Left" Click="OnBackClick"
                     Command="{x:Bind BackCommand, Mode=OneWay}" Visibility="{x:Bind controls:DetailHero.Shows(BackText), Mode=OneWay}">
                 <TextBlock Text="{x:Bind BackText, Mode=OneWay}" MaxWidth="520" TextTrimming="CharacterEllipsis" />
             </Button>
 
-            <!--
-                When the series' next episode airs (ItemDetailViewModel.NextAiring.cs), over the series and its episodes alike,
-                in the Apple app's words: a neutral chip with a calendar mark; a screen reader reads its text.
-            -->
-            <Border Style="{StaticResource SiloChipStyle}" HorizontalAlignment="Left" Visibility="{x:Bind ViewModel.HasNextAiring, Mode=OneWay}">
-                <StackPanel Orientation="Horizontal" Spacing="7">
-                    <FontIcon Glyph="&#xE787;" FontSize="12" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}"
-                              AutomationProperties.AccessibilityView="Raw" />
-                    <TextBlock Text="{x:Bind ViewModel.NextAiringText, Mode=OneWay}" FontSize="13" VerticalAlignment="Center"
-                               Foreground="{StaticResource DetailTextBrush}" />
-                </StackPanel>
-            </Border>
+            <Grid Grid.Row="1" VerticalAlignment="Bottom">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-            <!--
-                The logo stands in for the title, at most 170 high and 70 % of the text's width, and takes no room until it is
-                in (or when it fails and the title takes its place); screen readers still get the title.
-            -->
-            <Image x:Name="Logo" MaxHeight="140" MaxWidth="520" HorizontalAlignment="Left" Stretch="Uniform"
-                   Source="{x:Bind controls:DetailHero.LoadImage(ViewModel.LogoUrl, 640), Mode=OneWay}" ImageFailed="OnLogoFailed"
-                   Visibility="{x:Bind controls:DetailHero.ShowsUnless(ViewModel.ShowsLogo, ViewModel.IsEpisode), Mode=OneWay}"
-                   AutomationProperties.Name="{x:Bind ViewModel.DisplayTitle, Mode=OneWay}" AutomationProperties.HeadingLevel="Level1" />
-            <!-- An episode's own name shows under its series' logo, smaller, as the web's; the way back above names the series. -->
-            <Image x:Name="SeriesLogo" MaxHeight="56" MaxWidth="360" HorizontalAlignment="Left" Stretch="Uniform"
-                   Source="{x:Bind controls:DetailHero.LoadImage(ViewModel.LogoUrl, 640), Mode=OneWay}" ImageFailed="OnLogoFailed"
-                   Visibility="{x:Bind controls:DetailHero.Both(ViewModel.ShowsLogo, ViewModel.IsEpisode), Mode=OneWay}"
-                   AutomationProperties.AccessibilityView="Raw" />
-            <TextBlock x:Name="TitleText" MaxWidth="900" HorizontalAlignment="Left" Text="{x:Bind ViewModel.DisplayTitle, Mode=OneWay}"
-                       FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" FontSize="50" LineHeight="54" TextWrapping="Wrap"
-                       MaxLines="2" TextTrimming="CharacterEllipsis" Visibility="{x:Bind ViewModel.ShowsTitleText, Mode=OneWay}"
-                       AutomationProperties.HeadingLevel="Level1" />
+                <!--
+                    The cover at the foot of the text; an episode has none, as on the web. Over a series' text it would push the
+                    episodes off the first screen, so there it shows beside the text only.
+                -->
+                <controls:DetailPoster x:Name="Poster" Margin="0,0,24,0" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                       Url="{x:Bind ViewModel.PosterUrl, Mode=OneWay}" Thumbhash="{x:Bind ViewModel.PosterThumbhash, Mode=OneWay}"
+                                       Title="{x:Bind ViewModel.DisplayTitle, Mode=OneWay}"
+                                       Visibility="{x:Bind controls:DetailHero.ShowsPoster(ViewModel.HasPoster, ViewModel.IsOfSeries, TitleText.IsNarrow), Mode=OneWay}" />
 
-            <!--
-                A later episode of a file that holds several (E05 of S01E04–E05): the web's hero subtitle, "Part of S01E04–E05 ·
-                Title", a link to the page of the row that plays it.
-            -->
-            <HyperlinkButton x:Name="PartOfLink" Margin="-4,0,0,0" Padding="4,2" HorizontalAlignment="Left" FontSize="14"
-                             Foreground="{StaticResource SiloMutedBrush}" Command="{x:Bind ViewModel.OpenPartOfCommand, Mode=OneWay}"
-                             Content="{x:Bind ViewModel.PartOf.Label, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasPartOf, Mode=OneWay}" />
-            <!--
-                The facts and, after them, a movie's or episode's quality badges: the web's QualityBadges after its
-                MetadataBadges (MovieContent.tsx, EpisodeContent.tsx), "1080P", "DV HDR10", "DD+ ATMOS" for the file the
-                Version picker shows. 12 px after the text and 8 apart, as the web's facts; together they go to a line of
-                their own where the text leaves no room. A series or a season has the text alone.
-            -->
-            <controls:WrapPanel x:Name="Facts" HorizontalAlignment="Left" HorizontalSpacing="12" VerticalSpacing="8"
-                                Visibility="{x:Bind controls:DetailHero.ShowsFacts(ViewModel.MetaLine, ViewModel.HasQualityBadges), Mode=OneWay}">
-                <TextBlock x:Name="MetaText" Text="{x:Bind ViewModel.MetaLine, Mode=OneWay}" FontSize="17" Foreground="{StaticResource DetailMetaBrush}"
-                           TextWrapping="Wrap" Visibility="{x:Bind controls:DetailHero.Shows(ViewModel.MetaLine), Mode=OneWay}" />
-                <ItemsRepeater ItemsSource="{x:Bind ViewModel.QualityBadges, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasQualityBadges, Mode=OneWay}"
-                               AutomationProperties.Name="{x:Bind t:AppText.Get('granary.detail.quality')}">
-                    <ItemsRepeater.Layout>
-                        <StackLayout Orientation="Horizontal" Spacing="8" />
-                    </ItemsRepeater.Layout>
-                    <ItemsRepeater.ItemTemplate>
-                        <DataTemplate x:DataType="x:String">
-                            <Border Style="{StaticResource SiloQualityBadgeStyle}">
-                                <TextBlock Text="{x:Bind}" Style="{StaticResource SiloQualityBadgeTextStyle}" />
-                            </Border>
-                        </DataTemplate>
-                    </ItemsRepeater.ItemTemplate>
-                </ItemsRepeater>
-            </controls:WrapPanel>
-            <!--
-                The scores, as the web's ScoreRow under its badges (pages/ItemDetail/components/ScoreRow.tsx, RatingEntry.tsx):
-                each source's mark in 13 px SemiBold at 75 % beside its score in 15 px Bold, both in the accent colour, 20
-                apart, wrapping 8 below at the overview's width as the web's flex-wrap. A rating itself never breaks (the web's
-                whitespace-nowrap); one wider than the row is cut short. A movie, a series or an episode; a season has none.
-            -->
-            <ItemsRepeater x:Name="ScoreRow" MaxWidth="900" HorizontalAlignment="Left" ItemsSource="{x:Bind ViewModel.Ratings, Mode=OneWay}"
-                           Visibility="{x:Bind ViewModel.HasRatings, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.item.editMetadata.ratings')}">
-                <ItemsRepeater.Layout>
-                    <controls:WrapLayout HorizontalSpacing="20" VerticalSpacing="8" />
-                </ItemsRepeater.Layout>
-                <ItemsRepeater.ItemTemplate>
-                    <!-- TMDB's approved logo, 10 high, for its mark, as the web's RatingEntry; every other source by its name. -->
-                    <DataTemplate x:DataType="detail:DetailRating">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <Image Height="10" VerticalAlignment="Center" Source="ms-appx:///Assets/Ratings/tmdb-logo.svg"
-                                   Visibility="{x:Bind ShowsLogo}" AutomationProperties.AccessibilityView="Raw" />
-                            <TextBlock Text="{x:Bind Name}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
-                                       FontSize="13" Foreground="{StaticResource SiloPrimaryTint75Brush}" CharacterSpacing="-25"
-                                       Visibility="{x:Bind ShowsMark}" AutomationProperties.AccessibilityView="Raw" />
-                            <TextBlock Text="{x:Bind Display}" AutomationProperties.Name="{x:Bind AccessibleName}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold"
-                                       FontSize="15" Foreground="{StaticResource SiloPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                <StackPanel x:Name="Column" Grid.Column="1" VerticalAlignment="Bottom">
+                    <!--
+                        When the series' next episode airs (ItemDetailViewModel.NextAiring.cs), over the series and its episodes alike,
+                        in the Apple app's words: a neutral chip with a calendar mark; a screen reader reads its text.
+                    -->
+                    <Border Style="{StaticResource SiloChipStyle}" Margin="0,0,0,12" HorizontalAlignment="Left"
+                            Visibility="{x:Bind ViewModel.HasNextAiring, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <FontIcon Glyph="&#xE787;" FontSize="12" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}"
+                                      AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock Text="{x:Bind ViewModel.NextAiringText, Mode=OneWay}" FontSize="13" VerticalAlignment="Center"
+                                       Foreground="{StaticResource DetailTextBrush}" />
                         </StackPanel>
-                    </DataTemplate>
-                </ItemsRepeater.ItemTemplate>
-            </ItemsRepeater>
-            <TextBlock x:Name="TaglineText" MaxWidth="900" HorizontalAlignment="Left" Text="{x:Bind ViewModel.Tagline, Mode=OneWay}"
-                       FontFamily="{StaticResource SiloFontItalic}" FontStyle="Italic" FontSize="17" Foreground="{StaticResource DetailTextBrush}"
-                       TextWrapping="Wrap" Visibility="{x:Bind controls:DetailHero.Shows(ViewModel.Tagline), Mode=OneWay}" />
-            <!--
-                The first episode of a file that holds several, described differently: the web's EpisodeParts, a tab for each
-                episode ("E04 · Title") over the one description shown.
-            -->
-            <controls:PillChoices x:Name="OverviewParts" HorizontalAlignment="Left" ItemsSource="{x:Bind ViewModel.OverviewParts, Mode=OneWay}"
-                                  SelectedItem="{x:Bind ViewModel.SelectedOverviewPart, Mode=TwoWay}"
-                                  Visibility="{x:Bind ViewModel.HasOverviewParts, Mode=OneWay}"
-                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.episodes.partsHeading')}" />
-            <TextBlock x:Name="OverviewText" MaxWidth="900" HorizontalAlignment="Left" Text="{x:Bind ViewModel.Overview, Mode=OneWay}"
-                       FontSize="16" LineHeight="25" Foreground="{StaticResource DetailTextBrush}" TextWrapping="Wrap" MaxLines="4"
-                       TextTrimming="CharacterEllipsis" Visibility="{x:Bind ViewModel.ShowsOverview, Mode=OneWay}" />
-            <!--
-                An unwatched episode's description the profile hides: the web's DetailOverview puts this in its place, the
-                struck-through eye and its words in 14 px muted text; it shows the description.
-            -->
-            <HyperlinkButton x:Name="RevealOverviewButton" Margin="-4,0,0,0" Padding="4,2" HorizontalAlignment="Left" FontSize="14"
-                             Foreground="{StaticResource SiloMutedBrush}" Click="OnRevealOverviewClick"
-                             Visibility="{x:Bind ViewModel.IsOverviewHidden, Mode=OneWay}">
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon Glyph="&#xED1A;" FontSize="14" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.detail.overview.revealHidden')}" VerticalAlignment="Center" />
-                </StackPanel>
-            </HyperlinkButton>
+                    </Border>
 
-            <controls:DetailActions x:Name="Actions" ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+                    <!-- "MOVIE • WARNER BROS. PICTURES", the web's context line; an episode has none. -->
+                    <controls:WrapPanel Margin="0,0,0,12" HorizontalSpacing="10" VerticalSpacing="4" Visibility="{x:Bind controls:DetailHero.Shows(ViewModel.Kind), Mode=OneWay}">
+                        <TextBlock Text="{x:Bind ViewModel.Kind, Mode=OneWay}" Style="{StaticResource SiloContextLineTextStyle}" />
+                        <Ellipse Width="3" Height="3" Fill="{StaticResource SiloMutedBrush}" Visibility="{x:Bind ViewModel.HasStudio, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind ViewModel.Studio, Mode=OneWay}" Style="{StaticResource SiloContextLineTextStyle}" Foreground="#D9E8E8EC"
+                                   Visibility="{x:Bind ViewModel.HasStudio, Mode=OneWay}" />
+                    </controls:WrapPanel>
 
-            <!--
-                A movie's or episode's Version, Audio and Subs (the web's VersionDropdown, AudioTracksPopover and SubtitlesPopover):
-                what Play plays, each showing what is chosen. In the focus order after the buttons; Left and Right move along.
-            -->
-            <StackPanel x:Name="Pickers" Orientation="Horizontal" Spacing="10" XYFocusKeyboardNavigation="Enabled"
-                        Visibility="{x:Bind ViewModel.Pickers.ShowsAny, Mode=OneWay}">
-                <Button x:Name="VersionPicker" Style="{StaticResource DetailPickerButtonStyle}"
-                        Visibility="{x:Bind ViewModel.Pickers.ShowsVersions, Mode=OneWay}"
-                        AutomationProperties.Name="{x:Bind ViewModel.Pickers.VersionName, Mode=OneWay}">
-                    <StackPanel Orientation="Horizontal" Spacing="7">
-                        <FontIcon Glyph="&#xE93C;" FontSize="14" VerticalAlignment="Center" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.detail.versions.versionButton')}" VerticalAlignment="Center" />
-                        <TextBlock Text="{x:Bind ViewModel.Pickers.VersionSummary, Mode=OneWay}" Style="{StaticResource DetailPickerChoiceTextStyle}" />
-                        <FontIcon Glyph="&#xE70D;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
-                    </StackPanel>
-                    <Button.Flyout>
-                        <Flyout x:Name="VersionMenu" Placement="BottomEdgeAlignedLeft" FlyoutPresenterStyle="{StaticResource DetailPickerMenuStyle}"
-                                Opening="OnVersionMenuOpening" Opened="OnVersionMenuOpened">
-                            <ItemsControl x:Name="VersionRows" IsTabStop="False"
-                                          XYFocusKeyboardNavigation="Enabled" Padding="6,0">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="detail:DetailVersionOption">
-                                        <Button Style="{StaticResource SiloPlayerMenuItemStyle}" CornerRadius="8" Click="OnVersionClick"
-                                                Background="{x:Bind controls:PlayerMenus.SubtitleRowBackground(IsSelected)}"
-                                                AutomationProperties.Name="{x:Bind AccessibleName}"
-                                                AutomationProperties.ItemStatus="{x:Bind controls:PlayerMenus.Status(IsSelected)}">
-                                            <Grid ColumnSpacing="12">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="16" />
-                                                </Grid.ColumnDefinitions>
-                                                <StackPanel Spacing="3">
-                                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                                        <TextBlock Text="{x:Bind Summary}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
-                                                                   FontSize="14" TextTrimming="CharacterEllipsis" Foreground="White" />
-                                                        <Border Style="{StaticResource SiloPlayerMenuChipStyle}" Visibility="{x:Bind controls:PlayerMenus.Shows(RangeLabel)}">
-                                                            <TextBlock Text="{x:Bind RangeLabel}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" />
-                                                        </Border>
-                                                    </StackPanel>
-                                                    <TextBlock Text="{x:Bind Detail}" Style="{StaticResource DetailPickerDetailTextStyle}"
-                                                               Visibility="{x:Bind controls:PlayerMenus.Shows(Detail)}" />
-                                                </StackPanel>
-                                                <FontIcon Grid.Column="1" Glyph="&#xE73E;" FontSize="14" VerticalAlignment="Center"
-                                                          Foreground="{StaticResource SiloPrimaryBrush}" Visibility="{x:Bind IsSelected}" />
-                                            </Grid>
-                                        </Button>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </Flyout>
-                    </Button.Flyout>
-                </Button>
+                    <!--
+                        The logo stands in for the title and takes no room until it is in (or when it fails and the title takes its
+                        place); screen readers still get the title. A series' is lower than a movie's, as on the web.
+                    -->
+                    <Image x:Name="Logo" Margin="0,0,0,16" MaxHeight="112" MaxWidth="480" HorizontalAlignment="Left" Stretch="Uniform"
+                           Source="{x:Bind controls:DetailHero.LoadImage(ViewModel.LogoUrl, 640), Mode=OneWay}" ImageFailed="OnLogoFailed"
+                           Visibility="{x:Bind controls:DetailHero.ShowsUnless(ViewModel.ShowsLogo, ViewModel.IsOfSeries), Mode=OneWay}"
+                           AutomationProperties.Name="{x:Bind ViewModel.DisplayTitle, Mode=OneWay}" AutomationProperties.HeadingLevel="Level1" />
+                    <Image x:Name="SeriesLogo" Margin="0,0,0,16" MaxHeight="80" MaxWidth="480" HorizontalAlignment="Left" Stretch="Uniform"
+                           Source="{x:Bind controls:DetailHero.LoadImage(ViewModel.LogoUrl, 640), Mode=OneWay}" ImageFailed="OnLogoFailed"
+                           Visibility="{x:Bind controls:DetailHero.ShowsSeriesLogo(ViewModel.ShowsLogo, ViewModel.IsOfSeries, ViewModel.IsEpisode), Mode=OneWay}"
+                           AutomationProperties.Name="{x:Bind ViewModel.DisplayTitle, Mode=OneWay}" AutomationProperties.HeadingLevel="Level1" />
+                    <!-- An episode's own name shows under its series' logo, smaller, as the web's; the way back above names the series. -->
+                    <Image x:Name="EpisodeLogo" Margin="0,0,0,12" MaxHeight="56" MaxWidth="288" HorizontalAlignment="Left" Stretch="Uniform"
+                           Source="{x:Bind controls:DetailHero.LoadImage(ViewModel.LogoUrl, 640), Mode=OneWay}" ImageFailed="OnLogoFailed"
+                           Visibility="{x:Bind controls:DetailHero.Both(ViewModel.ShowsLogo, ViewModel.IsEpisode), Mode=OneWay}"
+                           AutomationProperties.AccessibilityView="Raw" />
+                    <controls:DetailTitleText x:Name="TitleText" Margin="0,0,0,12" MaxWidth="768" HorizontalAlignment="Left" Text="{x:Bind ViewModel.DisplayTitle, Mode=OneWay}"
+                                              IsSeries="{x:Bind ViewModel.IsOfSeries, Mode=OneWay}" IsEpisode="{x:Bind ViewModel.IsEpisode, Mode=OneWay}"
+                                              Visibility="{x:Bind ViewModel.ShowsTitleText, Mode=OneWay}" />
 
-                <Button x:Name="AudioPicker" Style="{StaticResource DetailPickerButtonStyle}"
-                        Visibility="{x:Bind ViewModel.Pickers.ShowsAudio, Mode=OneWay}"
-                        AutomationProperties.Name="{x:Bind ViewModel.Pickers.AudioName, Mode=OneWay}">
-                    <StackPanel Orientation="Horizontal" Spacing="7">
-                        <FontIcon Glyph="&#xE767;" FontSize="14" VerticalAlignment="Center" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.detail.audio.button')}" VerticalAlignment="Center" />
-                        <TextBlock Text="{x:Bind ViewModel.Pickers.AudioSummary, Mode=OneWay}" Style="{StaticResource DetailPickerChoiceTextStyle}" />
-                        <FontIcon Glyph="&#xE70D;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
-                    </StackPanel>
-                    <Button.Flyout>
-                        <Flyout x:Name="AudioMenu" Placement="BottomEdgeAlignedLeft" FlyoutPresenterStyle="{StaticResource DetailPickerMenuStyle}"
-                                Opening="OnAudioMenuOpening" Opened="OnAudioMenuOpened">
-                            <ItemsControl x:Name="AudioRows" IsTabStop="False"
-                                          XYFocusKeyboardNavigation="Enabled" Padding="6,0">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="detail:DetailAudioOption">
-                                        <Button Style="{StaticResource SiloPlayerMenuItemStyle}" CornerRadius="8" Click="OnAudioClick"
-                                                Background="{x:Bind controls:PlayerMenus.SubtitleRowBackground(IsSelected)}"
-                                                AutomationProperties.Name="{x:Bind AccessibleName}"
-                                                AutomationProperties.ItemStatus="{x:Bind controls:PlayerMenus.Status(IsSelected)}">
-                                            <Grid ColumnSpacing="12">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="16" />
-                                                </Grid.ColumnDefinitions>
-                                                <StackPanel Spacing="3">
-                                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                                        <TextBlock Text="{x:Bind Title}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
-                                                                   FontSize="14" TextTrimming="CharacterEllipsis" Foreground="White" />
-                                                        <Border Style="{StaticResource SiloPlayerMenuChipStyle}" Visibility="{x:Bind controls:PlayerMenus.Shows(Codec)}">
-                                                            <TextBlock Text="{x:Bind controls:PlayerMenus.Upper(Codec)}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" />
-                                                        </Border>
-                                                        <Border Style="{StaticResource SiloPlayerMenuChipStyle}" Visibility="{x:Bind controls:PlayerMenus.Shows(Channels)}">
-                                                            <TextBlock Text="{x:Bind Channels}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" />
-                                                        </Border>
-                                                        <Border Style="{StaticResource SiloPlayerMenuOutlineChipStyle}" Visibility="{x:Bind IsDefault}">
-                                                            <TextBlock Text="{x:Bind controls:DetailHero.DefaultChip}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" Foreground="#B3FFFFFF" />
-                                                        </Border>
-                                                    </StackPanel>
-                                                    <TextBlock Text="{x:Bind Description}" Style="{StaticResource DetailPickerDetailTextStyle}"
-                                                               Visibility="{x:Bind controls:PlayerMenus.Shows(Description)}" />
-                                                </StackPanel>
-                                                <FontIcon Grid.Column="1" Glyph="&#xE73E;" FontSize="14" VerticalAlignment="Center"
-                                                          Foreground="{StaticResource SiloPrimaryBrush}" Visibility="{x:Bind IsSelected}" />
-                                            </Grid>
-                                        </Button>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </Flyout>
-                    </Button.Flyout>
-                </Button>
+                    <!--
+                        A later episode of a file that holds several (E05 of S01E04–E05): the web's hero subtitle, "Part of S01E04–E05 ·
+                        Title", a link to the page of the row that plays it.
+                    -->
+                    <HyperlinkButton x:Name="PartOfLink" Margin="-4,0,0,14" Padding="4,2" HorizontalAlignment="Left" FontSize="14"
+                                     Foreground="{StaticResource SiloMutedBrush}" Command="{x:Bind ViewModel.OpenPartOfCommand, Mode=OneWay}"
+                                     Content="{x:Bind ViewModel.PartOf.Label, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasPartOf, Mode=OneWay}" />
+                    <TextBlock Margin="0,0,0,16" MaxWidth="768" HorizontalAlignment="Left" Text="{x:Bind ViewModel.Tagline, Mode=OneWay}"
+                               FontFamily="{StaticResource SiloFontItalic}" FontStyle="Italic" FontSize="13" LineHeight="20" Foreground="#B8E8E8EC"
+                               TextWrapping="Wrap" Visibility="{x:Bind controls:DetailHero.Shows(ViewModel.Tagline), Mode=OneWay}" />
+                    <!--
+                        The facts and, after them, a movie's or episode's quality badges: the web's QualityBadges after its
+                        MetadataBadges (MovieContent.tsx, EpisodeContent.tsx), "1080P", "DV HDR10", "DD+ ATMOS" for the file the
+                        Version picker shows, all 8 apart. Together the badges go to a line of their own where the chips leave no
+                        room. A series or a season has the chips alone.
+                    -->
+                    <controls:WrapPanel x:Name="Facts" Margin="0,0,0,16" MaxWidth="768" HorizontalAlignment="Left" HorizontalSpacing="8" VerticalSpacing="8"
+                                        Visibility="{x:Bind controls:DetailHero.Either(ViewModel.HasFacts, ViewModel.HasQualityBadges), Mode=OneWay}">
+                        <controls:FactChips Facts="{x:Bind ViewModel.Facts, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasFacts, Mode=OneWay}" />
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.QualityBadges, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasQualityBadges, Mode=OneWay}"
+                                       AutomationProperties.Name="{x:Bind t:AppText.Get('granary.detail.quality')}">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Orientation="Horizontal" Spacing="8" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Border Style="{StaticResource SiloQualityBadgeStyle}">
+                                        <TextBlock Text="{x:Bind}" Style="{StaticResource SiloQualityBadgeTextStyle}" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                    </controls:WrapPanel>
+                    <!--
+                        The scores, as the web's ScoreRow under its badges (pages/ItemDetail/components/ScoreRow.tsx, RatingEntry.tsx):
+                        each source's mark in 13 px SemiBold at 75 % beside its score in 15 px Bold, both in the accent colour, 20
+                        apart, wrapping 8 below at the text's width as the web's flex-wrap. A rating itself never breaks (the web's
+                        whitespace-nowrap); one wider than the row is cut short. A movie, a series or an episode; a season has none.
+                    -->
+                    <ItemsRepeater x:Name="ScoreRow" Margin="0,0,0,16" MaxWidth="768" HorizontalAlignment="Left" ItemsSource="{x:Bind ViewModel.Ratings, Mode=OneWay}"
+                                   Visibility="{x:Bind ViewModel.HasRatings, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.item.editMetadata.ratings')}">
+                        <ItemsRepeater.Layout>
+                            <controls:WrapLayout HorizontalSpacing="20" VerticalSpacing="8" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <!-- TMDB's approved logo, 10 high, for its mark, as the web's RatingEntry; every other source by its name. -->
+                            <DataTemplate x:DataType="detail:DetailRating">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <Image Height="10" VerticalAlignment="Center" Source="ms-appx:///Assets/Ratings/tmdb-logo.svg"
+                                           Visibility="{x:Bind ShowsLogo}" AutomationProperties.AccessibilityView="Raw" />
+                                    <TextBlock Text="{x:Bind Name}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                                               FontSize="13" Foreground="{StaticResource SiloPrimaryTint75Brush}" CharacterSpacing="-25"
+                                               Visibility="{x:Bind ShowsMark}" AutomationProperties.AccessibilityView="Raw" />
+                                    <TextBlock Text="{x:Bind Display}" AutomationProperties.Name="{x:Bind AccessibleName}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold"
+                                               FontSize="15" Foreground="{StaticResource SiloPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                    <!--
+                        The first episode of a file that holds several, described differently: the web's EpisodeParts, a tab for each
+                        episode ("E04 · Title") over the one description shown.
+                    -->
+                    <controls:PillChoices x:Name="OverviewParts" Margin="0,0,0,8" HorizontalAlignment="Left" ItemsSource="{x:Bind ViewModel.OverviewParts, Mode=OneWay}"
+                                          SelectedItem="{x:Bind ViewModel.SelectedOverviewPart, Mode=TwoWay}"
+                                          Visibility="{x:Bind ViewModel.HasOverviewParts, Mode=OneWay}"
+                                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.episodes.partsHeading')}" />
+                    <controls:FoldingText HorizontalAlignment="Left" Text="{x:Bind ViewModel.Overview, Mode=OneWay}" Folds="{x:Bind ViewModel.IsOfSeries, Mode=OneWay}"
+                                          Visibility="{x:Bind ViewModel.ShowsOverview, Mode=OneWay}" />
+                    <!--
+                        An unwatched episode's description the profile hides: the web's DetailOverview puts this in its place, the
+                        struck-through eye and its words in 14 px muted text; it shows the description.
+                    -->
+                    <HyperlinkButton x:Name="RevealOverviewButton" Margin="-4,0,0,0" Padding="4,2" HorizontalAlignment="Left" FontSize="14"
+                                     Foreground="{StaticResource SiloMutedBrush}" Click="OnRevealOverviewClick"
+                                     Visibility="{x:Bind ViewModel.IsOverviewHidden, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xED1A;" FontSize="14" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.detail.overview.revealHidden')}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </HyperlinkButton>
+                    <controls:HeroCrewLine Margin="0,12,0,0" MaxWidth="768" HorizontalAlignment="Left" Parts="{x:Bind ViewModel.CrewLine, Mode=OneWay}"
+                                           OpenCommand="{x:Bind ViewModel.OpenCrewNameCommand, Mode=OneWay}"
+                                           Visibility="{x:Bind ViewModel.HasCrewLine, Mode=OneWay}" />
 
-                <Button x:Name="SubtitlePicker" Style="{StaticResource DetailPickerButtonStyle}"
-                        Visibility="{x:Bind ViewModel.Pickers.ShowsSubtitles, Mode=OneWay}"
-                        AutomationProperties.Name="{x:Bind ViewModel.Pickers.SubtitleName, Mode=OneWay}">
-                    <StackPanel Orientation="Horizontal" Spacing="7">
-                        <FontIcon Glyph="&#xE7F0;" FontSize="14" VerticalAlignment="Center" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.detail.subtitles.button')}" VerticalAlignment="Center" />
-                        <TextBlock Text="{x:Bind ViewModel.Pickers.SubtitleSummary, Mode=OneWay}" Style="{StaticResource DetailPickerChoiceTextStyle}" />
-                        <FontIcon Glyph="&#xE70D;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
-                    </StackPanel>
-                    <Button.Flyout>
-                        <Flyout x:Name="SubtitleMenu" Placement="BottomEdgeAlignedLeft" FlyoutPresenterStyle="{StaticResource DetailPickerMenuStyle}"
-                                Opening="OnSubtitleMenuOpening" Opened="OnSubtitleMenuOpened">
-                            <ItemsControl x:Name="SubtitleRows" IsTabStop="False"
-                                          XYFocusKeyboardNavigation="Enabled" Padding="6,0">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="detail:DetailSubtitleOption">
-                                        <StackPanel>
-                                            <TextBlock Text="{x:Bind Section}" Style="{StaticResource SiloPlayerMenuHeaderTextStyle}" Margin="12,10,12,4"
-                                                       Visibility="{x:Bind HasSection}" AutomationProperties.AccessibilityView="Raw" />
-                                            <Button Style="{StaticResource SiloPlayerMenuItemStyle}" CornerRadius="8" Click="OnSubtitleClick"
-                                                    Background="{x:Bind controls:PlayerMenus.SubtitleRowBackground(IsSelected)}"
-                                                    AutomationProperties.Name="{x:Bind AccessibleName}"
-                                                    AutomationProperties.ItemStatus="{x:Bind controls:PlayerMenus.Status(IsSelected)}">
-                                                <Grid ColumnSpacing="12">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="16" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <StackPanel Spacing="3">
-                                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                                            <TextBlock Text="{x:Bind Title}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
-                                                                       FontSize="14" TextTrimming="CharacterEllipsis" Foreground="White" />
-                                                            <Border Style="{StaticResource SiloPlayerMenuChipStyle}" Visibility="{x:Bind controls:PlayerMenus.Shows(Format)}">
-                                                                <TextBlock Text="{x:Bind Format}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" />
-                                                            </Border>
-                                                            <Border Style="{StaticResource SiloPlayerMenuOutlineChipStyle}" Visibility="{x:Bind IsForced}">
-                                                                <TextBlock Text="{x:Bind controls:DetailHero.ForcedChip}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" Foreground="#B3FFFFFF" />
-                                                            </Border>
-                                                            <Border Style="{StaticResource SiloPlayerMenuOutlineChipStyle}" Visibility="{x:Bind IsHearingImpaired}">
-                                                                <TextBlock Text="{x:Bind controls:DetailHero.HearingImpairedChip}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" Foreground="#B3FFFFFF" />
-                                                            </Border>
-                                                            <Border Style="{StaticResource SiloPlayerMenuOutlineChipStyle}" Visibility="{x:Bind IsDefault}">
-                                                                <TextBlock Text="{x:Bind controls:DetailHero.DefaultChip}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" Foreground="#B3FFFFFF" />
-                                                            </Border>
+                    <controls:DetailActions x:Name="Actions" Margin="0,24,0,0" ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+
+                    <!--
+                        A movie's or episode's Version, Audio and Subs (the web's VersionDropdown, AudioTracksPopover and SubtitlesPopover):
+                        what Play plays, each showing what is chosen. In the focus order after the buttons; Left and Right move along.
+                    -->
+                    <controls:WrapPanel x:Name="Pickers" Margin="0,14,0,0" HorizontalSpacing="8" VerticalSpacing="8" XYFocusKeyboardNavigation="Enabled"
+                                        Visibility="{x:Bind ViewModel.Pickers.ShowsAny, Mode=OneWay}">
+                        <Button x:Name="VersionPicker" Style="{StaticResource DetailPickerButtonStyle}"
+                                Visibility="{x:Bind ViewModel.Pickers.ShowsVersions, Mode=OneWay}"
+                                AutomationProperties.Name="{x:Bind ViewModel.Pickers.VersionName, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <FontIcon Glyph="&#xE93C;" FontSize="14" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.detail.versions.versionButton')}" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Bind ViewModel.Pickers.VersionSummary, Mode=OneWay}" Style="{StaticResource DetailPickerChoiceTextStyle}" />
+                                <FontIcon Glyph="&#xE70D;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
+                            </StackPanel>
+                            <Button.Flyout>
+                                <Flyout x:Name="VersionMenu" Placement="BottomEdgeAlignedLeft" FlyoutPresenterStyle="{StaticResource DetailPickerMenuStyle}"
+                                        Opening="OnVersionMenuOpening" Opened="OnVersionMenuOpened">
+                                    <ItemsControl x:Name="VersionRows" IsTabStop="False"
+                                                  XYFocusKeyboardNavigation="Enabled" Padding="6,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="detail:DetailVersionOption">
+                                                <Button Style="{StaticResource SiloPlayerMenuItemStyle}" CornerRadius="8" Click="OnVersionClick"
+                                                        Background="{x:Bind controls:PlayerMenus.SubtitleRowBackground(IsSelected)}"
+                                                        AutomationProperties.Name="{x:Bind AccessibleName}"
+                                                        AutomationProperties.ItemStatus="{x:Bind controls:PlayerMenus.Status(IsSelected)}">
+                                                    <Grid ColumnSpacing="12">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="16" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Spacing="3">
+                                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                <TextBlock Text="{x:Bind Summary}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
+                                                                           FontSize="14" TextTrimming="CharacterEllipsis" Foreground="White" />
+                                                                <Border Style="{StaticResource SiloPlayerMenuChipStyle}" Visibility="{x:Bind controls:PlayerMenus.Shows(RangeLabel)}">
+                                                                    <TextBlock Text="{x:Bind RangeLabel}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" />
+                                                                </Border>
+                                                            </StackPanel>
+                                                            <TextBlock Text="{x:Bind Detail}" Style="{StaticResource DetailPickerDetailTextStyle}"
+                                                                       Visibility="{x:Bind controls:PlayerMenus.Shows(Detail)}" />
                                                         </StackPanel>
-                                                        <TextBlock Text="{x:Bind Description}" Style="{StaticResource DetailPickerDetailTextStyle}"
-                                                                   Visibility="{x:Bind controls:PlayerMenus.Shows(Description)}" />
-                                                    </StackPanel>
-                                                    <FontIcon Grid.Column="1" Glyph="&#xE73E;" FontSize="14" VerticalAlignment="Center"
-                                                              Foreground="{StaticResource SiloPrimaryBrush}" Visibility="{x:Bind IsSelected}" />
-                                                </Grid>
-                                            </Button>
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </Flyout>
-                    </Button.Flyout>
-                </Button>
-            </StackPanel>
+                                                        <FontIcon Grid.Column="1" Glyph="&#xE73E;" FontSize="14" VerticalAlignment="Center"
+                                                                  Foreground="{StaticResource SiloPrimaryBrush}" Visibility="{x:Bind IsSelected}" />
+                                                    </Grid>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
 
-            <TextBlock x:Name="VersionText" Text="{x:Bind ViewModel.AvailableVersionLine, Mode=OneWay}" FontSize="14"
-                       Foreground="{StaticResource DetailFaintBrush}" TextWrapping="Wrap"
-                       Visibility="{x:Bind ViewModel.HasAvailableVersionLine, Mode=OneWay}" />
+                        <Button x:Name="AudioPicker" Style="{StaticResource DetailPickerButtonStyle}"
+                                Visibility="{x:Bind ViewModel.Pickers.ShowsAudio, Mode=OneWay}"
+                                AutomationProperties.Name="{x:Bind ViewModel.Pickers.AudioName, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <FontIcon Glyph="&#xE767;" FontSize="14" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.detail.audio.button')}" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Bind ViewModel.Pickers.AudioSummary, Mode=OneWay}" Style="{StaticResource DetailPickerChoiceTextStyle}" />
+                                <FontIcon Glyph="&#xE70D;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
+                            </StackPanel>
+                            <Button.Flyout>
+                                <Flyout x:Name="AudioMenu" Placement="BottomEdgeAlignedLeft" FlyoutPresenterStyle="{StaticResource DetailPickerMenuStyle}"
+                                        Opening="OnAudioMenuOpening" Opened="OnAudioMenuOpened">
+                                    <ItemsControl x:Name="AudioRows" IsTabStop="False"
+                                                  XYFocusKeyboardNavigation="Enabled" Padding="6,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="detail:DetailAudioOption">
+                                                <Button Style="{StaticResource SiloPlayerMenuItemStyle}" CornerRadius="8" Click="OnAudioClick"
+                                                        Background="{x:Bind controls:PlayerMenus.SubtitleRowBackground(IsSelected)}"
+                                                        AutomationProperties.Name="{x:Bind AccessibleName}"
+                                                        AutomationProperties.ItemStatus="{x:Bind controls:PlayerMenus.Status(IsSelected)}">
+                                                    <Grid ColumnSpacing="12">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="16" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Spacing="3">
+                                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                                <TextBlock Text="{x:Bind Title}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
+                                                                           FontSize="14" TextTrimming="CharacterEllipsis" Foreground="White" />
+                                                                <Border Style="{StaticResource SiloPlayerMenuChipStyle}" Visibility="{x:Bind controls:PlayerMenus.Shows(Codec)}">
+                                                                    <TextBlock Text="{x:Bind controls:PlayerMenus.Upper(Codec)}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" />
+                                                                </Border>
+                                                                <Border Style="{StaticResource SiloPlayerMenuChipStyle}" Visibility="{x:Bind controls:PlayerMenus.Shows(Channels)}">
+                                                                    <TextBlock Text="{x:Bind Channels}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" />
+                                                                </Border>
+                                                                <Border Style="{StaticResource SiloPlayerMenuOutlineChipStyle}" Visibility="{x:Bind IsDefault}">
+                                                                    <TextBlock Text="{x:Bind controls:DetailHero.DefaultChip}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" Foreground="#B3FFFFFF" />
+                                                                </Border>
+                                                            </StackPanel>
+                                                            <TextBlock Text="{x:Bind Description}" Style="{StaticResource DetailPickerDetailTextStyle}"
+                                                                       Visibility="{x:Bind controls:PlayerMenus.Shows(Description)}" />
+                                                        </StackPanel>
+                                                        <FontIcon Grid.Column="1" Glyph="&#xE73E;" FontSize="14" VerticalAlignment="Center"
+                                                                  Foreground="{StaticResource SiloPrimaryBrush}" Visibility="{x:Bind IsSelected}" />
+                                                    </Grid>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
 
-            <InfoBar MaxWidth="560" HorizontalAlignment="Left" Severity="Error" IsClosable="True"
-                     IsOpen="{x:Bind ViewModel.HasActionError, Mode=OneWay}" Message="{x:Bind ViewModel.ActionError, Mode=OneWay}"
-                     CloseButtonClick="OnActionErrorClosed" />
-        </StackPanel>
+                        <Button x:Name="SubtitlePicker" Style="{StaticResource DetailPickerButtonStyle}"
+                                Visibility="{x:Bind ViewModel.Pickers.ShowsSubtitles, Mode=OneWay}"
+                                AutomationProperties.Name="{x:Bind ViewModel.Pickers.SubtitleName, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <FontIcon Glyph="&#xE7F0;" FontSize="14" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.detail.subtitles.button')}" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Bind ViewModel.Pickers.SubtitleSummary, Mode=OneWay}" Style="{StaticResource DetailPickerChoiceTextStyle}" />
+                                <FontIcon Glyph="&#xE70D;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
+                            </StackPanel>
+                            <Button.Flyout>
+                                <Flyout x:Name="SubtitleMenu" Placement="BottomEdgeAlignedLeft" FlyoutPresenterStyle="{StaticResource DetailPickerMenuStyle}"
+                                        Opening="OnSubtitleMenuOpening" Opened="OnSubtitleMenuOpened">
+                                    <ItemsControl x:Name="SubtitleRows" IsTabStop="False"
+                                                  XYFocusKeyboardNavigation="Enabled" Padding="6,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="detail:DetailSubtitleOption">
+                                                <StackPanel>
+                                                    <TextBlock Text="{x:Bind Section}" Style="{StaticResource SiloPlayerMenuHeaderTextStyle}" Margin="12,10,12,4"
+                                                               Visibility="{x:Bind HasSection}" AutomationProperties.AccessibilityView="Raw" />
+                                                    <Button Style="{StaticResource SiloPlayerMenuItemStyle}" CornerRadius="8" Click="OnSubtitleClick"
+                                                            Background="{x:Bind controls:PlayerMenus.SubtitleRowBackground(IsSelected)}"
+                                                            AutomationProperties.Name="{x:Bind AccessibleName}"
+                                                            AutomationProperties.ItemStatus="{x:Bind controls:PlayerMenus.Status(IsSelected)}">
+                                                        <Grid ColumnSpacing="12">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="16" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel Spacing="3">
+                                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                                    <TextBlock Text="{x:Bind Title}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
+                                                                               FontSize="14" TextTrimming="CharacterEllipsis" Foreground="White" />
+                                                                    <Border Style="{StaticResource SiloPlayerMenuChipStyle}" Visibility="{x:Bind controls:PlayerMenus.Shows(Format)}">
+                                                                        <TextBlock Text="{x:Bind Format}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" />
+                                                                    </Border>
+                                                                    <Border Style="{StaticResource SiloPlayerMenuOutlineChipStyle}" Visibility="{x:Bind IsForced}">
+                                                                        <TextBlock Text="{x:Bind controls:DetailHero.ForcedChip}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" Foreground="#B3FFFFFF" />
+                                                                    </Border>
+                                                                    <Border Style="{StaticResource SiloPlayerMenuOutlineChipStyle}" Visibility="{x:Bind IsHearingImpaired}">
+                                                                        <TextBlock Text="{x:Bind controls:DetailHero.HearingImpairedChip}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" Foreground="#B3FFFFFF" />
+                                                                    </Border>
+                                                                    <Border Style="{StaticResource SiloPlayerMenuOutlineChipStyle}" Visibility="{x:Bind IsDefault}">
+                                                                        <TextBlock Text="{x:Bind controls:DetailHero.DefaultChip}" Style="{StaticResource SiloPlayerMenuChipTextStyle}" Foreground="#B3FFFFFF" />
+                                                                    </Border>
+                                                                </StackPanel>
+                                                                <TextBlock Text="{x:Bind Description}" Style="{StaticResource DetailPickerDetailTextStyle}"
+                                                                           Visibility="{x:Bind controls:PlayerMenus.Shows(Description)}" />
+                                                            </StackPanel>
+                                                            <FontIcon Grid.Column="1" Glyph="&#xE73E;" FontSize="14" VerticalAlignment="Center"
+                                                                      Foreground="{StaticResource SiloPrimaryBrush}" Visibility="{x:Bind IsSelected}" />
+                                                        </Grid>
+                                                    </Button>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                    </controls:WrapPanel>
+
+                    <TextBlock x:Name="VersionText" Margin="0,14,0,0" Text="{x:Bind ViewModel.AvailableVersionLine, Mode=OneWay}" FontSize="14"
+                               Foreground="{StaticResource DetailFaintBrush}" TextWrapping="Wrap"
+                               Visibility="{x:Bind ViewModel.HasAvailableVersionLine, Mode=OneWay}" />
+
+                    <InfoBar Margin="0,14,0,0" MaxWidth="560" HorizontalAlignment="Left" Severity="Error" IsClosable="True"
+                             IsOpen="{x:Bind ViewModel.HasActionError, Mode=OneWay}" Message="{x:Bind ViewModel.ActionError, Mode=OneWay}"
+                             CloseButtonClick="OnActionErrorClosed" />
+                </StackPanel>
+            </Grid>
+        </Grid>
     </Grid>
 </UserControl>

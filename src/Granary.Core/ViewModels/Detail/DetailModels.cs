@@ -3,8 +3,11 @@ using Granary.Core.ViewModels.Cards;
 
 namespace Granary.Core.ViewModels.Detail;
 
-/// <summary>A metadata chip under the title: "2026", "R", "1H 49M"; accent chips carry the technical facts ("1080P", "EAC3").</summary>
-public sealed record DetailChip(string Text, bool IsAccent = false);
+/// <summary>A fact under the title in a chip of its own, as the web's <c>metadata-badge</c>: "2026", "R", "1H 49M".</summary>
+/// <param name="Text">In capitals, as the web's CSS shows it.</param>
+/// <param name="IsAccent">In the accent: a series' status.</param>
+/// <param name="Tip">What the chip means, for a mouse resting on it; null for one that says it all.</param>
+public sealed record DetailChip(string Text, bool IsAccent = false, string? Tip = null);
 
 /// <summary>An external rating as the server words it: "IMDb" and "8.7", and its source ("imdb", "tmdb"), when known.</summary>
 public sealed record DetailRating(string Name, string Display, string? Source = null)
@@ -60,6 +63,32 @@ public sealed record DetailCrewJob(string Label, IReadOnlyList<DetailCrewName> P
 public sealed record DetailCrewName(string Name, string? PersonId, string Separator)
 {
     public bool CanOpen => !string.IsNullOrWhiteSpace(PersonId);
+}
+
+/// <summary>What a piece of the hero's crew line is, which decides its ink.</summary>
+public enum DetailCrewPartKind
+{
+    /// <summary>"Directed by", before its names.</summary>
+    Label,
+
+    /// <summary>A person's name.</summary>
+    Name,
+
+    /// <summary>", " between two names.</summary>
+    Comma,
+
+    /// <summary>"·" between two credits, or two genres.</summary>
+    Separator,
+
+    Genre,
+}
+
+/// <summary>A piece of the hero's crew line: "Directed by" · "Lana Wachowski" · "·" · "Action".</summary>
+/// <param name="Person">The person of a name; null for every other piece.</param>
+public sealed record DetailCrewPart(DetailCrewPartKind Kind, string Text, DetailCrewName? Person = null)
+{
+    /// <summary>The piece opens a person's page.</summary>
+    public bool CanOpen => Person is { CanOpen: true };
 }
 
 /// <summary>A season to choose on a series' page: "Season 2", "Specials".</summary>

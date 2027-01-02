@@ -4225,6 +4225,8 @@ web.detail.audio.button
 web.detail.audio.unknown
 web.detail.badges.advisory
 web.detail.badges.advisorySource
+web.detail.badges.advisorySourceTitle
+web.detail.badges.advisoryTitle
 web.detail.badges.episodes
 web.detail.badges.seasons
 
@@ -4354,6 +4356,7 @@ web.detail.missing.stopNotifyHint
 web.detail.missing.tag
 
 # More of a TMDB title's page's words, as above under requests.error.create.
+web.detail.overview.byAuthors
 web.detail.overview.createdBy
 web.detail.overview.directedBy
 
@@ -4364,6 +4367,7 @@ web.detail.overview.revealHidden
 
 # More of a TMDB title's page's words, as above under requests.error.create.
 web.detail.overview.tmdbVotes
+web.detail.overview.writtenBy
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.page.itemLoadFailed

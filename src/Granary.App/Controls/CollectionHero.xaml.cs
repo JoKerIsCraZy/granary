@@ -13,18 +13,13 @@ public sealed partial class CollectionHero : UserControl
         DependencyProperty.Register(nameof(Title), typeof(string), typeof(CollectionHero), new PropertyMetadata(""));
 
     public static readonly DependencyProperty DescriptionProperty = DependencyProperty.Register(nameof(Description), typeof(string),
-        typeof(CollectionHero), new PropertyMetadata("", (sender, _) => ((CollectionHero)sender).Fold()));
+        typeof(CollectionHero), new PropertyMetadata(""));
 
     public static readonly DependencyProperty BylineProperty = DependencyProperty.Register(nameof(Byline), typeof(IReadOnlyList<TextRun>),
         typeof(CollectionHero), new PropertyMetadata(null, (sender, _) => ((CollectionHero)sender).ShowByline()));
 
     public static readonly DependencyProperty ActionsProperty =
         DependencyProperty.Register(nameof(Actions), typeof(object), typeof(CollectionHero), new PropertyMetadata(null));
-
-    // The web's clamp.
-    private const int FoldedLines = 3;
-
-    private bool _isUnfolded;
 
     public CollectionHero()
     {
@@ -77,29 +72,5 @@ public sealed partial class CollectionHero : UserControl
             BylineText.Inlines.Add(inline);
         }
         BylineText.Visibility = BylineText.Inlines.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-    }
-
-    // Another description starts folded.
-    private void Fold()
-    {
-        _isUnfolded = false;
-        DescriptionText.MaxLines = FoldedLines;
-        ShowMore();
-    }
-
-    private void OnDescriptionTrimmed(TextBlock sender, IsTextTrimmedChangedEventArgs args) => ShowMore();
-
-    private void OnMoreClick(object sender, RoutedEventArgs e)
-    {
-        _isUnfolded = !_isUnfolded;
-        DescriptionText.MaxLines = _isUnfolded ? 0 : FoldedLines;
-        ShowMore();
-    }
-
-    // Unfolded, nothing is cut off, and Less stays to fold it again.
-    private void ShowMore()
-    {
-        MoreButton.Content = AppText.Get(_isUnfolded ? "web.detail.overview.less" : "web.detail.overview.more");
-        MoreButton.Visibility = _isUnfolded || DescriptionText.IsTextTrimmed ? Visibility.Visible : Visibility.Collapsed;
     }
 }

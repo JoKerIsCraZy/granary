@@ -38701,6 +38701,38 @@
       "value": "+"
     }
   ],
+  "web.detail.badges.advisorySourceTitle": [
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": " lo recomienda a partir de "
+    },
+    {
+      "type": 1,
+      "value": "age"
+    },
+    {
+      "type": 0,
+      "value": " años."
+    }
+  ],
+  "web.detail.badges.advisoryTitle": [
+    {
+      "type": 0,
+      "value": "Recomendado a partir de "
+    },
+    {
+      "type": 1,
+      "value": "age"
+    },
+    {
+      "type": 0,
+      "value": " años."
+    }
+  ],
   "web.detail.badges.episodes": [
     {
       "type": 6,
@@ -39602,6 +39634,12 @@
       "value": "Faltante"
     }
   ],
+  "web.detail.overview.byAuthors": [
+    {
+      "type": 0,
+      "value": "De"
+    }
+  ],
   "web.detail.overview.createdBy": [
     {
       "type": 0,
@@ -39676,6 +39714,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.overview.writtenBy": [
+    {
+      "type": 0,
+      "value": "Escrito por"
     }
   ],
   "web.detail.page.itemLoadFailed": [

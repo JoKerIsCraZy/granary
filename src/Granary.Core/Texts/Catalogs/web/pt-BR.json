@@ -38597,6 +38597,38 @@
       "value": "+"
     }
   ],
+  "web.detail.badges.advisorySourceTitle": [
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": " recomenda a partir de "
+    },
+    {
+      "type": 1,
+      "value": "age"
+    },
+    {
+      "type": 0,
+      "value": " anos."
+    }
+  ],
+  "web.detail.badges.advisoryTitle": [
+    {
+      "type": 0,
+      "value": "Recomendado a partir de "
+    },
+    {
+      "type": 1,
+      "value": "age"
+    },
+    {
+      "type": 0,
+      "value": " anos."
+    }
+  ],
   "web.detail.badges.episodes": [
     {
       "type": 6,
@@ -39498,6 +39530,12 @@
       "value": "Ausente"
     }
   ],
+  "web.detail.overview.byAuthors": [
+    {
+      "type": 0,
+      "value": "Por"
+    }
+  ],
   "web.detail.overview.createdBy": [
     {
       "type": 0,
@@ -39572,6 +39610,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.overview.writtenBy": [
+    {
+      "type": 0,
+      "value": "Roteiro de"
     }
   ],
   "web.detail.page.itemLoadFailed": [

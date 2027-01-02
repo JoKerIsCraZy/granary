@@ -98,7 +98,7 @@ public sealed class MultiEpisodeRowTests
 
         var detail = page.Hero;
         Assert.Equal("S03E01–E02 · Chapter 1", detail.DisplayTitle);
-        Assert.Equal("S3 E1–E2 · 2 episodes · 52m · Oct 23, 2026", detail.MetaLine);
+        Assert.Equal(["2 EPISODES", "52M", "OCT 23, 2026"], detail.Facts.Select(f => f.Text));
         Assert.Null(detail.PartOf);
         var cards = page.Slides.Cast<DetailEpisode>().Select(e => e.Card).ToList();
         Assert.Equal(["S03E01–E02 · Chapter 1", "S03E03 · Chapter 3"], cards.Select(c => c.Title));
@@ -142,7 +142,7 @@ public sealed class MultiEpisodeRowTests
         Assert.Equal(new DetailLink("Part of S03E01–E02 · Chapter 1", EpisodeId), detail.PartOf);
         Assert.True(detail.HasPartOf);
         Assert.Equal("S03E02 · Chapter 2", detail.DisplayTitle);
-        Assert.Equal("S3 E2 · 52m · Oct 23, 2026", detail.MetaLine);
+        Assert.Equal(["52M", "OCT 23, 2026"], detail.Facts.Select(f => f.Text));
         Assert.False(detail.HasOverviewParts);
         // The row whose video plays this episode is the one marked.
         Assert.Equal(EpisodeId, page.CurrentSlideId);
@@ -225,7 +225,7 @@ public sealed class MultiEpisodeRowTests
         var detail = (await PageAsync(EpisodeId, SeasonEpisodes)).Hero;
 
         Assert.Equal("S03E01 · Chapter 1", detail.DisplayTitle);
-        Assert.Equal("S3 E1 · 52m · Oct 23, 2026", detail.MetaLine);
+        Assert.Equal(["52M", "OCT 23, 2026"], detail.Facts.Select(f => f.Text));
         Assert.Null(detail.PartOf);
         Assert.False(detail.HasPartOf);
         Assert.False(detail.HasOverviewParts);

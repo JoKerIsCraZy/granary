@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A title's facts, each in a chip ("2026", "R", "1H 49M"), 8 apart and wrapping, as the web's MetadataBadges.tsx. -->
+<UserControl
+    x:Class="Granary.App.Controls.FactChips"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:detail="using:Granary.Core.ViewModels.Detail"
+    IsTabStop="False">
+
+    <ItemsRepeater ItemsSource="{x:Bind Facts, Mode=OneWay}">
+        <ItemsRepeater.Layout>
+            <controls:WrapLayout HorizontalSpacing="8" VerticalSpacing="8" />
+        </ItemsRepeater.Layout>
+        <ItemsRepeater.ItemTemplate>
+            <DataTemplate x:DataType="detail:DetailChip">
+                <Border Style="{x:Bind controls:FactChips.ChipStyle(IsAccent)}" ToolTipService.ToolTip="{x:Bind Tip}">
+                    <TextBlock Text="{x:Bind Text}" Style="{x:Bind controls:FactChips.TextStyle(IsAccent)}" />
+                </Border>
+            </DataTemplate>
+        </ItemsRepeater.ItemTemplate>
+    </ItemsRepeater>
+</UserControl>

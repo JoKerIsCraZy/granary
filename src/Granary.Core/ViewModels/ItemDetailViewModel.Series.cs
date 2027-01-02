@@ -131,7 +131,7 @@ public sealed partial class ItemDetailViewModel
             _hasDetails = true;
             if (_listsEpisodes)
             {
-                ShowMetaLine(listedEpisodes: _episodes.Count);
+                ShowFacts(listedEpisodes: _episodes.Count);
                 InfoSections = DetailFacts.InfoSections(item, listedEpisodes: _episodes.Count);
             }
             OnPropertyChanged(nameof(SeasonPoster));

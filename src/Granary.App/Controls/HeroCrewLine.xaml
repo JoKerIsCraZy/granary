@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    "Directed by A, B · Written by C · Crime · Drama" under a title's description, as the web's HeroCrewLine.tsx: 13 px, the
+    labels faint, the names and genres brighter, and a name with a page of its own opens it.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.HeroCrewLine"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False">
+
+    <TextBlock x:Name="Line" FontSize="13" LineHeight="20" TextWrapping="Wrap" Foreground="{StaticResource SiloMutedBrush}" />
+</UserControl>

@@ -99,7 +99,7 @@ public sealed partial class ItemDetailViewModel
         _rangeRow = row;
         // A row of several is named by its whole range, "S01E04–E05 · Title".
         DisplayTitle = row is null ? DetailFacts.DisplayTitle(item) : DetailText.RowTitle(row);
-        ShowMetaLine();
+        ShowFacts();
         PartOf = holder is null
             ? null
             : new DetailLink(AppText.Get("web.detail.episodes.partOf", ("code", DetailText.EpisodeCode(holder)),

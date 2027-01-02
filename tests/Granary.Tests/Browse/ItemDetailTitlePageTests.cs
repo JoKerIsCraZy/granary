@@ -33,7 +33,7 @@ public sealed class ItemDetailTitlePageTests
 
         var detail = await OpenAsync(fixture, MovieId);
 
-        Assert.Equal("2026 · 1h 49m · R · Common Sense 13+ · Action, Thriller", detail.MetaLine);
+        Assert.Equal(["2026", "R", "COMMON SENSE 13+", "1H 49M"], detail.Facts.Select(f => f.Text));
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public sealed class ItemDetailTitlePageTests
 
         var detail = await OpenAsync(fixture, SeriesId);
 
-        Assert.Equal("2021–2026 · TV-MA · MDBList 16+ · 3 Seasons · Crime, Drama, Mystery", detail.MetaLine);
+        Assert.Equal(["2021–2026", "TV-MA", "MDBLIST 16+", "3 SEASONS", "27 EPISODES"], detail.Facts.Select(f => f.Text));
     }
 
     [Fact]
@@ -55,7 +55,7 @@ public sealed class ItemDetailTitlePageTests
 
         var detail = await OpenAsync(fixture, MovieId);
 
-        Assert.Equal("2026 · 1h 49m · R · Action, Thriller", detail.MetaLine);
+        Assert.Equal(["2026", "R", "1H 49M"], detail.Facts.Select(f => f.Text));
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public sealed class ItemDetailTitlePageTests
 
         await settings.SetShowsAdvisoryAgeAsync(true);
 
-        Assert.Equal("2021–2026 · TV-MA · MDBList 16+ · 3 Seasons · Crime, Drama, Mystery", detail.MetaLine);
+        Assert.Equal(["2021–2026", "TV-MA", "MDBLIST 16+", "3 SEASONS", "27 EPISODES"], detail.Facts.Select(f => f.Text));
     }
 
     [Fact]
@@ -80,7 +80,7 @@ public sealed class ItemDetailTitlePageTests
 
         var detail = await OpenAsync(fixture, MovieId);
 
-        Assert.Equal("2026 · 1h 49m · R · 13+ · Action, Thriller", detail.MetaLine);
+        Assert.Equal(["2026", "R", "13+", "1H 49M"], detail.Facts.Select(f => f.Text));
     }
 
     [Fact]
@@ -92,7 +92,7 @@ public sealed class ItemDetailTitlePageTests
 
         var detail = await OpenAsync(fixture, EpisodeId);
 
-        Assert.DoesNotContain("16+", detail.MetaLine, StringComparison.Ordinal);
+        Assert.DoesNotContain(detail.Facts, f => f.Text.Contains("16+", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -327,6 +327,6 @@ public sealed class ItemDetailTitlePageTests
 
         await settings.SetShowsAdvisoryAgeAsync(true);
 
-        Assert.Equal("2026 · 1h 49m · R · Action, Thriller", detail.MetaLine);
+        Assert.Equal(["2026", "R", "1H 49M"], detail.Facts.Select(f => f.Text));
     }
 }

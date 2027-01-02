@@ -75,7 +75,7 @@
         </VisualStateManager.VisualStateGroups>
 
         <!-- What has no room beside the others goes on a second line, as the web's flex-wrap. -->
-        <controls:WrapPanel Margin="0,6,0,0" HorizontalSpacing="12" VerticalSpacing="12">
+        <controls:WrapPanel HorizontalSpacing="12" VerticalSpacing="12">
             <Button x:Name="PlayButton" Style="{StaticResource HeroPrimaryButtonStyle}" Command="{x:Bind ViewModel.PlayCommand, Mode=OneWay}"
                     AutomationProperties.Name="{x:Bind ViewModel.PlayButtonText, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="12">

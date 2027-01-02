@@ -6,7 +6,7 @@ using Granary.Core.ViewModels.Cards;
 namespace Granary.Core.ViewModels.Detail;
 
 /// <summary>
-/// The detail page's texts per item type: the title, the meta line, the file's line, the Info dialog and
+/// The detail page's texts per item type: the title, the facts, the file's line, the Info dialog and
 /// the labels of the primary actions, worded like Silo's web client (web/src/pages/ItemDetail/*Content.tsx) where it
 /// has them.
 /// </summary>
@@ -140,62 +140,78 @@ public static class DetailFacts
         _ => isWatched ? AppText.Get("web.detail.actions.markUnwatched") : AppText.Get("web.detail.actions.markWatched"),
     };
 
-    // How many genres the meta line names; the Info dialog lists them all.
-    private const int MetaGenres = 3;
     private const int InfoCast = 25;
 
+    /// <summary>"MOVIE" or "SERIES" over the hero's title, as the web's context line; empty for any other kind, which has none.</summary>
+    public static string Kind(CatalogItemDetail item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        return item.Type switch
+        {
+            CatalogItemTypes.Movie => AppText.Upper(AppText.Get("web.detail.hero.typeMovie")),
+            CatalogItemTypes.Series => AppText.Upper(AppText.Get("web.detail.hero.typeSeries")),
+            _ => "",
+        };
+    }
+
+    /// <summary>A movie's first studio or a series' first network, beside its kind; empty without one.</summary>
+    public static string Studio(CatalogItemDetail item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        IReadOnlyList<string> names = item.Type switch
+        {
+            CatalogItemTypes.Movie => item.Studios,
+            CatalogItemTypes.Series => item.Networks,
+            _ => [],
+        };
+        return AppText.Upper(names.FirstOrDefault(name => !string.IsNullOrWhiteSpace(name))?.Trim() ?? "");
+    }
+
     /// <summary>
-    /// The one line under the title: a movie's "2026 · 1h 58m · R · Mystery, Thriller", a
-    /// series' air years, rating, regular seasons ("3 Seasons") and genres, a season's year and episodes ("10 Episodes"),
-    /// an episode's "S3 E1 · 47m · 8 Jan 2021 · TV-MA", the counts in the words of the web's MetadataBadges. Unknown parts
-    /// are left out. With <paramref name="showsAdvisoryAge"/>, a movie's or series' <see cref="AdvisoryAge"/> follows its
-    /// rating, as the web's MetadataBadges places it.
+    /// The facts under the title, each in a chip, in the order of the web's MetadataBadges: a movie's year, rating and
+    /// runtime; a series' air years, rating, regular seasons and, once the seasons are read, all its episodes; a season's
+    /// year and episodes; an episode's count of a row of several, runtime and air date. Unknown facts are left out. With
+    /// <paramref name="showsAdvisoryAge"/>, a movie's or series' <see cref="AdvisoryAge"/> follows its rating.
     /// </summary>
-    public static string MetaLine(CatalogItemDetail item, IReadOnlyList<Season>? seasons = null, int? listedEpisodes = null,
+    public static IReadOnlyList<DetailChip> Facts(CatalogItemDetail item, IReadOnlyList<Season>? seasons = null, int? listedEpisodes = null,
         bool showsAdvisoryAge = false, Episode? rangeRow = null)
     {
         ArgumentNullException.ThrowIfNull(item);
-        string? genres = item.Genres.Count > 0 ? string.Join(", ", item.Genres.Where(g => !string.IsNullOrWhiteSpace(g)).Take(MetaGenres)) : null;
-        string? advisory = showsAdvisoryAge ? AdvisoryAge(item) : null;
-        string?[] parts = item.Type switch
+        var advisory = showsAdvisoryAge ? Chip(AdvisoryAge(item), AdvisoryTip(item)) : null;
+        DetailChip?[] facts = item.Type switch
         {
             CatalogItemTypes.Series =>
             [
-                DetailText.AirYears(item.FirstAirDate, item.LastAirDate, item.Year),
-                item.ContentRating,
+                Chip(DetailText.AirYears(item.FirstAirDate, item.LastAirDate, item.Year)),
+                Chip(item.ContentRating),
                 advisory,
-                SeasonsBadge(seasons?.Count(s => !IsSpecials(s)) is > 0 and var regular ? regular : item.SeasonCount),
-                genres,
+                Chip(SeasonsBadge(seasons?.Count(s => !IsSpecials(s)) is > 0 and var regular ? regular : item.SeasonCount)),
+                Chip(EpisodesBadge(seasons?.Sum(s => s.EpisodeCount))),
             ],
             CatalogItemTypes.Season =>
             [
-                DetailText.YearOf(item.AirDate) ?? DetailText.YearOf(item.ReleaseDate) ?? DetailText.Year(item.Year),
-                EpisodesBadge(item.EpisodeCount ?? listedEpisodes),
+                Chip(DetailText.YearOf(item.AirDate) ?? DetailText.YearOf(item.ReleaseDate) ?? DetailText.Year(item.Year)),
+                Chip(EpisodesBadge(item.EpisodeCount ?? listedEpisodes)),
             ],
             CatalogItemTypes.Episode =>
             [
-                // "S3 E1–E2" and "2 episodes" for the first episode of a row whose video holds several (the web's
-                // episodeSubtitle and the EpisodeRangeBadge that leads its facts).
-                item.SeasonNumber is { } season && item.EpisodeNumber is { } episode
-                    ? rangeRow?.RangeEnd is { } end && end > episode
-                        ? string.Create(CultureInfo.InvariantCulture, $"S{season} E{episode}–E{end}")
-                        : string.Create(CultureInfo.InvariantCulture, $"S{season} E{episode}")
-                    : null,
-                rangeRow is null ? null : DetailText.EpisodesPlayed(rangeRow),
-                DetailText.Runtime(RuntimeMinutes(item)),
-                DetailText.Date(item.AirDate ?? item.ReleaseDate),
-                item.ContentRating,
+                // "2 episodes" for the first episode of a row whose video holds several: the web's EpisodeRangeBadge.
+                Chip(rangeRow is null ? null : DetailText.EpisodesPlayed(rangeRow)),
+                Chip(DetailText.Runtime(RuntimeMinutes(item))),
+                Chip(DetailText.Date(item.AirDate ?? item.ReleaseDate)),
             ],
             _ =>
             [
-                DetailText.Year(item.Year) ?? DetailText.YearOf(item.ReleaseDate),
-                DetailText.Runtime(RuntimeMinutes(item)),
-                item.ContentRating,
+                Chip(DetailText.Year(item.Year) ?? DetailText.YearOf(item.ReleaseDate)),
+                Chip(item.ContentRating),
                 item.Type == CatalogItemTypes.Movie ? advisory : null,
-                genres,
+                Chip(DetailText.Runtime(RuntimeMinutes(item))),
             ],
         };
-        return string.Join(" · ", parts.Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p!.Trim()));
+        return [.. facts.OfType<DetailChip>()];
+
+        static DetailChip? Chip(string? text, string? tip = null) =>
+            string.IsNullOrWhiteSpace(text) ? null : new DetailChip(AppText.Upper(text.Trim()), Tip: tip);
     }
 
     /// <summary>
@@ -209,17 +225,23 @@ public static class DetailFacts
         {
             return null;
         }
-        // The sources' own names, which no language translates.
-        string? source = item.AdvisorySource?.Trim() switch
-        {
-            "commonsense" => "Common Sense",
-            "mdblist" => "MDBList",
-            _ => null,
-        };
-        return source is null
-            ? AppText.Get("web.detail.badges.advisory", ("age", age))
-            : AppText.Get("web.detail.badges.advisorySource", ("source", source), ("age", age));
+        return AdvisorySource(item) is { } source
+            ? AppText.Get("web.detail.badges.advisorySource", ("source", source), ("age", age))
+            : AppText.Get("web.detail.badges.advisory", ("age", age));
     }
+
+    // "Common Sense suggests age 13 and up." for the mouse on the chip, as the web's title attribute.
+    private static string? AdvisoryTip(CatalogItemDetail item) => item.AdvisoryAge is not { } age || age <= 0 ? null
+        : AdvisorySource(item) is { } source ? AppText.Get("web.detail.badges.advisorySourceTitle", ("source", source), ("age", age))
+        : AppText.Get("web.detail.badges.advisoryTitle", ("age", age));
+
+    // The sources' own names, which no language translates.
+    private static string? AdvisorySource(CatalogItemDetail item) => item.AdvisorySource?.Trim() switch
+    {
+        "commonsense" => "Common Sense",
+        "mdblist" => "MDBList",
+        _ => null,
+    };
 
     /// <summary>
     /// The small line under the buttons: "Available version: 720P · H264 · EAC3 · 9.3 GB" for one file; null for a series
@@ -264,10 +286,9 @@ public static class DetailFacts
     public static IReadOnlyList<DetailInfoSection> InfoSections(CatalogItemDetail item, IReadOnlyList<Season>? seasons = null, int? listedEpisodes = null,
         bool withOverview = true)
     {
-        // Counted like the server's season_count: regular seasons, without the specials.
-        var regular = seasons?.Where(s => !IsSpecials(s)).ToList();
-        int? seasonCount = regular is { Count: > 0 } ? regular.Count : item.SeasonCount;
-        int? episodeCount = regular is { Count: > 0 } ? regular.Sum(s => s.EpisodeCount) : item.EpisodeCount;
+        // As the hero's chips count them (Facts): the regular seasons, and every season's episodes.
+        int? seasonCount = seasons?.Count(s => !IsSpecials(s)) is > 0 and var regular ? regular : item.SeasonCount;
+        int? episodeCount = seasons?.Sum(s => s.EpisodeCount) is > 0 and var listed ? listed : item.EpisodeCount;
         var played = PlayedVersion(item);
         ArgumentNullException.ThrowIfNull(item);
         var sections = new List<DetailInfoSection>();

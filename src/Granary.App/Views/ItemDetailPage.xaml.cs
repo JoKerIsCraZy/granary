@@ -84,6 +84,9 @@ public sealed partial class ItemDetailPage : Page, IArrivalFocus
     // Not an episode's picture that arrives once the page is back at a series without one: x:Bind skips the null and leaves it.
     private void OnBackdropOpened(object sender, RoutedEventArgs e) => Backdrop.Opacity = ViewModel.BackdropUrl is null ? 0 : 1;
 
+    // The hero fills a part of what the window shows, as the web's does of the browser's.
+    private void OnPageSizeChanged(object sender, SizeChangedEventArgs e) => Hero.PageHeight = e.NewSize.Height;
+
     // Another picture fades in over its placeholder, as the first did.
     private void OnPageChanged(object? sender, PropertyChangedEventArgs e)
     {
