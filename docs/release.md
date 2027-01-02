@@ -322,11 +322,12 @@ web's pseudo-locales `en-XA` and `ar-XB`, made for testing the web, are not take
    commit will do). That writes `src/Granary.Core/Texts/Catalogs/web/<tag>.json` and its SHA-256.
 2. Add the language to the expected web list in `AppLanguageTests`. The file tests compare the lock and the two
    catalog folders with the shipped languages.
-3. Teach `AppLanguage` (`src/Granary.Core/Texts/AppLanguage.cs`) the language, with tests in `AppLanguageTests`:
-   - `Shipped` gets the tag, in the web's order;
-   - `Match` and `ShippedScript` get its language and the script CLDR's likely subtags give the language
-     (`new Intl.Locale(tag).maximize()` says it; where it differs by region, as Chinese does, list the regions);
-   - `IsRightToLeft`, when it is written right to left.
+3. Teach `AppLanguage` (`src/Granary.Core/Texts/AppLanguage.cs`) the language and add cases in `AppLanguageTests`.
+   - Add the tag and its native name to `ShippedLanguages` in the web's order.
+   - Add aliases that `new Intl.Locale(tag).language` maps to the new language to `PrimaryLanguage`.
+   - Check the script with `new Intl.Locale(tag).maximize()` and update `Match` and `ShippedScript`. If the script
+     varies by region, as in Chinese, include the relevant numeric codes in `Region`.
+   - Update `IsRightToLeft` for languages written right to left.
 4. Give `PluralRules.Category` its CLDR cardinal rule, with cases in `PluralRulesTests` checked against
    `Intl.PluralRules`. Without one, every count takes `other`.
 5. Check its numbers in `MessageFormatter` against `Intl.NumberFormat`: .NET's culture gives the marks, but not a rule

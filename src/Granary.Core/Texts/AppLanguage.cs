@@ -12,10 +12,10 @@ public static class AppLanguage
     public const string English = "en";
 
     // Where CLDR's likely subtags give Chinese the Traditional script (Intl.Locale.maximize, CLDR 48): there zh-XX is
-    // zh-Hant-XX. UK, PZ and VD are old names of GB, PA and VN.
+    // zh-Hant-XX.
     private static readonly HashSet<string> TraditionalChineseRegions = new(StringComparer.OrdinalIgnoreCase)
     {
-        "AU", "BN", "GB", "GF", "HK", "ID", "MO", "PA", "PF", "PH", "SR", "TH", "TW", "US", "VN", "UK", "PZ", "VD",
+        "AU", "BN", "GB", "GF", "HK", "ID", "MO", "PA", "PF", "PH", "SR", "TH", "TW", "US", "VN",
     };
 
     // Language names a stored value may hold, as the web's canonicalLanguageTag reads them (lib/languageTags.ts).
@@ -95,17 +95,11 @@ public static class AppLanguage
     /// </summary>
     public static string? Match(string? tag)
     {
-        if (string.IsNullOrEmpty(tag) || !TryParse(tag, out string language, out string? script, out string? region))
+        if (string.IsNullOrEmpty(tag) || Parse(tag, out string? script, out string? region) is not { } parts)
         {
             return null;
         }
-        language = language switch
-        {
-            "no" => "nb",
-            "iw" => "he",
-            "in" => "id",
-            _ => language,
-        };
+        string language = parts[0] == "no" ? "nb" : parts[0];
         if (language == "zh")
         {
             script ??= region is not null && TraditionalChineseRegions.Contains(region) ? "Hant" : "Hans";
@@ -126,6 +120,9 @@ public static class AppLanguage
         return language == "pt" ? (region == "PT" ? "pt-PT" : "pt-BR") : language;
     }
 
+    /// <summary>The picker and startup match a profile's stored tag or language name the same way.</summary>
+    internal static string? MatchStored(string? stored) => Match(Canonical(stored));
+
     /// <summary>
     /// The language to show, highest precedence first: the profile's <c>ui.app_language</c> (<paramref name="stored"/>,
     /// null to follow the device), then the first of Windows' <paramref name="preferred"/> languages, then English; a
@@ -137,7 +134,7 @@ public static class AppLanguage
         bool IsEnabled(string? language) =>
             language == English || (language is not null && enabled.Contains(language, StringComparer.OrdinalIgnoreCase));
 
-        string? chosen = Match(Canonical(stored));
+        string? chosen = MatchStored(stored);
         if (IsEnabled(chosen))
         {
             return chosen!;
@@ -161,7 +158,7 @@ public static class AppLanguage
         }
         try
         {
-            return CultureInfo.GetCultureInfo(chosen.Replace('_', '-'));
+            return CultureInfo.GetCultureInfo(chosen);
         }
         catch (CultureNotFoundException)
         {
@@ -193,8 +190,77 @@ public static class AppLanguage
             return null;
         }
         string trimmed = (LanguageNames.TryGetValue(stored.Trim(), out string? named) ? named : stored).Trim();
-        return TryParse(trimmed, out string language, out _, out _) && language.Length is 2 or 3 ? trimmed : null;
+        var parts = Parse(trimmed, out _, out _);
+        return parts is not null && parts[0].Length is 2 or 3 ? string.Join('-', parts) : null;
     }
+
+    // The two- and three-letter aliases Intl.Locale maps to shipped languages (CLDR 48). Matching runs before
+    // the first window opens, so keep this independent of the installed cultures and avoid enumerating them.
+    private static string PrimaryLanguage(string code) => code switch
+    {
+        "ara" or "arb" => "ar",
+        "bul" => "bg",
+        "cat" => "ca",
+        "ces" or "cze" => "cs",
+        "dan" => "da",
+        "deu" or "ger" => "de",
+        "ell" or "gre" => "el",
+        "eng" => "en",
+        "spa" => "es",
+        "ekk" or "est" => "et",
+        "fin" => "fi",
+        "fra" or "fre" => "fr",
+        "heb" or "iw" => "he",
+        "hin" => "hi",
+        "hrv" or "scr" => "hr",
+        "hun" => "hu",
+        "in" or "ind" => "id",
+        "ita" => "it",
+        "jpn" => "ja",
+        "kor" => "ko",
+        "lit" => "lt",
+        "lav" or "lvs" => "lv",
+        "may" or "msa" or "zsm" => "ms",
+        "nob" => "nb",
+        "dut" or "nld" => "nl",
+        "nor" => "no",
+        "pol" => "pl",
+        "por" => "pt",
+        "mo" or "mol" or "ron" or "rum" => "ro",
+        "rus" => "ru",
+        "slk" or "slo" => "sk",
+        "slv" => "sl",
+        "swe" => "sv",
+        "tha" => "th",
+        "tur" => "tr",
+        "ukr" => "uk",
+        "vie" => "vi",
+        "chi" or "cmn" or "zho" => "zh",
+        _ => code,
+    };
+
+    // Region aliases that affect which catalog Intl.Locale selects, including numeric region codes.
+    private static string Region(string code) => code switch
+    {
+        "620" => "PT",
+        "166" => "CC",
+        "036" => "AU",
+        "096" => "BN",
+        "826" or "UK" => "GB",
+        "254" => "GF",
+        "344" => "HK",
+        "360" => "ID",
+        "446" => "MO",
+        "591" or "PZ" => "PA",
+        "258" => "PF",
+        "608" => "PH",
+        "740" => "SR",
+        "764" => "TH",
+        "158" => "TW",
+        "840" => "US",
+        "704" or "VD" => "VN",
+        _ => code,
+    };
 
     private static string? ShippedScript(string language) => language switch
     {
@@ -215,21 +281,20 @@ public static class AppLanguage
     // A BCP 47 tag as Intl.Locale takes it ('_' read as '-'): a language, then an optional script and region, then
     // variants, extensions and private use, which matching ignores. A malformed tag selects nothing, as Intl.Locale
     // refuses it.
-    private static bool TryParse(string tag, out string language, out string? script, out string? region)
+    private static string[]? Parse(string tag, out string? script, out string? region)
     {
-        language = "";
         script = null;
         region = null;
         string[] parts = tag.Replace('_', '-').Split('-');
         if (parts.Any(part => part.Length is 0 or > 8 || !part.All(char.IsAsciiLetterOrDigit)))
         {
-            return false;
+            return null;
         }
         if (parts[0].Length is not (>= 2 and <= 3) and not (>= 5 and <= 8) || !parts[0].All(char.IsAsciiLetter))
         {
-            return false;
+            return null;
         }
-        language = parts[0].ToLowerInvariant();
+        parts[0] = PrimaryLanguage(parts[0].ToLowerInvariant());
         int next = 1;
         if (next < parts.Length && parts[next].Length == 4 && parts[next].All(char.IsAsciiLetter))
         {
@@ -237,9 +302,10 @@ public static class AppLanguage
         }
         if (next < parts.Length && IsRegion(parts[next]))
         {
-            region = parts[next++].ToUpperInvariant();
+            region = Region(parts[next].ToUpperInvariant());
+            parts[next++] = region;
         }
-        return IsWellFormedRest(parts.AsSpan(next));
+        return IsWellFormedRest(parts.AsSpan(next)) ? parts : null;
     }
 
     // What follows the region: variants, each once; then extensions, each a singleton that comes once with at least one

@@ -534,7 +534,8 @@ differently; a text only Granary has keeps its English under a key of its own. A
   enabled once Granary carries both of its catalogs (`TextCatalog.AvailableLanguages`). Matching follows the web's
   `lib/appLocale.ts`. The language and likely script must match, preferring a matching region. Bare `pt` and `pt-AO`
   select `pt-BR`, while `pt-PT` selects European Portuguese. Chinese follows the explicit script or region (`zh-CN`
-  selects `zh-Hans`, `zh-TW` and `zh-HK` select `zh-Hant`). Norwegian `no` selects Bokmål (`nb`). English in the
+  selects `zh-Hans`, `zh-TW` and `zh-HK` select `zh-Hant`). Older tags and ISO 639 codes such as `iw-IL` and
+  `ger-CH` keep their regional formats. Norwegian `no` selects Bokmål (`nb`). English in the
   Windows list ends the search. Both profile and device pickers use Silo's language order and native names.
 - **Writing direction** follows the app language. The window sets `Language` and `FlowDirection` before navigating.
   Arabic and Hebrew mirror the interface. The Windows caption area, intro, server address, video, timeline, transport

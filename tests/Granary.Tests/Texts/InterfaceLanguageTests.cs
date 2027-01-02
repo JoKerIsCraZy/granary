@@ -20,7 +20,12 @@ public sealed class InterfaceLanguageTests
         var choice = Assert.IsType<DeviceSettingDefinition>(DeviceSettingDefinition.Find("ui.app_language"));
 
         Assert.Equal(AppLanguage.Enabled, choice.Options);
-        Assert.All(choice.Options, tag => Assert.Equal(AppLanguage.Endonym(tag), choice.OptionName(tag)));
+        Assert.All(choice.Options, tag =>
+        {
+            Assert.Equal(AppLanguage.Endonym(tag), choice.OptionName(tag));
+            Assert.True(choice.TryValue(tag, out var value));
+            Assert.Equal(tag, value.GetString());
+        });
     }
 
     [Fact]

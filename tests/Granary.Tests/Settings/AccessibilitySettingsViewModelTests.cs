@@ -5,6 +5,7 @@ using Granary.Core.ViewModels.Settings;
 using Granary.Tests.Browse;
 using Granary.Tests.Fakes;
 using Granary.Tests.Profiles;
+using Granary.Tests.Texts;
 
 namespace Granary.Tests.Settings;
 
@@ -119,6 +120,26 @@ public sealed class AccessibilitySettingsViewModelTests : IDisposable
         Assert.Empty(Saved());
     }
 
+    [Theory]
+    [InlineData("de-CH", "de")]
+    [InlineData("pt_Latn_PT", "pt-PT")]
+    [InlineData("zh-TW", "zh-Hant")]
+    [InlineData("no-NO", "nb")]
+    [InlineData("iw-IL", "he")]
+    [InlineData("Chinese (Traditional)", "zh-Hant")]
+    public async Task AStoredVariant_KeepsItsTag_WithoutWarningWhenTheAppCanUseIt(string stored, string language)
+    {
+        Answer(stored);
+
+        var page = await OpenAsync();
+
+        Assert.Equal(stored, page.SelectedChoice?.Value);
+        Assert.Equal(stored, page.Choices[1].Value);
+        Assert.Contains(page.Choices, choice => choice.Value == language);
+        Assert.Empty(page.UnavailableNote);
+        Assert.Empty(Saved());
+    }
+
     [Fact]
     public async Task AnOfferedLanguage_HasNoNote()
     {
@@ -131,16 +152,18 @@ public sealed class AccessibilitySettingsViewModelTests : IDisposable
         Assert.Empty(page.UnavailableNote);
     }
 
-    [Fact]
-    public async Task AChoice_IsSavedAtOnce()
+    [Theory]
+    [MemberData(nameof(WebCatalogFilesTests.Languages), MemberType = typeof(WebCatalogFilesTests))]
+    public async Task APickerChoice_SavesTheExactTagForTheProfileAndTheNextStart(string tag)
     {
         var page = await OpenAsync();
 
-        page.SelectedChoice = page.Choices.Single(c => c.Value == "en");
-        await _pages.Single().Working;
+        page.SelectedChoice = page.Choices.Single(c => c.Value == tag);
+        await page.Working;
 
-        Assert.Equal(["""{"value":"en"}"""], Saved());
-        Assert.Equal("en", page.SelectedChoice?.Value);
+        Assert.Equal([$$"""{"value":"{{tag}}"}"""], Saved());
+        Assert.Equal(tag, page.SelectedChoice?.Value);
+        Assert.Equal(tag, KeptFile().AtStart);
     }
 
     [Fact]
