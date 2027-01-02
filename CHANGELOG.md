@@ -9,6 +9,7 @@ release's section is what its update says it changes (docs/release.md).
 ### Fixed
 
 - **Updates** stay above the minimized player so you can choose Later or Restart now without first stopping playback.
+- **Cards** keep their ⋮ button while its menu is open.
 
 ### Added
 

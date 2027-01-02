@@ -214,7 +214,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 - Cards are buttons (`SiloCardButtonStyle`): Tab and Enter work, screen readers read
   `MediaCard.AccessibleName`. Card commands take the `MediaCard` as parameter. The links under a card are for the mouse,
   a pen and a finger only: for the keyboard, a remote and a screen reader the card stays one stop with one name, and
-  Enter opens the card itself. A card's ⋮ menu is the web's
+  Enter opens the card itself. A card's ⋮ menu, over which the card keeps its look and its buttons, is the web's
   (`MediaItemMenu.buildMediaItemMenuModel`), in its order: Play from Beginning (a movie or episode with a resume
   point, or watched), Mark Watched/Unwatched, Reset Progress (`DELETE /api/v2/progress/{id}/position`), Favorites,
   Watchlist, Download, Not Interested (`PUT`/`DELETE /api/v2/not-interested/{id}`, movies and series), then "Remove from

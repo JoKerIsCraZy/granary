@@ -95,6 +95,7 @@ public sealed partial class MediaCardView : UserControl
     private bool _lifted;
     // Under the pointer: the hover layer shows.
     private bool _hovered;
+    private bool _isMenuOpen;
     // The card a pointer was on last, of all there are.
     private static readonly WeakReference<MediaCardView?> Pointed = new(null);
     // The pointer over the card may show Request: a mouse, or a touch or pen on a card that already had focus.
@@ -980,7 +981,18 @@ public sealed partial class MediaCardView : UserControl
         return null;
     }
 
-    private void OnPointerExited(object sender, PointerRoutedEventArgs e) => LosePointer();
+    // An open menu takes the pointer from the card: its ⋮ and the look around it stay until the menu closes.
+    private void OnPointerExited(object sender, PointerRoutedEventArgs e)
+    {
+        if (!_isMenuOpen)
+        {
+            LosePointer();
+            return;
+        }
+        _isPointerOn = false;
+        _pointerMayRequest = false;
+        DropLinks();
+    }
 
     /// <summary>The page with the cards is hidden under the pointer (<see cref="Views.PageStop"/>): none of them stays hovered.</summary>
     public static void ForgetPointer()
@@ -1111,8 +1123,18 @@ public sealed partial class MediaCardView : UserControl
 
     private void OnMoreOpening(object? sender, object e)
     {
+        _isMenuOpen = true;
         ShowState();
         ShowEntries();
+    }
+
+    private void OnMoreClosed(object? sender, object e)
+    {
+        _isMenuOpen = false;
+        if (!_isPointerOn)
+        {
+            SetHovered(false);
+        }
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
